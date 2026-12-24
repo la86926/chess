@@ -37,9 +37,10 @@ Q = lambda s: [chess.parse_square(s[i:i+2]) for i in range(0, len(s), 2)]
 def senales(b, t, d):
     for s in t.split():
         if re.fullmatch(r'[*!][a-h][1-8]', s): continue
-        if re.fullmatch(r'-?#([a-h][1-8]){2}', s):
-            a, z = Q(s.split('#')[1])
-            if a == z: no(d, 'zona', s)
+        if re.fullmatch(r'(-?#|\?)([a-h][1-8]){2}', s):
+            a, z = Q(re.sub(r'[^a-h1-8]', '', s)); p = b.piece_at(a)
+            if abs(chess.square_file(a)-chess.square_file(z)) != abs(chess.square_rank(a)-chess.square_rank(z)): no(d, 'no es una diagonal', s)
+            if p and p.piece_type == chess.PAWN and chess.square_rank(z) != (7 if p.color else 0): no(d, 'la diagonal no llega a la última fila', s)
             continue
         if re.fullmatch(r'=([a-h][1-8]){2}', s):
             a, z = Q(s[1:]); r = {b.king(True), b.king(False)}

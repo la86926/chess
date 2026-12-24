@@ -44,7 +44,7 @@ with sync_playwright() as p:
     r=f.evaluate("""async()=>{const m=[];let n=0;
       for(const a of FINALES)for(const c of 'ofc')for(let i=0;i<a[c].length;i++){apAbrir(a.id,c);apIr(i);
         const q=(a[c][i][1]||'').split(/\\s+/).filter(Boolean).length;await new Promise(r=>setTimeout(r,260+q*440));
-        const h=document.querySelectorAll('.ap-dibujo g,.ap-casilla,.ap-zona').length;n+=h;if(h!==q)m.push(a.id+c+i+' '+h+'/'+q);}
+        const h=document.querySelectorAll('.ap-dibujo g,.ap-casilla,.ap-zona,.es-traza').length;n+=h;if(h!==q)m.push(a.id+c+i+' '+h+'/'+q);}
       return {m,n};}""")
     ok(not r['m'],f"cada señal se dibuja ({r['n']}) {r['m'][:5]}")
     f.evaluate("apAbrir('ruptura','m')");f.click('#b-sig');g.wait_for_timeout(700);ok(f.locator('.pt-escena').count()==1,'«!!» enciende la animación brillante')
