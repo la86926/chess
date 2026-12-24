@@ -143,7 +143,7 @@ function renderRef(p){
 
   if(p.note){ $('ref-note').textContent = p.note; $('ref-note').style.display='block'; }
   else { $('ref-note').style.display='none'; }
-  $('expl').open=true;
+  $('expl').open=PC_ES_APRENDE; /* en PC1 mostraría la jugada: se abre al resolver o al pedir la solución */
 }
 
 function jumpToNumber(n){
@@ -236,6 +236,7 @@ let temporizadorSolucion=null;
 let reproduciendoSolucion=false;
 
 $('b-sol').onclick=()=>{
+  $('expl').open=true;
   if(reproduciendoSolucion){
     detenerSolucion();
     setStatus('idle','Solución pausada. Puedes continuarla con Solución.');

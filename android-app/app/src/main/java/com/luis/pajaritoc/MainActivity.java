@@ -135,8 +135,7 @@ public class MainActivity extends Activity {
                 "(()=>{try{return window.PC_ANDROID_BACK?window.PC_ANDROID_BACK():false}catch(e){return false}})()",
                 result -> {
                     if (!"true".equals(result)) {
-                        if (webView.canGoBack()) webView.goBack();
-                        else MainActivity.super.onBackPressed();
+                        MainActivity.super.onBackPressed();
                     }
                 }
         );

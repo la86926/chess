@@ -1,6 +1,7 @@
 /* Chess de L · cambios de cada versión, de la más nueva a la más antigua.
    En cada versión nueva se agrega una entrada aquí y se repite en version.json («novedades»). */
 window.C17_CAMBIOS=[
+  {v:'2.0.20',f:'23 dic 2026',c:['La explicación ya no muestra la solución antes de resolver','Seis ejercicios de PC1 corregidos: 636, 820, 849, 851, 865 y 874','En Android, Atrás cierra la app cuando no hay nada abierto']},
   {v:'2.0.19',f:'23 dic 2026',c:['El menú brilla cuando hay una versión nueva','Botón «Actualizar» sin perder tu avance','Lista de cambios de cada versión']},
   {v:'2.0.18',f:'23 dic 2026',c:['Explicaciones de los ejercicios mejor escritas','Las jugadas de rey ya no aparecen como de torre','Ciudades y torneos en español','Guías y Mi ID al día']},
   {v:'2.0.17',f:'22 oct 2026',c:['Los ejercicios resueltos ya no se pierden al sincronizar','El menú cuenta los ejercicios resueltos','Cada dispositivo recuerda su propia sección y ejercicio']},

@@ -382,6 +382,12 @@ function tryMove(from,to){
 
             },420);
 
+  }else if(state.step===0 && (curr().alt||[]).indexOf(from+to)>=0){
+    /* otra primera jugada que el libro también da por buena: el ejercicio queda resuelto */
+    const mvAlt=state.game.move({from,to,promotion:'q'});
+    if(mvAlt && mvAlt.captured) sndCapture(); else sndMove();
+    flash(to,'good'); state.step=state.uci.length; renderBoard();
+    onSolved(); renderMoves();
   }else{
     state.attemptHadError=true;
     registrarIncidenciaEntrenamiento('error');
@@ -395,6 +401,7 @@ function tryMove(from,to){
 function flash(sq,cls){const c=cellOf(sq);if(!c)return;c.classList.add(cls);
   if(cls!=='last')setTimeout(()=>c.classList.remove(cls),420);}
 function onSolved(){
+  $('expl').open=true;
   sndSolved();
   marcarReyMate();
 

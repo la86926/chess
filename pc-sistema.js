@@ -24,6 +24,7 @@
       '.modal-bg.open',
       '.confirm-bg.open',
       '.gift-bg.open',
+      '.pc-io-bg.open',
       '[role="dialog"].open'
     ];
     var nodes=document.querySelectorAll(selectors.join(','));
@@ -48,10 +49,16 @@
     return hadOpen;
   }
 
+  /* Atrás: primero cierra lo que esté abierto, luego vuelve a la pestaña principal;
+     si no queda nada por cerrar devuelve false y la app se cierra. */
   window.PC_ANDROID_BACK=function(){
-    pcCloseOpenWindows();
-    pcGoHome();
-    return true;
+    var explica=document.getElementById('explain-modal'),x=document.getElementById('b-explain-close');
+    if(explica && explica.classList.contains('open') && x){ x.click(); return true; }
+    if(pcCloseOpenWindows()) return true;
+    if(window.PC_SECCION==='3') return false; /* aa-app.js decide sobre sus pestañas */
+    var pestana=document.querySelector('#tabs .tab[data-v="train"]');
+    if(pestana && !pestana.classList.contains('active')){ pcGoHome(); return true; }
+    return false;
   };
 
   document.addEventListener('keydown',function(e){
@@ -1029,7 +1036,7 @@ function captureUi(){
 function restoreUi(ui){
   if(!ui||typeof ui!=='object')return;
   (ui.inputs||[]).forEach(s=>{const el=document.getElementById(s.id);if(!el||(el.tagName==='INPUT'&&el.type==='file'))return;try{if(s.value!=null)el.value=s.value;if(s.checked!==null&&'checked'in el)el.checked=!!s.checked;if(s.selectedIndex!==null&&'selectedIndex'in el&&Number.isInteger(s.selectedIndex))el.selectedIndex=s.selectedIndex;}catch(e){}});
-  (ui.details||[]).forEach(s=>{const el=document.getElementById(s.id);if(el&&el.tagName==='DETAILS')el.open=!!s.open;});
+  (ui.details||[]).forEach(s=>{if(s.id==='expl')return;const el=document.getElementById(s.id);if(el&&el.tagName==='DETAILS')el.open=!!s.open;});
   requestAnimationFrame(()=>requestAnimationFrame(()=>window.scrollTo(Number(ui.scrollX)||0,Number(ui.scrollY)||0)));
 }
 function makeEnvelope(payload){return {magic:MAGIC,formatVersion:FORMAT_VERSION,checksum:fnv1a(JSON.stringify(payload)),payload};}

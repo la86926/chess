@@ -1927,7 +1927,11 @@ exRender=function(){
 var atrasBase=window.PC_ANDROID_BACK;
 window.PC_ANDROID_BACK=function(){
   var top=pilaFondos[pilaFondos.length-1];if(top){cerrarFondo(top.id);return true;}
-  return typeof atrasBase==='function'?atrasBase():true;
+  var gira=document.querySelector('.aa-tour.open');if(gira){cerrarTour();return true;}
+  if(typeof atrasBase==='function'&&atrasBase())return true;
+  var temario=document.querySelector('#tabs .tab[data-v="levels"]');
+  if(temario&&!temario.classList.contains('active')){temario.click();return true;}
+  return false;
 };
 
 /* Cambios llegados de la nube (otro dispositivo): se repinta lo visible */
