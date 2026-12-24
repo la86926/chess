@@ -5,7 +5,8 @@ var original=window.analizarEjercicioPosicional;
 if(typeof original!=='function'||typeof Chess!=='function')return;
 window.PC_L2_RICH_EXPLANATIONS_INSTALLED=true;
 var F='abcdefgh',PN={p:'peón',n:'caballo',b:'alfil',r:'torre',q:'dama',k:'rey'},PS={n:'C',b:'A',r:'T',q:'D'};
-function es(s){return String(s||'').replace(/^K/,'R').replace(/^Q/,'D').replace(/^R/,'T').replace(/^B/,'A').replace(/^N/,'C');}
+function es(s){var M={K:'R',Q:'D',R:'T',B:'A',N:'C'};return String(s||'').replace(/^[KQRBN]/,function(c){return M[c];}).replace(/=([QRBN])/,function(t,c){return '='+M[c];});}
+function art(t){return (t==='r'||t==='q'?'la ':'el ')+PN[t];}
 function rv(c){return c==='w'?'b':'w';}
 function piezas(g,c,t){var a=[],b=g.board();for(var r=0;r<8;r++)for(var f=0;f<8;f++){var p=b[r][f];if(p&&(!c||p.color===c)&&(!t||p.type===t))a.push({sq:F[f]+(8-r),type:p.type,color:p.color});}return a;}
 function peones(g,c){return piezas(g,c,'p').map(function(x){return x.sq;});}
@@ -69,9 +70,9 @@ function enriquecer(p,base){
  if(!p||!p.u||!p.u.length)return base;if(+p.n===116)return especial116(p,base);
  var g=new Chess(p.fen),a=new Chess(p.fen),u=p.u[0],m=a.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});if(!m)return base;
  var st=estructura(g),r=restriccion(g,m),li=linea(p),san=es(m.san),side=m.color==='w'?'blancas':'negras',opp=m.color==='w'?'negras':'blancas';
- var idea=[cap(side)+' juegan '+san+': el '+PN[m.piece]+' va de '+m.from+' a '+m.to+'. La pregunta no es solo “¿qué ataca?”, sino “¿qué casillas cambia y qué plan del rival limita?”.'];
+ var idea=['Las '+side+' juegan '+san+': '+art(m.piece)+' va de '+m.from+' a '+m.to+'. La pregunta no es solo “¿qué ataca?”, sino “¿qué casillas cambia y qué plan del rival limita?”.'];
  if(m.piece==='p')idea.push('Desde '+m.to+' el peón controla '+unir(ctrPeon(m.to,m.color))+'. Esas casillas explican parte del valor posicional del avance.');
- if(r)idea.push('Hay un detalle profiláctico concreto: el '+PN[r.p]+' rival de '+r.from+' tenía '+r.sq+' como casilla natural. '+san+' controla esa casilla y hace menos cómoda '+r.txt+'.');
+ if(r)idea.push('Hay un detalle profiláctico concreto: '+art(r.p)+' rival de '+r.from+' tenía '+r.sq+' como casilla natural. '+san+' controla esa casilla y hace menos cómoda '+r.txt+'.');
  var op=[];if(r)op.push('Pregunta profiláctica: “si las '+opp+' tuvieran un turno gratis, ¿qué mejorarían?”. Aquí '+r.txt+' es una idea concreta que '+san+' restringe.');else op.push('Plan típico de las '+opp+' en esta estructura: '+(m.color==='w'?st.b:st.w)+'.');
  op.push('Antes de ejecutar tu plan, identifica la ruptura liberadora del rival; impedirla o hacerla desfavorable suele ser más importante que atacar de inmediato.');
  var plan=[];if(li[1])plan.push('La respuesta principal registrada es '+es(li[1].san)+'. Estudia '+san+' junto con esa reacción, no como una jugada aislada.');if(li[2])plan.push('La siguiente jugada del mismo bando es '+es(li[2].san)+'. Esa continuidad revela el plan real de la posición.');if(li[4])plan.push('Más adelante la línea incluye '+es(li[4].san)+', otra pista de la maniobra que el ejercicio quiere enseñar.');plan.push('Plan típico para las '+side+' en '+st.n+': '+(m.color==='w'?st.w:st.b)+'.');

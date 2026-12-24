@@ -174,7 +174,7 @@
       var cp=document.getElementById('c-copiar');if(cp)cp.remove();
       if(!pasos&&cuenta.querySelector('.mi-id-form')){
         pasos=document.createElement('ol');pasos.className='c-pasos';pasos.id='c-pasos';
-        pasos.innerHTML='<li>Elige un ID de 8 a 32 letras y números, que solo tú conozcas.</li><li>Tu avance de las tres secciones se guarda en la nube.</li><li>En otro dispositivo entras con el mismo ID y sigues donde te quedaste.</li>';
+        pasos.innerHTML='<li>Elige un ID de 8 a 32 letras y números, que solo tú conozcas.</li><li>Tu avance de las tres secciones se guarda en la nube.</li><li>En otro dispositivo entras con el mismo ID y recuperas tu avance.</li>';
         cuenta.appendChild(pasos);
       }
     }

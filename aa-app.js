@@ -1,7 +1,7 @@
 /* Aprende Ajedrez · capa educativa sobre el tablero de PC1
    ------------------------------------------------------------------
    index3.html contiene el tablero, los botones, chess.js, Stockfish, flechas,
-   sonidos y estilos de PC1 (generados por tools/aprende/construir.py). Este
+   sonidos y estilos de PC1 (archivos comunes pc-*.js). Este
    archivo añade lo propio de Aprende Ajedrez SIN copiar ese código: envuelve o
    sustituye unas pocas funciones globales del entrenador (load, curr, tryMove,
    onSolved, renderHead, renderRef, renderProgress, renderHistorial…) para que
@@ -1007,7 +1007,7 @@ el('b-hint').onclick=function(){
   contarPista();
   var u=state.uci[state.step],from=u.slice(0,2),pc=state.game.get(from);
   if(A.pistas===1){tutor((t.pistas&&t.pistas[0])||'Busca primero jaques, capturas y amenazas.');}
-  else if(A.pistas===2){clearMarks();var c2=cellOf(from);if(c2)c2.classList.add('sel');tutor((t.pistas&&t.pistas[1])||('Mueve el '+(pc?NOMBRE_PIEZA[pc.type]:'')+' de '+from+'.'));}
+  else if(A.pistas===2){clearMarks();var c2=cellOf(from);if(c2)c2.classList.add('sel');tutor((t.pistas&&t.pistas[1])||('Mueve '+(pc?conArticulo(pc.type):'la pieza')+' de '+from+'.'));}
   else{A.capa={flechas:[[from,u.slice(2,4),'mov']],marcas:[]};pintarCapa(true);A.capaPista=true;tutor('La jugada es '+sanEs(sanDe(state.game.fen(),u))+'. Hazla tú en el tablero.');}
 };
 function contarPista(){
@@ -1151,7 +1151,7 @@ function pistaDescubre(otraVez){
   it.pistas++;contarPista();
   var u=state.uci[state.step]||state.uci[0],from=u.slice(0,2),pc=state.game.get(from);
   if(it.pistas===1)tutor(otraVez?'Otra forma de verlo: haz una lista de todas tus jugadas que dan jaque, que capturan o que amenazan algo. Una de ellas funciona.':'Pista 1: busca jaques, capturas y amenazas. ¿Qué pieza rival está mal defendida o qué casilla es débil?');
-  else if(it.pistas===2){clearMarks();var c=cellOf(from);if(c)c.classList.add('sel');tutor('Pista 2: la jugada empieza con el '+(pc?NOMBRE_PIEZA[pc.type]:'')+' de '+from+'.');}
+  else if(it.pistas===2){clearMarks();var c=cellOf(from);if(c)c.classList.add('sel');tutor('Pista 2: la jugada empieza con '+(pc?conArticulo(pc.type):'la pieza')+' de '+from+'.');}
   else{A.capa={flechas:[[from,u.slice(2,4),'mov']],marcas:[]};pintarCapa(true);A.capaPista=true;tutor('Pista 3: juega '+sanEs(sanDe(state.game.fen(),u))+'.');}
 }
 function descubreResuelto(){

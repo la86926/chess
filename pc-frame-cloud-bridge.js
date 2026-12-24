@@ -45,7 +45,7 @@
       if(existente){cargarVideosModeloL2();return;}
       var script=document.createElement('script');
       script.id='pc-l2-rich-explanations';
-      script.src=new URL('l2-rich-explanations.js',location.href).href+'?v=20260904-r6';
+      script.src=new URL('l2-rich-explanations.js',location.href).href+'?v=20261223-r7';
       script.onload=cargarVideosModeloL2;
       document.head.appendChild(script);
     }catch(e){}
