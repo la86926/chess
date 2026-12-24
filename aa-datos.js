@@ -178,8 +178,9 @@
   FUSION[AF.progreso]=fusionarProgreso;FUSION[AF.historial]=fusionarHistorial;FUSION[AF.ultimo]=fusionarSimple;
   FUSION[AF.prefs]=fusionarSimple;FUSION[AF.favoritos]=fusionarFavoritos;FUSION[AF.descubre]=fusionarDescubre;
 
-  /* Partidas históricas: qué partidas ya se vieron ({s:1|0,t}). Gana el cambio más reciente de cada una. */
-  var PARTIDAS='aa_partidas_v1';
+  /* Partidas históricas: las que ya se vieron y las favoritas ({s:1|0,t}, una clave para cada cosa).
+     Gana el cambio más reciente de cada partida. */
+  var PARTIDAS='aa_partidas_v1',PARTIDAS_FAV='aa_partidas_favoritas_v1';
   NORM[PARTIDAS]=function(o){
     o=plano(o)?o:{};var out={v:ESQUEMA,items:{}},I=plano(o.items)?o.items:{};
     Object.keys(I).forEach(function(id){var r=I[id];if(plano(r))out.items[id]={s:r.s?1:0,t:num(r.t)};});
@@ -194,6 +195,8 @@
     var out={v:ESQUEMA,items:{}};Object.keys(a.items).sort().forEach(function(id){out.items[id]=a.items[id];});
     return out;
   };
+
+  NORM[PARTIDAS_FAV]=NORM[PARTIDAS];FUSION[PARTIDAS_FAV]=FUSION[PARTIDAS];
 
   /* Fusiona dos mapas {clave: texto} del ámbito aa.
      Las claves estructuradas usan su fusión propia. Las demás (sonido, tema

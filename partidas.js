@@ -1,6 +1,6 @@
 /* Chess de L · Partidas: lista por año, jugadores, reproductor y vistas.
    El tablero se dibuja con pc-tablero.js (renderBoard) sobre «state» y «boardEl».
-   Lo visto se guarda en aa_partidas_v1 (ver aa-datos.js) y viaja con Mi ID. */
+   Lo visto se guarda en aa_partidas_v1 y lo favorito en aa_partidas_favoritas_v1 (ver aa-datos.js); viajan con Mi ID. */
 'use strict';
 const $=id=>document.getElementById(id);
 const boardEl=$('board');
@@ -10,13 +10,13 @@ let soundOn=true,audioCtx=null;
 try{soundOn=localStorage.getItem('aa_partidas_sonido')!=='0';}catch(e){}
 
 (function(){
-  const CLAVE='aa_partidas_v1',TODAS=window.PARTIDAS,CAMP=window.CAMPEONES,POR={};
+  const CLAVE='aa_partidas_v1',CLAVE_FAV='aa_partidas_favoritas_v1',TODAS=window.PARTIDAS,CAMP=window.CAMPEONES,POR={};
   TODAS.forEach(p=>{POR[p.id]=p;p.s=p.m.split(' ');});
   const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
   const svg=d=>'<svg viewBox="0 0 24 24" aria-hidden="true">'+d+'</svg>';
   /* «!!»: sello de la jugada brillante (tablero, botón y animación) */
   const BRILLANTE='<svg class="pt-bang" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="11"/><path d="M6.700 5.600h3.600l-.62 7.700H7.320zM13.700 5.600h3.600l-.62 7.700h-2.360z"/><circle class="p" cx="8.500" cy="16.700" r="1.700"/><circle class="p" cx="15.500" cy="16.700" r="1.700"/></svg>';
-  const IC={bien:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',video:'<rect x="2.8" y="5.5" width="18.4" height="13" rx="4"/><path d="M10.4 9.3v5.4l4.6-2.7z" fill="currentColor"/>',corona:'<path d="M4 8.2l4 3.6L12 6l4 5.8 4-3.6-1.6 9.3H5.6z"/>',lupa:'<circle cx="10.8" cy="10.8" r="6.300"/><path d="M15.500 15.500L20 20"/>',play:'<path d="M8.500 5.500v13l10.500-6.500z" fill="currentColor"/>',fuera:'<path d="M9 6H6.5A1.5 1.5 0 0 0 5 7.5v10A1.5 1.5 0 0 0 6.5 19h10a1.5 1.5 0 0 0 1.5-1.5V15M13 5h6v6M19 5l-8.5 8.5"/>'};
+  const IC={cora:'<path d="M12 20.300S3.600 15.400 3.600 9.400A4.700 4.700 0 0 1 12 6.500a4.700 4.700 0 0 1 8.400 2.900c0 6-8.400 10.900-8.400 10.900z"/>',bien:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',video:'<rect x="2.8" y="5.5" width="18.4" height="13" rx="4"/><path d="M10.4 9.3v5.4l4.6-2.7z" fill="currentColor"/>',corona:'<path d="M4 8.2l4 3.6L12 6l4 5.8 4-3.6-1.6 9.3H5.6z"/>',lupa:'<circle cx="10.8" cy="10.8" r="6.300"/><path d="M15.500 15.500L20 20"/>',play:'<path d="M8.500 5.500v13l10.500-6.500z" fill="currentColor"/>',fuera:'<path d="M9 6H6.5A1.5 1.5 0 0 0 5 7.5v10A1.5 1.5 0 0 0 6.5 19h10a1.5 1.5 0 0 0 1.5-1.5V15M13 5h6v6M19 5l-8.5 8.5"/>'};
 
   /* ---------- lo visto ---------- */
   const leer=()=>AADatos.leer(CLAVE).items;
@@ -25,6 +25,23 @@ try{soundOn=localStorage.getItem('aa_partidas_sonido')!=='0';}catch(e){}
     const d=AADatos.leer(CLAVE);if(!!(d.items[id]&&d.items[id].s)===s)return;
     d.items[id]={s:s?1:0,t:Date.now()};AADatos.guardar(CLAVE,d);
     pintarVisto();
+  }
+
+  /* ---------- favoritas ---------- */
+  const favorita=id=>{const r=AADatos.leer(CLAVE_FAV).items[id];return !!(r&&r.s);};
+  function alternarFavorita(id){
+    const d=AADatos.leer(CLAVE_FAV),s=!(d.items[id]&&d.items[id].s);
+    d.items[id]={s:s?1:0,t:Date.now()};AADatos.guardar(CLAVE_FAV,d);pintarCorazones();
+  }
+  /* en la lista no se quita la tarjeta al momento: así un toque por error se deshace con otro */
+  function pintarCorazones(){
+    const it=AADatos.leer(CLAVE_FAV).items;
+    document.querySelectorAll('.pt-fav').forEach(b=>{
+      const s=!!(it[b.dataset.id]&&it[b.dataset.id].s),p=POR[b.dataset.id];if(!p)return;
+      b.setAttribute('aria-pressed',String(s));b.setAttribute('aria-label',(s?'Quitar de favoritas: ':'Guardar en favoritas: ')+p.n+', '+p.y);
+      const t=b.querySelector('span');if(t)t.textContent=s?'Guardada':'Guardar';
+    });
+    if(pestana==='f')pintarCuentaFav();
   }
 
   /* ---------- sello: matasellos con el año y el lugar ---------- */
@@ -50,12 +67,13 @@ try{soundOn=localStorage.getItem('aa_partidas_sonido')!=='0';}catch(e){}
   const lado=(p,c)=>'<span class="pt-lado'+(p.r===c?' gana':'')+'"><i class="'+c+'"></i>'+esc(c==='w'?p.w:p.b)+'</span>';
   function tarjeta(p){
     const v=vista(p.id);
-    return '<button class="pt-carta" type="button" data-id="'+p.id+'">'+sello(p)
+    return '<div class="pt-item"><button class="pt-carta" type="button" data-id="'+p.id+'">'+sello(p)
       +'<span class="pt-carta-txt"><b>'+esc(p.n)+'</b>'+lado(p,'w')+lado(p,'b')+'<small>'+esc(p.l)+(p.a?' · '+esc(p.a):'')+'</small></span>'
-      +'<span class="pt-carta-ico">'+(p.v?svg(IC.video):'')+(v?'<i class="hecho" title="Vista">'+svg(IC.bien)+'</i>':'')+'</span></button>';
+      +'<span class="pt-carta-ico">'+(p.v?svg(IC.video):'')+(v?'<i class="hecho" title="Vista">'+svg(IC.bien)+'</i>':'')+'</span></button><button class="pt-fav" type="button" data-id="'+p.id+'">'+svg(IC.cora)+'</button></div>';
   }
   function deJugador(n){return TODAS.filter(p=>p.w===n||p.b===n);}
   function base(){
+    if(pestana==='f')return TODAS.filter(p=>favorita(p.id));
     if(pestana==='v')return TODAS.filter(p=>vista(p.id));
     if(pestana==='j')return jugador?deJugador(jugador):[];
     return TODAS.filter(p=>p.t===pestana);
@@ -64,7 +82,9 @@ try{soundOn=localStorage.getItem('aa_partidas_sonido')!=='0';}catch(e){}
     const b=base(),conFiltro=pestana==='m'||pestana==='c';
     const l=conFiltro&&filtro==='ver'?b.filter(p=>!vista(p.id)):b;
     listaDe=l.map(p=>p.id);
-    $('pt-titulo').textContent={m:'Memorables',c:'Campeones del mundo',j:jugador||'Jugadores',v:'Vistas'}[pestana];
+    $('pt-titulo').textContent={m:'Memorables',c:'Campeones del mundo',j:jugador||'Jugadores',v:'Vistas',f:'Favoritas'}[pestana];
+    $('pt-buscar').hidden=$('pt-orden').hidden=pestana!=='f'||!b.length;
+    if(pestana==='f'){pintarFavoritas(b);return;}
     $('pt-quitar').hidden=!(pestana==='j'&&jugador);
     $('pt-filtro').hidden=!conFiltro;
     $('pt-filtro').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.f===filtro)));
@@ -73,6 +93,27 @@ try{soundOn=localStorage.getItem('aa_partidas_sonido')!=='0';}catch(e){}
     if(pestana==='j'&&!jugador){pintarJugadores();return;}
     $('pt-rejilla').className='pt-rejilla';
     $('pt-rejilla').innerHTML=l.map(tarjeta).join('')||'<p class="pt-vacio">'+(pestana==='v'?'Aquí se guardan las partidas que termines de ver.':'Ya las viste todas. Están en «Vistas».')+'</p>';
+    pintarCorazones();
+  }
+  let orden='anio';
+  const llano=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const familia=p=>(p.a||'Otras').split(',')[0].replace(/ \(.*/,'');
+  function pintarCuentaFav(){const n=TODAS.filter(p=>favorita(p.id)).length;$('pt-cuenta').textContent=n===1?'1 partida':n+' partidas';}
+  function pintarFavoritas(b){
+    $('pt-quitar').hidden=$('pt-filtro').hidden=true;pintarCuentaFav();
+    $('pt-orden').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.o===orden)));
+    const q=llano(b.length?$('pt-busca').value:'').split(/\s+/).filter(Boolean);
+    const l=b.filter(p=>{const t=llano([p.n,p.w,p.b,p.a||'',p.l,p.e,p.y].join(' '));return q.every(x=>t.includes(x));});
+    let h='';
+    if(orden==='apertura'){
+      const g={};l.forEach(p=>(g[familia(p)]=g[familia(p)]||[]).push(p));
+      const f=Object.keys(g).sort((x,y)=>x.localeCompare(y,'es'));
+      h=f.map(k=>'<h2 class="pt-grupo">'+esc(k)+'</h2>'+g[k].map(tarjeta).join('')).join('');
+      listaDe=f.flatMap(k=>g[k].map(p=>p.id));
+    }else{h=l.map(tarjeta).join('');listaDe=l.map(p=>p.id);}
+    $('pt-rejilla').className='pt-rejilla';
+    $('pt-rejilla').innerHTML=h||'<p class="pt-vacio">'+(b.length?'Ninguna favorita coincide.':'Toca el corazón de una partida para guardarla aquí.')+'</p>';
+    pintarCorazones();
   }
   function pintarJugadores(){
     const m={};TODAS.forEach(p=>[p.w,p.b].forEach(n=>{(m[n]=m[n]||{n:n,t:0,g:0,y:p.y}).t++;if(ganador(p)===n)m[n].g++;}));
@@ -82,7 +123,7 @@ try{soundOn=localStorage.getItem('aa_partidas_sonido')!=='0';}catch(e){}
     $('pt-rejilla').innerHTML='<h2>Campeones del mundo</h2><div class="pt-personas">'+camp.map(fila).join('')+'</div><h2>Otros grandes jugadores</h2><div class="pt-personas">'+resto.map(fila).join('')+'</div>';
   }
   function irPestana(v){
-    pestana=v;jugador=null;
+    pestana=v;jugador=null;$('pt-busca').value='';
     document.querySelectorAll('#tabs .tab').forEach(t=>t.classList.toggle('active',t.dataset.v===v));
     cerrarPartida(true);pintarLista();scrollTo(0,0);
   }
@@ -101,7 +142,8 @@ try{soundOn=localStorage.getItem('aa_partidas_sonido')!=='0';}catch(e){}
     const otro=p.r==='w'?'b':'w';
     state.orient=p.r;
     $('pt-arriba').innerHTML=franja(p,otro);$('pt-abajo').innerHTML=franja(p,p.r);
-    $('pt-atras').querySelector('span').textContent=pestana==='j'&&jugador?jugador:{m:'Memorables',c:'Mundiales',v:'Vistas',j:'Jugadores'}[pestana];
+    $('pt-atras').querySelector('span').textContent=pestana==='j'&&jugador?jugador:{m:'Memorables',c:'Mundiales',v:'Vistas',j:'Jugadores',f:'Favoritas'}[pestana];
+    $('pt-guardar').dataset.id=id;pintarCorazones();
     $('pt-sello').innerHTML=sello(p,true);
     $('pt-nombre').textContent=p.n;$('pt-idea').textContent=p.i;
     const d=[['Torneo',p.e],['Lugar',p.l+', '+p.y]];
@@ -326,6 +368,9 @@ try{soundOn=localStorage.getItem('aa_partidas_sonido')!=='0';}catch(e){}
   $('b-home').onclick=()=>irPestana('m');
   $('pt-filtro').addEventListener('click',e=>{const b=e.target.closest('button');if(b){filtro=b.dataset.f;pintarLista();}});
   $('pt-quitar').onclick=()=>{jugador=null;pintarLista();scrollTo(0,0);};
+  $('pt-orden').addEventListener('click',e=>{const b=e.target.closest('button');if(b){orden=b.dataset.o;pintarLista();}});
+  $('pt-busca').addEventListener('input',()=>pintarFavoritas(base()));
+  document.addEventListener('click',e=>{const b=e.target.closest('.pt-fav');if(b)alternarFavorita(b.dataset.id);});
   $('pt-rejilla').addEventListener('click',e=>{
     const c=e.target.closest('.pt-carta');if(c){abrir(c.dataset.id);return;}
     const j=e.target.closest('.pt-persona');if(j){jugador=j.dataset.j;pintarLista();scrollTo(0,0);}
@@ -359,7 +404,7 @@ try{soundOn=localStorage.getItem('aa_partidas_sonido')!=='0';}catch(e){}
   boardEl.addEventListener('pointerdown',e=>{if(state.freemode){x0=null;tocarCasilla(e);}else x0=e.clientX;});
   boardEl.addEventListener('pointerup',e=>{if(x0===null)return;const d=e.clientX-x0;x0=null;if(Math.abs(d)<8){parar();ir(ptr+(e.clientX>boardEl.getBoundingClientRect().left+boardEl.offsetWidth/2?1:-1));}else if(Math.abs(d)>36){parar();ir(ptr+(d<0?1:-1));}});
   boardEl.addEventListener('pointercancel',()=>{x0=null;});
-  window.addEventListener('storage',e=>{if(!e.key||e.key===CLAVE){if(abierta)pintarVisto();else pintarLista();}});
+  window.addEventListener('storage',e=>{if(!e.key||e.key===CLAVE||e.key===CLAVE_FAV){if(abierta){pintarVisto();pintarCorazones();}else pintarLista();}});
   document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='hidden')parar();});
 
   $('pt-total').textContent=TODAS.length+' partidas históricas';

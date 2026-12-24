@@ -15,7 +15,7 @@ La compilación se detiene si las versiones o esa lista no coinciden. El APK, `C
 ## Código
 - Común a PC1, PC2 y Aprende: `pc-*.js` y `pc-*.css`. PC1 y Aprende comparten además `pc-tactica.*`.
 - `pc-tablero.js` y `pc-motor.js` (arranque de Stockfish) los usan las cuatro secciones; Partidas adapta `tryMove` en `partidas.js`.
-- Partidas (`index4.html`): `partidas.js`, `partidas-datos.js`; validar con `node tools/partidas/validar.cjs`. Se guarda en `aa_partidas_v1`.
+- Partidas (`index4.html`): `partidas.js`, `partidas-datos.js`; validar con `node tools/partidas/validar.cjs`. Lo visto se guarda en `aa_partidas_v1` y lo favorito en `aa_partidas_favoritas_v1`.
 - Sincronización: `pc-fusion.js` (PC1 y PC2, dato por dato) y `aa-datos.js` (Aprende y Partidas).
 - Sin internet: `sw.js` (no se usa en la app Android).
 - Copia para probar sin publicar: `python3 tools/copia-de-prueba.py CARPETA DIRECCION`.

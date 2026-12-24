@@ -2,7 +2,7 @@
 <html lang="es" data-piel data-seccion="pt">
 <head>
 <link rel="preload" href="partidas-datos.js?v=2" as="script">
-<link rel="preload" href="partidas.js?v=3" as="script">
+<link rel="preload" href="partidas.js?v=4" as="script">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0F1411">
@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="c17/fuentes.css?v=3">
 <link rel="stylesheet" href="c17/tokens.css?v=8">
 <link rel="stylesheet" href="c17/piel.css?v=15">
-<link rel="stylesheet" href="partidas.css?v=3">
+<link rel="stylesheet" href="partidas.css?v=4">
 <script src="c17/piel.js?v=9" defer></script>
 <script src="c17/fondos.js?v=5"></script>
 </head>
@@ -40,6 +40,7 @@
     <button class="tab" type="button" data-v="c">Mundiales</button>
     <button class="tab" type="button" data-v="j">Jugadores</button>
     <button class="tab" type="button" data-v="v">Vistas</button>
+    <button class="tab" type="button" data-v="f">Favoritas</button>
   </nav>
 </header>
 
@@ -50,13 +51,20 @@
     <div class="pt-filtro" id="pt-filtro" role="group" aria-label="Qué partidas ver">
       <button type="button" data-f="ver" aria-pressed="true">Por ver</button><button type="button" data-f="todas" aria-pressed="false">Todas</button>
     </div>
+    <div class="pt-filtro" id="pt-orden" role="group" aria-label="Ordenar favoritas" hidden>
+      <button type="button" data-o="anio" aria-pressed="true">Por año</button><button type="button" data-o="apertura" aria-pressed="false">Por apertura</button>
+    </div>
+    <label class="pt-buscar" id="pt-buscar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.800" cy="10.800" r="6.300"/><path d="M15.500 15.500L20 20"/></svg><input id="pt-busca" type="search" placeholder="Jugador, apertura o año" aria-label="Buscar en favoritas" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></label>
   </div>
   <div class="pt-rejilla" id="pt-rejilla"></div>
 </main>
 
 <section class="pt-partida" id="pt-partida" hidden>
   <div class="boardcol">
-    <button class="pt-volver" id="pt-atras" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span></span></button>
+    <div class="pt-barra">
+      <button class="pt-volver" id="pt-atras" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span></span></button>
+      <button class="pt-fav pt-fav-g" id="pt-guardar" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.300S3.600 15.400 3.600 9.400A4.700 4.700 0 0 1 12 6.500a4.700 4.700 0 0 1 8.400 2.900c0 6-8.400 10.900-8.400 10.900z"/></svg><span></span></button>
+    </div>
     <div class="pt-jug" id="pt-arriba"></div>
     <div class="frame"><div class="board" id="board"></div></div>
     <div class="pt-jug" id="pt-abajo"></div>
@@ -106,9 +114,9 @@
 <script src="pc-ajedrez.js?v=1"></script>
 <script src="pc-tablero.js?v=4"></script>
 <script src="pc-motor.js?v=1"></script>
-<script src="aa-datos.js?v=20261224-partidas"></script>
+<script src="aa-datos.js?v=20261224-favoritas"></script>
 <script src="partidas-datos.js?v=2"></script>
-<script src="partidas.js?v=3"></script>
+<script src="partidas.js?v=4"></script>
 <script src="pc-sistema.js?v=2"></script>
 <script>partidasListas();</script>
 </body>

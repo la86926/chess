@@ -45,6 +45,22 @@ with sync_playwright() as p:
     g.goto('http://localhost:8765/index.html?metodo=4&partida=levitsky-marshall-1912');g.wait_for_timeout(1500)
     f=[x for x in g.frames if 'index4' in x.url][0];ok(f.inner_text('#pt-nombre')=='La lluvia de oro','enlace directo a una partida')
     g.goto('http://localhost:8765/index.html');g.wait_for_timeout(1200);ok('index4' in g.frames[1].url or any('index4' in x.url for x in g.frames),'recuerda la sección al volver')
+    # favoritas: corazón en la tarjeta y en la partida, pestaña, búsqueda, orden y copia al recargar
+    f=[x for x in g.frames if 'index4' in x.url][0];f.click('.tab[data-v=f]',force=True) if f.is_visible('#tabs') else f.evaluate("document.querySelector('.tab[data-v=f]').click()")
+    ok(f.locator('.pt-vacio').count()==1 and not f.is_visible('#pt-buscar'),'Favoritas empieza vacía')
+    f.click('.tab[data-v=m]');f.click('[data-f=todas]');f.click('.pt-fav[data-id="kasparov-topalov-1999"]');ok(f.is_visible('#pt-lista') and f.get_attribute('.pt-item .pt-fav[data-id="kasparov-topalov-1999"]','aria-pressed')=='true','el corazón guarda sin abrir la partida')
+    for i in ('mundial-1972','shirov-polgar-1994','wei-bruzon-2015'):
+        f.evaluate("i=>ptAbrir(i)",i);f.click('#pt-guardar')
+    ok(f.inner_text('#pt-guardar').strip()=='Guardada','corazón dentro de la partida');f.click('#pt-atras');f.click('.tab[data-v=f]')
+    ids=lambda:f.evaluate("[...document.querySelectorAll('.pt-carta')].map(x=>x.dataset.id)")
+    ok(ids()==['mundial-1972','shirov-polgar-1994','kasparov-topalov-1999','wei-bruzon-2015'],'pestaña Favoritas por año')
+    for q,n in (('polgar',1),('SICILIANA',2),('1999',1),('siciliana wei',1),('zzz',0)):
+        f.fill('#pt-busca',q);ok(len(ids())==n,'buscar «%s»: %d'%(q,n))
+    f.fill('#pt-busca','');f.click('[data-o=apertura]');ok(f.evaluate("[...document.querySelectorAll('.pt-grupo')].map(x=>x.textContent)")==['Defensa Pirc','Defensa Siciliana','Gambito de Dama rehusado'],'agrupa por apertura')
+    f.click('.pt-item .pt-fav[data-id="mundial-1972"]');ok(len(ids())==4 and f.inner_text('#pt-cuenta')=='3 partidas','quitar no hace saltar la lista')
+    f.click('.tab[data-v=m]');f.click('.tab[data-v=f]');ok(len(ids())==3,'y al volver ya no está')
+    f.click('.pt-carta >> nth=0');ok(f.inner_text('#pt-atras').strip()=='Favoritas','volver a Favoritas');f.click('#pt-atras')
+    g.reload();g.wait_for_timeout(1200);f=[x for x in g.frames if 'index4' in x.url][0];f.click('.tab[data-v=f]');ok(len(ids())==3,'se conservan al recargar')
     # Stockfish: analiza, deja mover, guarda la variante aparte y vuelve a la partida
     f=[x for x in g.frames if 'index4' in x.url][0];f.evaluate("ptAbrir('kasparov-topalov-1999')")
     def hasta(js,s=20):
@@ -70,9 +86,9 @@ with sync_playwright() as p:
     f.evaluate("ptAbrir('capablanca-marshall-1918')");f.click('#b-edit')
     for w,h in [(320,568),(375,667),(768,1024),(1024,700),(1440,900)]:
         g.set_viewport_size({'width':w,'height':h});f=[x for x in g.frames if 'index4' in x.url][0]
-        for q in ("ptAbrir('capablanca-marshall-1918')","document.querySelector('.tab[data-v=j]').click()","document.querySelector('.tab[data-v=c]').click()"):
+        for q in ("ptAbrir('capablanca-marshall-1918')","document.querySelector('.tab[data-v=j]').click()","document.querySelector('.tab[data-v=c]').click()","document.querySelector('.tab[data-v=f]').click()"):
             f.evaluate(q);g.wait_for_timeout(120)
-            if f.evaluate('document.documentElement.scrollWidth>innerWidth+1'): ok(False,'desborde a %d px: %s'%(w,q))
+            if f.evaluate("document.documentElement.scrollWidth>innerWidth+1||[...document.querySelectorAll('.tabs .tab')].some(t=>t.offsetParent&&(t.scrollWidth>t.clientWidth+1||t.getBoundingClientRect().right>innerWidth))"): ok(False,'desborde a %d px: %s'%(w,q))
     ok(not err,'sin errores de JavaScript '+' | '.join(err[:3]))
     b.close()
 print('\nRESULTADO:','TODO CORRECTO' if not mal else 'FALLOS: %d'%len(mal));sys.exit(1 if mal else 0)

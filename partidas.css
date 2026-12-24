@@ -32,6 +32,24 @@ html[data-modo="oscuro"] .pt-lado i,html[data-modo="oscuro"] .pt-jug>i{box-shado
 .pt-carta-ico .hecho svg{width:15px;height:15px;stroke-width:2.6}
 .pt-vacio{grid-column:1/-1;margin:2.5rem auto;max-width:34ch;text-align:center;color:var(--c-tinta2)}
 
+/* favoritas */
+.pt-item{position:relative;display:grid;min-width:0}
+.pt-carta-ico{align-self:end;flex-direction:row-reverse;gap:.35rem;min-width:44px;justify-content:center;min-height:24px;margin-right:-.35rem}
+.pt-fav{position:absolute;top:.35rem;right:.35rem;display:grid;place-items:center;width:48px;height:48px;padding:0;border:0;border-radius:50%;background:none;color:var(--c-tinta3);touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.pt-fav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.700;stroke-linejoin:round;transition:transform .3s cubic-bezier(.3,1.900,.5,1),fill .15s}
+.pt-fav:active svg{transform:scale(.78)}
+.pt-fav[aria-pressed="true"]{color:#D92B5A}
+.pt-fav[aria-pressed="true"] svg{fill:currentColor}
+html[data-modo="oscuro"] .pt-fav[aria-pressed="true"]{color:#FF6B8F}
+.pt-barra{display:flex;align-items:center;justify-content:space-between;gap:.5rem}
+.pt-fav-g{position:static;display:inline-flex;align-items:center;gap:.4rem;width:auto;height:44px;padding:0 .8rem;border-radius:999px;color:var(--c-tinta2);font-size:.95rem;font-weight:580}
+.pt-grupo{grid-column:1/-1;margin:.7rem 0 -.1rem .2rem;font-size:1.05rem;font-weight:650;letter-spacing:-.02em;color:var(--c-tinta)}
+.pt-grupo:first-child{margin-top:0}
+.pt-buscar{flex:1 0 100%;display:flex;align-items:center;gap:.55rem;min-height:46px;padding:0 .9rem;border-radius:14px;background:var(--c-relleno);color:var(--c-tinta3)}
+.pt-buscar svg{flex:0 0 auto;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.900;stroke-linecap:round}
+.pt-buscar input{flex:1;min-width:0;height:44px;padding:0;border:0;background:none;color:var(--c-tinta);font:inherit;font-size:16px;outline:none;-webkit-appearance:none;appearance:none}
+.pt-buscar:focus-within{box-shadow:0 0 0 2px var(--c-sec)}
+
 /* sello */
 .pt-sello{display:block;width:100%;height:auto;overflow:visible}
 .pt-sello .papel{fill:var(--c-sec-t)}
@@ -159,10 +177,11 @@ html[data-modo="oscuro"] .pt-partida .moves .brillante em{color:#5BEBDD}
 .pt-partida .moves .brillante.now em{color:inherit!important}
 .pt-nav{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
 .pt-nav .btn{justify-content:center;min-height:48px;font-weight:600}
-.pt-carta:focus-visible,.pt-persona:focus-visible,.pt-partida button:focus-visible,.pt-volver:focus-visible,.pt-filtro button:focus-visible,.pt-poner:focus-visible{outline:2px solid var(--c-sec);outline-offset:2px}
+.pt-carta:focus-visible,.pt-fav:focus-visible,.pt-persona:focus-visible,.pt-partida button:focus-visible,.pt-volver:focus-visible,.pt-filtro button:focus-visible,.pt-poner:focus-visible{outline:2px solid var(--c-sec);outline-offset:2px}
 @media(hover:hover){.pt-carta:hover{transform:translateY(-2px);box-shadow:0 0 0 .5px var(--c-linea2),var(--c-s2)}.pt-persona:hover{background:var(--c-relleno)}.pt-ctrl button:not(.play):hover:not(:disabled){background:var(--c-relleno2)}}
 @media(max-width:880px){.pt-partida{grid-template-columns:minmax(0,1fr)}.pt-partida .sidecol{max-width:620px;width:100%;margin:0 auto}}
 @media(max-width:600px){
+  [data-seccion="pt"] .tabs .tab{flex:1 1 auto;padding-left:.2rem;padding-right:.2rem;font-size:.76rem;letter-spacing:-.015em}
   .pt-lista{padding:.7rem .7rem 2.500rem}
   .pt-partida{padding:0 .35rem 2.500rem;gap:.9rem}
   .pt-partida .pt-volver{margin-left:.1rem}
@@ -173,3 +192,4 @@ html[data-modo="oscuro"] .pt-partida .moves .brillante em{color:#5BEBDD}
 @media(prefers-reduced-motion:reduce){.pt-carta,.pt-ctrl button,.pt-poner i{transition:none}}
 /* en computadora, tablero, nombres y controles caben juntos en la pantalla */
 @media(min-width:881px){.pt-partida .boardcol{max-width:max(400px,min(620px,calc(100dvh - 235px)))}}
+@media(max-width:374px){[data-seccion="pt"] .tabs{gap:0;padding:2px}[data-seccion="pt"] .tabs .tab{padding-left:.1rem;padding-right:.1rem;font-size:.68rem;letter-spacing:-.03em}}
