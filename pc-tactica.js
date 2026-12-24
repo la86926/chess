@@ -702,7 +702,7 @@ $('g-dia').onclick=()=>{graficaModo='dia';$('g-dia').classList.add('active');$('
 
 $('b-hist-open').onclick=()=>{ renderHistorial(); renderGrafica(); $('hist-modal').classList.add('open'); };
 
-/* ---- Plan de entrenamiento (traído del Método PC2) ---- */
+/* ---- Plan de entrenamiento: la pantalla y los repasos están en pc-plan.js ---- */
 let trainingGoal=(function(){var n=parseInt(localStorage.getItem(PC_CLAVE+'daily_goal'),10);return n>=5&&n<=50?n:10;})();
 let errorBook=loadErrorBook();
 
@@ -723,42 +723,6 @@ function rachaDeDias(){
   while(dias[fechaClave(cursor.getTime())]){racha++;cursor.setDate(cursor.getDate()-1);}
   return racha;
 }
-function erroresPendientes(){
-  return Object.keys(errorBook).map(function(k){return errorBook[k];}).filter(function(e){return e&&!e.mastered;}).sort(function(a,b){return (b.last||0)-(a.last||0);});
-}
-function numeroRecomendado(){
-  const pendientes=erroresPendientes();
-  if(pendientes.length)return pendientes[0].n;
-  if(!PUZZLES.length)return null;
-  const actual=curr()?curr().n:1,total=PUZZLES.length;
-  const orden=PUZZLES.slice().sort(function(a,b){
-    return ((a.n-actual+total)%total)-((b.n-actual+total)%total);
-  });
-  let libre=null;
-  for(let i=0;i<orden.length;i++){if(!solved.has(orden[i].n)){libre=orden[i];break;}}
-  return (libre||orden[0]).n;
-}
-function renderPlanEntrenamiento(){
-  const hoy=resueltosHoy(),pendientes=erroresPendientes(),pct=Math.min(1,hoy/trainingGoal);
-  $('plan-today').textContent=hoy;$('plan-goal').textContent=trainingGoal;$('plan-goal-label').textContent='de '+trainingGoal+' hoy';
-  $('goal-ring').style.setProperty('--goal',(pct*360)+'deg');
-  $('plan-day-streak').textContent=rachaDeDias();
-  $('plan-unresolved').textContent=Math.max(0,PUZZLES.length-solved.size);
-  $('plan-errors').textContent=pendientes.length;
-  const recomendado=numeroRecomendado();
-  $('plan-next-title').textContent=pendientes.length?'Repasa el ejercicio '+recomendado:'Continúa construyendo patrones';
-  $('plan-next-text').textContent=pendientes.length
-    ?'Esta posición está en tu cuaderno porque tuvo un error, una pista o la solución vista. Dos resoluciones limpias la marcarán como dominada.'
-    :'No tienes errores pendientes. El sistema te propondrá el siguiente ejercicio aún no resuelto.';
-  $('plan-message').textContent=hoy>=trainingGoal?'Meta diaria completada':'Llevas '+hoy+' de '+trainingGoal+' ejercicios únicos hoy';
-  const list=$('error-list');
-  if(!pendientes.length){list.innerHTML='<div class="error-empty">Tu cuaderno está limpio. Los ejercicios difíciles aparecerán aquí automáticamente.</div>';return;}
-  list.innerHTML=pendientes.slice(0,12).map(function(e){
-    const causa=[];if(e.errors)causa.push(e.errors+' error'+(e.errors===1?'':'es'));if(e.hints)causa.push(e.hints+' pista'+(e.hints===1?'':'s'));if(e.solutions)causa.push(e.solutions+' solución'+(e.solutions===1?'':'es'));
-    return '<button class="error-item" type="button" data-error-n="'+e.n+'"><span class="error-number">'+e.n+'</span><span class="error-copy"><strong>Ejercicio '+e.n+'</strong><span>'+causa.join(' · ')+'</span></span><span class="error-score">'+(e.clean||0)+'/2 limpias</span></button>';
-  }).join('');
-}
-
 /* Frase del día: reemplaza la dedicatoria anterior */
 const FRASES_AJEDREZ=[
   'Golpe tras golpe sobre el mismo punto: así se graban los patrones.',
@@ -807,16 +771,16 @@ function planCerrar(){
 }
 function irDesdePlan(n){if(!n)return;planCerrar();const tab=document.querySelector('.tab[data-v="train"]');if(tab)tab.click();jumpToNumber(n);}
 
-$('b-gift').onclick=()=>{renderPlanEntrenamiento();prepararCaballoFrase();pintarFrase(false);planAbrir();};
+$('b-gift').onclick=()=>{if(window.pcPlan)pcPlan.render();prepararCaballoFrase();pintarFrase(false);planAbrir();};
 $('b-gift-close').onclick=()=>planCerrar();
 $('gift-modal').addEventListener('click',e=>{if(e.target.id==='gift-modal')planCerrar();});
 $('frase-otra').onclick=()=>{fraseIndice=(fraseIndice+1)%FRASES_AJEDREZ.length;pintarFrase(true);};
 $('plan-continue').onclick=()=>irDesdePlan(parseInt(localStorage.getItem(PC_CLAVE+'ultimo'),10)||(curr()&&curr().n));
-$('plan-recommended').onclick=()=>irDesdePlan(numeroRecomendado());
-$('plan-errors-start').onclick=()=>{const e=erroresPendientes()[0];if(e)irDesdePlan(e.n);};
+const repasarOSeguir=()=>{planCerrar();if(pcPlan.hoy().length)pcPlan.repasar();else jumpToNumber(pcPlan.nuevo());};
+$('plan-recommended').onclick=repasarOSeguir;$('plan-errors-start').onclick=repasarOSeguir;
 $('error-list').onclick=e=>{const b=e.target.closest('[data-error-n]');if(b)irDesdePlan(Number(b.getAttribute('data-error-n')));};
-$('b-goal-minus').onclick=()=>{trainingGoal=Math.max(5,trainingGoal-5);try{localStorage.setItem(PC_CLAVE+'daily_goal',trainingGoal);}catch(e){}renderPlanEntrenamiento();};
-$('b-goal-plus').onclick=()=>{trainingGoal=Math.min(50,trainingGoal+5);try{localStorage.setItem(PC_CLAVE+'daily_goal',trainingGoal);}catch(e){}renderPlanEntrenamiento();};
+$('b-goal-minus').onclick=()=>{trainingGoal=Math.max(5,trainingGoal-5);try{localStorage.setItem(PC_CLAVE+'daily_goal',trainingGoal);}catch(e){}pcPlan.render();};
+$('b-goal-plus').onclick=()=>{trainingGoal=Math.min(50,trainingGoal+5);try{localStorage.setItem(PC_CLAVE+'daily_goal',trainingGoal);}catch(e){}pcPlan.render();};
 
 $('hist-list').onclick=e=>{
   const x=e.target.closest('.hist-x');

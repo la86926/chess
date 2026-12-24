@@ -17,6 +17,7 @@ ok(F.mismo(F.fusionar('wp_',est(r,{}),est(r2,{})).storage,r2),'con el mismo cont
 const c=f(est({wp_hist_log:'[{"n":9,"t":50}]',wp_solved_at:'{}',wp_hist_corte:'40'},{wp_hist_corte:40}),est({wp_hist_log:'[{"n":1,"t":5}]',wp_solved_at:'{"1":5}'},{}));
 ok(c.wp_hist_log==='[{"n":9,"t":50}]'&&c.wp_solved_at==='{}','un historial vaciado no vuelve desde otro dispositivo');
 ok(f(est({wp_hist_log:'[]',wp_hist_quitados:'[5]'},{}),est({wp_hist_log:'[{"n":1,"t":5}]'},{})).wp_hist_log==='[]','una fecha borrada no vuelve');
+ok(f(est({wp_reto:'{"2026-12-24":1}'},{wp_reto:9}),est({wp_reto:'{"2026-12-23":1}'},{wp_reto:1})).wp_reto==='{"2026-12-23":1,"2026-12-24":1}','los días del reto cumplidos en dos dispositivos se suman');
 let s=F.sellar({a:'1'},{},7,100);ok(s.cambio&&s.registro.a[0]===7,'lo que nunca se selló usa la fecha de la sección');
 let s2=F.sellar({a:'1'},s.registro,7,200);ok(!s2.cambio,'sin cambios no se resella');
 let s3=F.sellar({a:'2'},s.registro,7,200);ok(s3.cambio&&s3.registro.a[0]===200,'un cambio que nadie avisó se detecta');

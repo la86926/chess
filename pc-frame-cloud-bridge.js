@@ -114,7 +114,7 @@
         trainingGoal=(g>=5&&g<=50)?g:10;
       }catch(e){}
       try{ errorBook=loadErrorBook(); }catch(e){}
-      try{ if(typeof renderPlanEntrenamiento==='function') renderPlanEntrenamiento(); }catch(e){}
+      try{ if(window.pcPlan) pcPlan.render(); }catch(e){}
       try{
         explainThemeMode=localStorage.getItem('wp2_explain_theme')||'system';
         if(typeof aplicarTemaExplicacion==='function') aplicarTemaExplicacion(explainThemeMode);
@@ -126,7 +126,7 @@
         trainingGoal=(g1>=5&&g1<=50)?g1:10;
       }catch(e){}
       try{ errorBook=loadErrorBook(); }catch(e){}
-      try{ if(typeof renderPlanEntrenamiento==='function') renderPlanEntrenamiento(); }catch(e){}
+      try{ if(window.pcPlan) pcPlan.render(); }catch(e){}
       try{
         exThemeMode=localStorage.getItem('wp_explain_theme')||'system';
         if(typeof exAplicarTema==='function') exAplicarTema(exThemeMode);

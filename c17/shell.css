@@ -75,6 +75,16 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-f
 .anillos-txt li i{width:8px;height:8px;border-radius:50%;flex:0 0 8px}
 .anillos-txt li span{margin-left:auto;padding-left:10px;color:var(--c-tinta)}
 
+/* reto de hoy */
+.c-reto{display:grid;grid-template-columns:34px 1fr auto;align-items:center;column-gap:12px;width:100%;margin:0;padding:14px 17px;border:0;border-radius:var(--c-r-l);background:var(--c-sup);box-shadow:0 0 0 .5px var(--c-linea),var(--c-s1);color:var(--c-tinta);font-family:var(--c-ft);text-align:left;cursor:pointer;touch-action:manipulation;flex:0 0 auto}
+.c-reto-ico{width:34px;height:34px;display:grid;place-items:center;border-radius:11px;background:color-mix(in srgb,var(--c-pc1) 14%,transparent);color:var(--c-pc1)}
+.c-reto-ico svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.c-reto-ico .ok{opacity:0}
+.c-reto.hecho .c-reto-ico{background:color-mix(in srgb,var(--c-aa) 16%,transparent);color:var(--c-aa)}
+.c-reto.hecho .ok{opacity:1}
+.c-reto-dias{font-size:.86rem;font-weight:620;color:var(--c-tinta2);font-variant-numeric:tabular-nums;white-space:nowrap}
+.c-reto:focus-visible{outline:2px solid var(--c-acento);outline-offset:2px}
+
 /* lista agrupada de secciones */
 .grupo{display:flex;flex-direction:column;padding:5px;border-radius:var(--c-r-l);background:var(--c-sup);box-shadow:0 0 0 .5px var(--c-linea),var(--c-s1)}
 .app-choice{

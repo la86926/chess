@@ -5,7 +5,7 @@
 <link rel="preload" href="pc-posicional.css?v=1" as="style">
 <link rel="preload" href="pc-diseno.css?v=1" as="style">
 <link rel="preload" href="pc-ajedrez.js?v=1" as="script">
-<link rel="preload" href="pc-tablero.js?v=4" as="script">
+<link rel="preload" href="pc-tablero.js?v=5" as="script">
 <link rel="preload" href="pc-sistema.js?v=2" as="script">
 <!-- la piel se pide desde el principio, en paralelo con la página -->
 <link rel="preload" href="c17/tokens.css?v=9" as="style">
@@ -60,6 +60,7 @@
 </style>
 
 <link rel="stylesheet" href="pc-explica.css?v=1">
+<link rel="stylesheet" href="pc-plan.css?v=1">
 <link rel="stylesheet" href="c17/fuentes.css?v=3">
 <link rel="stylesheet" href="c17/tokens.css?v=9">
 <link rel="stylesheet" href="c17/piel.css?v=16">
@@ -228,7 +229,7 @@
   <p>Avanza con <span class="kbd">◂</span> y <span class="kbd">▸</span>, salta a cualquier número, o filtra por nivel: <strong>Fácil</strong> (1–339), <strong>Intermedio</strong> (340–739) y <strong>Avanzado</strong> (740–1000). También puedes usar el teclado: flechas <span class="kbd">←</span> <span class="kbd">→</span> para cambiar de ejercicio, <span class="kbd">H</span> para pista, <span class="kbd">S</span> solución, <span class="kbd">R</span> reiniciar, <span class="kbd">F</span> girar, <span class="kbd">E</span> explicación.</p>
 
   <h2><span class="k">05</span> Tu progreso se guarda</h2>
-  <p>Cada ejercicio resuelto queda guardado y, cuando vuelves, continúas en el ejercicio donde te quedaste en ese dispositivo. Con tu <strong>ID</strong> (en «Mi ID», en el menú) tu avance se guarda en la nube: entra con el mismo ID en otro dispositivo y recuperas tus ejercicios resueltos. También puedes <strong>exportar</strong> una copia de tu progreso a un archivo e <strong>importarla</strong> después. Lo ideal del método es repetir el mismo bloque varias veces: el progreso te ayuda a llevar la cuenta, pero el verdadero objetivo es la velocidad y la automatización (lee la pestaña <strong>Método</strong>).</p>
+  <p>Cada ejercicio resuelto queda guardado y, cuando vuelves, continúas en el ejercicio donde te quedaste en ese dispositivo. Con tu <strong>ID</strong> (en «Mi ID», en el menú) tu avance se guarda en la nube: entra con el mismo ID en otro dispositivo y recuperas tus ejercicios resueltos. También puedes <strong>exportar</strong> una copia de tu progreso a un archivo e <strong>importarla</strong> después. Los ejercicios que falles vuelven solos cuando toca repasarlos (mira la pestaña <strong>Método</strong>).</p>
 
   <div class="callout">Consejo: no muevas las piezas para «tantear». Calcula primero en tu cabeza la secuencia completa y solo entonces ejecútala. Así entrenas el cálculo, la comparación de planes y la comprensión posicional.</div>
  </div>
@@ -237,26 +238,23 @@
 <section class="view" id="v-method">
  <div class="reading">
   <h1>El Método PC2</h1>
-  <p class="lead">La idea es sencilla y exigente: resolver un mismo conjunto de ejercicios una y otra vez, cada vez más rápido, hasta que el reconocimiento de patrones se vuelva automático.</p>
+  <p class="lead">La idea es sencilla y exigente: resolver, entender el porqué y volver a lo que te costó, hasta que la idea salga sola.</p>
 
   <p>El nombre viene del PC (<em>wp</em>): golpe tras golpe sobre el mismo punto. En esta versión, ese «mismo punto» son los patrones posicionales que se repiten —estructuras de peones, casillas débiles, piezas mal ubicadas, rupturas y cambios favorables— y la repetición deliberada es lo que los graba en la memoria.</p>
 
-  <h2><span class="k">›</span> El ciclo de repetición</h2>
+  <h2><span class="k">›</span> Cómo trabajar</h2>
   <ol class="steps">
-    <li><strong>Elige un bloque.</strong> Por ejemplo todo el nivel Fácil, o un tramo de 100–200 ejercicios. Debe ser un conjunto fijo que repetirás entero.</li>
-    <li><strong>Primera vuelta.</strong> Resuélvelos todos con calma, calculando de verdad. Anota cuánto tardas y cuántos aciertas. No importa si es lento.</li>
-    <li><strong>Repite el mismo bloque.</strong> En la segunda vuelta reconocerás posiciones; irás más rápido y fallarás menos.</li>
-    <li><strong>Acelera en cada ciclo.</strong> El objetivo es reducir el tiempo de forma sostenida —idealmente acercándote a la mitad— manteniendo la precisión muy alta.</li>
-    <li><strong>Hasta automatizar.</strong> Terminas cuando recorres el bloque entero con rapidez y casi sin errores: las soluciones «se ven» sin calcular.</li>
+    <li><strong>Mira antes de mover.</strong> Calcula la línea completa en tu cabeza y solo entonces juega.</li>
+    <li><strong>Lee la explicación.</strong> Con el botón del libro ves qué mirar en la posición y cómo sigue cada jugada.</li>
+    <li><strong>Repasa lo que fallas.</strong> Cada error vuelve solo: al día siguiente, a los 3 días y a la semana.</li>
+    <li><strong>Hazlo tuyo.</strong> Cuando lo resuelves tres veces sin fallar, queda dominado.</li>
   </ol>
 
   <h2><span class="k">›</span> Por qué funciona</h2>
   <p>Evaluar cada posición desde cero es lento. Pero el cerebro reconoce patrones que ya ha visto muchas veces de forma casi instantánea. Al repetir el mismo material, conviertes el análisis lento en <strong>intuición posicional</strong>: en una partida real, la estructura aparece y tu mente identifica antes los planes candidatos.</p>
 
   <h2><span class="k">›</span> Recomendaciones prácticas</h2>
-  <p>Resuelve en tu cabeza la línea completa antes de mover. Sé honesto: solo cuenta como acertado si viste la idea principal, no solo el primer golpe. Repite el bloque con días de descanso entre ciclos. La constancia —pocos ejercicios al día, pero todos los días— rinde más que sesiones largas y esporádicas.</p>
-
-  <div class="callout">Los autores diseñaron el libro precisamente para esto: un conjunto cerrado de ejercicios pensado para repetirse. Este entrenador te da el mismo material con validación interactiva; el método lo pones tú.</div>
+  <p>Resuelve en tu cabeza la línea completa antes de mover. Sé honesto: solo cuenta como acertado si viste la idea principal, no solo el primer golpe. La constancia —pocos ejercicios al día, pero todos los días— rinde más que sesiones largas y esporádicas.</p>
  </div>
 </section>
 
@@ -387,15 +385,15 @@
         <article class="plan-stat"><span>Meta diaria</span><strong id="plan-goal">10</strong><div class="goal-stepper"><button id="b-goal-minus" type="button" aria-label="Reducir meta">−</button><button id="b-goal-plus" type="button" aria-label="Aumentar meta">+</button></div></article>
         <article class="plan-stat"><span>Racha de días</span><strong id="plan-day-streak">0</strong><small>con actividad</small></article>
         <article class="plan-stat"><span>Por resolver</span><strong id="plan-unresolved">0</strong><small>del libro</small></article>
-        <article class="plan-stat"><span>Errores pendientes</span><strong id="plan-errors">0</strong><small>para dominar</small></article>
+        <article class="plan-stat"><span>Repasos de hoy</span><strong id="plan-errors">0</strong><small id="plan-errors-total"></small></article>
       </section>
 
       <section class="error-book">
         <div class="section-heading">
-          <div><span class="workspace-eyebrow">CUADERNO DE ERRORES</span><h3>Posiciones para volver a mirar</h3></div>
-          <button class="text-action" id="plan-errors-start" type="button">Practicar la primera</button>
+          <div><span class="workspace-eyebrow">CUADERNO DE ERRORES</span><h3>Vuelven cuando toca</h3></div>
+          <button class="text-action" id="plan-errors-start" type="button">Repasar hoy</button>
         </div>
-        <p class="error-book-intro">Aquí entran los ejercicios con una jugada incorrecta, una pista o la solución vista. Se consideran dominados después de resolverlos limpiamente dos veces.</p>
+        <p class="error-book-intro">Lo que falles, o resuelvas con pista, vuelve al día siguiente, a los 3 días y a la semana. Tras tres veces sin fallar queda dominado.</p>
         <div class="error-list" id="error-list"></div>
       </section>
     </div>
@@ -435,7 +433,7 @@
 >
 
 <script src="pc-ajedrez.js?v=1"></script>
-<script src="pc-tablero.js?v=4"></script>
+<script src="pc-tablero.js?v=5"></script>
 <script src="pc-motor.js?v=1"></script>
 <script src="pc2-ejercicios.js?v=3"></script>
 <script>
@@ -1134,40 +1132,6 @@ function rachaDeDias(){
   while(dias.has(fechaClave(cursor.getTime()))){racha++;cursor.setDate(cursor.getDate()-1);}
   return racha;
 }
-function erroresPendientes(){
-  return Object.values(errorBook).filter(e=>!e.mastered).sort((a,b)=>(b.last||0)-(a.last||0));
-}
-function numeroRecomendado(){
-  const pendientes=erroresPendientes();
-  if(pendientes.length)return pendientes[0].n;
-  if(!PUZZLES.length)return null;
-  const actual=curr()?curr().n:1;
-  const orden=[...PUZZLES].sort((a,b)=>{
-    const da=(a.n-actual+PUZZLES.length)%PUZZLES.length,db=(b.n-actual+PUZZLES.length)%PUZZLES.length;
-    return da-db;
-  });
-  const libre=orden.find(p=>!solved.has(p.n));return (libre||orden[0]).n;
-}
-function renderPlanEntrenamiento(){
-  const hoy=resueltosHoy(),pendientes=erroresPendientes(),pct=Math.min(1,hoy/trainingGoal);
-  $('plan-today').textContent=hoy;$('plan-goal').textContent=trainingGoal;$('plan-goal-label').textContent='de '+trainingGoal+' hoy';
-  $('goal-ring').style.setProperty('--goal',(pct*360)+'deg');
-  $('plan-day-streak').textContent=rachaDeDias();
-  $('plan-unresolved').textContent=Math.max(0,PUZZLES.length-solved.size);
-  $('plan-errors').textContent=pendientes.length;
-  const recomendado=numeroRecomendado();
-  $('plan-next-title').textContent=pendientes.length?'Repasa el ejercicio '+recomendado:'Continúa construyendo patrones';
-  $('plan-next-text').textContent=pendientes.length
-    ?'Esta posición está en tu cuaderno porque tuvo un error, una pista o la solución vista. Dos resoluciones limpias la marcarán como dominada.'
-    :'No tienes errores pendientes. El sistema te propondrá el siguiente ejercicio aún no resuelto.';
-  $('plan-message').textContent=hoy>=trainingGoal?'Meta diaria completada':'Llevas '+hoy+' de '+trainingGoal+' ejercicios únicos hoy';
-  const list=$('error-list');
-  if(!pendientes.length){list.innerHTML='<div class="error-empty">Tu cuaderno está limpio. Los ejercicios difíciles aparecerán aquí automáticamente.</div>';return;}
-  list.innerHTML=pendientes.slice(0,12).map(e=>{
-    const causa=[];if(e.errors)causa.push(e.errors+' error'+(e.errors===1?'':'es'));if(e.hints)causa.push(e.hints+' pista'+(e.hints===1?'':'s'));if(e.solutions)causa.push(e.solutions+' solución'+(e.solutions===1?'':'es'));
-    return '<button class="error-item" type="button" data-error-n="'+e.n+'"><span class="error-number">'+e.n+'</span><span class="error-copy"><strong>Ejercicio '+e.n+'</strong><span>'+causa.join(' · ')+'</span></span><span class="error-score">'+(e.clean||0)+'/2 limpias</span></button>';
-  }).join('');
-}
 function abrirWorkspace(id){
   const fondo=$(id);if(!fondo)return;
   fondo.classList.add('open');fondo.setAttribute('aria-hidden','false');document.body.classList.add('workspace-open');
@@ -1178,15 +1142,15 @@ function abrirWorkspace(id){
 function cerrarWorkspace(id){$(id).classList.remove('open');$(id).setAttribute('aria-hidden','true');if(!document.querySelector('.workspace-bg.open'))document.body.classList.remove('workspace-open');}
 function irDesdePlan(n){if(!n)return;cerrarWorkspace('gift-modal');document.querySelector('.tab[data-v="train"]').click();jumpToNumber(n);}
 
-$('b-gift').onclick=()=>{renderPlanEntrenamiento();abrirWorkspace('gift-modal');};
+$('b-gift').onclick=()=>{pcPlan.render();abrirWorkspace('gift-modal');};
 $('b-gift-close').onclick=()=>cerrarWorkspace('gift-modal');
 $('gift-modal').addEventListener('click',e=>{if(e.target.id==='gift-modal')cerrarWorkspace('gift-modal');});
 $('plan-continue').onclick=()=>irDesdePlan(parseInt(localStorage.getItem('wp2_ultimo'),10)||(curr()&&curr().n));
-$('plan-recommended').onclick=()=>irDesdePlan(numeroRecomendado());
-$('plan-errors-start').onclick=()=>{const e=erroresPendientes()[0];if(e)irDesdePlan(e.n);};
+const repasarOSeguir=()=>{cerrarWorkspace('gift-modal');if(pcPlan.hoy().length)pcPlan.repasar();else jumpToNumber(pcPlan.nuevo());};
+$('plan-recommended').onclick=repasarOSeguir;$('plan-errors-start').onclick=repasarOSeguir;
 $('error-list').onclick=e=>{const b=e.target.closest('[data-error-n]');if(b)irDesdePlan(Number(b.dataset.errorN));};
-$('b-goal-minus').onclick=()=>{trainingGoal=Math.max(5,trainingGoal-5);localStorage.setItem('wp2_daily_goal',trainingGoal);renderPlanEntrenamiento();};
-$('b-goal-plus').onclick=()=>{trainingGoal=Math.min(50,trainingGoal+5);localStorage.setItem('wp2_daily_goal',trainingGoal);renderPlanEntrenamiento();};
+$('b-goal-minus').onclick=()=>{trainingGoal=Math.max(5,trainingGoal-5);localStorage.setItem('wp2_daily_goal',trainingGoal);pcPlan.render();};
+$('b-goal-plus').onclick=()=>{trainingGoal=Math.min(50,trainingGoal+5);localStorage.setItem('wp2_daily_goal',trainingGoal);pcPlan.render();};
 
 /* Explicación: ver pc-explica.js */
 let explainHistoryActive=false;
@@ -1423,6 +1387,8 @@ $('b-engine').onclick=()=>{
 
 <script>window.PC_EXPLICA_TEXTOS="pc2-explica-datos.js?v=2";</script>
 <script src="pc-explica.js?v=1"></script>
+<script src="pc-plan.js?v=1"></script>
+<script>pcPlan.pintar();</script>
 <script src="pc-sistema.js?v=2"></script>
 
 <script src="pc-compartir.js?v=3"></script>

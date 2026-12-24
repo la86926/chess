@@ -157,12 +157,16 @@ function load(p){
 
 stockfishPedido=false;
 mostrarBarraAnalisis(false);
-  try{ localStorage.setItem(PC_CLAVE+'ultimo', p.n); }catch(e){}
-  try{ sessionStorage.setItem(PC_CLAVE_PESTANA, p.n); }catch(e){}
+  /* un repaso o el reto no cambian «donde quedé» */
+  if(!(window.pcPlan&&pcPlan.enSesion())){
+    try{ localStorage.setItem(PC_CLAVE+'ultimo', p.n); }catch(e){}
+    try{ sessionStorage.setItem(PC_CLAVE_PESTANA, p.n); }catch(e){}
+  }
   anot().lista=[];
   renderHead(p); renderBoard(); renderMoves(); renderRef(p);
 
   setStatus(state.freemode?'free':'idle');
+  if(window.pcPlan)pcPlan.alCargar(p);
 }
 function renderHead(p){
   $('exno').textContent=p.n;
@@ -422,6 +426,7 @@ function onSolved(){
   if(!solved.has(p.n)){solved.add(p.n);saveSolved();}
   if(!solvedAt[p.n]){ solvedAt[p.n]=Date.now(); saveSolvedAt(); }
   histLog.unshift({n:p.n, t:Date.now()}); saveHistLog();
+  if(window.pcPlan)pcPlan.alResolver(p);
   lastStreak++;
 
 state.freemode=true;
@@ -913,12 +918,15 @@ function registrarIncidenciaEntrenamiento(tipo){
   if(tipo==='hint')e.hints=(e.hints||0)+1;
   if(tipo==='solution')e.solutions=(e.solutions||0)+1;
   e.clean=0;e.mastered=false;e.last=Date.now();errorBook[p.n]=e;saveErrorBook();
+  if(window.pcPlan)pcPlan.pintar();
 }
 function actualizarDominioDelError(n){
   const e=errorBook[n];if(!e)return;
   if(!state.attemptHadError&&!state.attemptUsedHint&&!state.attemptUsedSolution){
+    /* solo cuenta el día que toca: repetirlo enseguida no demuestra que se recuerda */
+    if(e.mastered||(window.pcPlan&&!pcPlan.toca(e)))return;
     e.clean=(e.clean||0)+1;
-    if(e.clean>=2)e.mastered=true;
+    if(e.clean>=3)e.mastered=true;
   }else{
     e.clean=0;e.mastered=false;
   }

@@ -113,8 +113,29 @@
     for(var i=0;i<a.length;i++)a[i].style.removeProperty('--o');
   }
   pintarAvance();
+
+  /* ---------- reto de hoy (pc-reto.js): se juega en PC1 ---------- */
+  var retoBtn=document.getElementById('c-reto');
+  function pintarReto(){
+    if(!retoBtn||!window.PCReto)return;
+    var hecho=PCReto.hecho(),r=PCReto.racha();
+    retoBtn.classList.toggle('hecho',hecho);
+    document.getElementById('c-reto-sub').textContent=hecho?'Cumplido. Mañana hay otro':'Una posición nueva cada día';
+    document.getElementById('c-reto-dias').textContent=r?r+(r===1?' día':' días'):'';
+    retoBtn.setAttribute('aria-label','Reto de hoy'+(hecho?', cumplido':'')+(r?'. Racha: '+r+(r===1?' día':' días'):''));
+  }
+  if(retoBtn)retoBtn.addEventListener('click',function(){
+    var b=document.querySelector('.app-choice[data-app="1"]'),t0=Date.now();
+    if(b.classList.contains('active'))document.getElementById('menu-button').click();else b.click();
+    (function espera(){
+      var w=null;try{w=document.getElementById('app-frame-1').contentWindow;}catch(e){}
+      if(b.classList.contains('active')&&w&&w.document.readyState==='complete'&&w.pcPlan){w.pcPlan.reto();return;}
+      if(Date.now()-t0<20000)setTimeout(espera,120);
+    })();
+  });
+  pintarReto();
   new MutationObserver(function(){
-    if(backdrop.classList.contains('open'))requestAnimationFrame(function(){requestAnimationFrame(pintarAvance);});
+    if(backdrop.classList.contains('open')){pintarReto();requestAnimationFrame(function(){requestAnimationFrame(pintarAvance);});}
     else setTimeout(vaciarAvance,400);
   }).observe(backdrop,{attributes:true,attributeFilter:['class']});
 

@@ -7,6 +7,7 @@
      · primera vez resuelto → la fecha más antigua de cada ejercicio
      · historial            → unión de eventos, menos los borrados
      · libro de errores     → el registro más reciente de cada ejercicio
+     · reto diario          → se suman los días cumplidos
    «registro» = {clave:[sello,huella]}. La huella es un resumen del valor:
    si no coincide, el dato cambió aunque nadie avisara (por ejemplo sin
    internet), y se sella en ese momento. No depende del DOM. */
@@ -59,7 +60,7 @@
       out[k]=String(ganaB?B[k]:A[k]);
       sellos[k]=Math.max(ha?ga:0,hb?gb:0);
     });
-    var K={r:pref+'solved',f:pref+'solved_at',h:pref+'hist_log',c:pref+'hist_corte',q:pref+'hist_quitados',e:pref+'error_book'};
+    var K={r:pref+'solved',f:pref+'solved_at',h:pref+'hist_log',c:pref+'hist_corte',q:pref+'hist_quitados',e:pref+'error_book',d:pref+'reto'};
     if(tiene(A,K.r)&&tiene(B,K.r))out[K.r]=juntar(A[K.r],B[K.r],resueltos);
     if(tiene(A,K.q)&&tiene(B,K.q))out[K.q]=juntar(A[K.q],B[K.q],function(x){x=parse(x);return Array.isArray(x)?x:[];},600);
     var corte=num(out[K.c]),quitados={};(parse(out[K.q])||[]).forEach(function(t){quitados[t]=1;});
@@ -85,6 +86,11 @@
         e[i]=!m[i]?n[i]:!n[i]?m[i]:(num(n[i]&&n[i].last)>=num(m[i]&&m[i].last)?n[i]:m[i]);
       });
       out[K.e]=JSON.stringify(e);
+    }
+    if(tiene(A,K.d)&&tiene(B,K.d)){
+      var da=parse(A[K.d])||{},db=parse(B[K.d])||{},d={};
+      Object.keys(da).concat(Object.keys(db)).sort().forEach(function(k){d[k]=1;});
+      out[K.d]=igual(d,db)?String(B[K.d]):igual(d,da)?String(A[K.d]):JSON.stringify(d);
     }
     return {storage:out,sellos:sellos};
   }

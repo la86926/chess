@@ -1,6 +1,7 @@
 /* Chess de L · cambios de cada versión, de la más nueva a la más antigua.
    En cada versión nueva se agrega una entrada aquí y se repite en version.json («novedades»). */
 window.C17_CAMBIOS=[
+  {v:'2.0.32',f:'24 dic 2026',c:['Reto de hoy: una posición nueva cada día, en el menú, con tu racha','PC1 y PC2: lo que falles vuelve solo al día siguiente, a los 3 días y a la semana']},
   {v:'2.0.31',f:'24 dic 2026',c:['Corrección de errores']},
   {v:'2.0.29',f:'24 dic 2026',c:['Corrección de errores']},
   {v:'2.0.27',f:'24 dic 2026',c:['Desliza desde el lado izquierdo para abrir el menú, y hacia la izquierda para ocultarlo','En el menú, Partidas ahora se llama «Las mejores partidas»','Al reproducir una partida, las jugadas pasan más despacio','En Aperturas hay más tiempo para leer cada explicación']},

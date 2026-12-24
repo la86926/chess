@@ -1,6 +1,7 @@
 {
-  "v": "2.0.31",
+  "v": "2.0.32",
   "novedades": [
-    "Corrección de errores"
+    "Reto de hoy: una posición nueva cada día, en el menú, con tu racha",
+    "PC1 y PC2: lo que falles vuelve solo al día siguiente, a los 3 días y a la semana"
   ]
 }
