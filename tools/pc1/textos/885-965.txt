@@ -1,0 +1,310 @@
+#885 La dama se ofrece en g3
+p Tu caballo de f5 mira a e7, h6 y g7. El peón de e6 lo ataca y la dama de c7 mira a h2.
+j Ofreces el cambio y amenazas mate en g7. Si toman tu dama, Cxe7+ gana una pieza con jaque.
+f Tu caballo sale comiendo en c6 y tienes un peón de más.
+#886 La torre gana el tiempo que falta
+p El caballo de f6 ataca a tu dama. La de e3 está dentro de tu campo y tu alfil de d6 llega a f4.
+j Lo eliminas. Si el peón retoma, Af4 atrapa a la dama.
+f Tu dama se salva y te quedas con una pieza de más.
+#887 Abrir la columna g sobre la dama
+p La dama de g5 está frente a su rey en la columna g. Tu torre de f8 llega a g8.
+j Das jaque. Si el peón toma, Tg8 clava a la dama.
+f La dama no puede salir de la columna.
+#888 El caballo tapa y prepara g2
+p Tu dama de d2 mira a f2, g2 y e3. El alfil de c5 ataca a tu torre y cuida f2.
+j Cierras su diagonal y amenazas mate en g2. Si lo toma, tu otro caballo retoma.
+f El mate en g2 o en e2 no tiene defensa.
+#889 La torre toma dos veces en d5
+p Tu dama de e3 llega a e5 con jaque. La torre de c7 está en esa diagonal y el alfil de d5 la tapa.
+j Tomas con una torre. Si cambian y retoman, De5+ gana la torre de c7.
+#890 El peón abre la diagonal a la dama
+p Tu dama de g3 mira a b8 y c7, tapada por tu peón de d6. El rey de a8 no tiene salida.
+j Avanzas. Si comen el alfil, Dc7 encierra al rey; si toman el peón, Db8 es mate.
+#891 Un peón para encerrar al alfil
+p El alfil de a5 da jaque y no tiene muchas casillas. Tu dama de d1 llega a b3.
+j Tapas atacándolo. Si el peón toma, Db3 mira a d5 y a b4.
+f Recuperas el peón y ganas una pieza.
+#892 La torre se queda en la séptima
+p La torre de d7 está atacada por el alfil de c6. Los dos alfiles negros están en la columna c.
+j La metes en c7. Si la dama la toma, comes en c7 y sigues ganando.
+f Uno de los dos alfiles cae.
+#893 El caballo deja libre a la dama
+p Tu dama de h5 mira a f7 y tu alfil de h6 le quita g7. El alfil de c5 mira a g1.
+j Entras en e5. Si el peón toma, Dxe5+ da mate en g7.
+f Cxf7 es mate y no hay forma de pararlo.
+#894 El peón de e6 y el salto a f5
+p El caballo de e5 ataca a tu alfil. Tu caballo de d4 llega a f5, contra e7 y d6.
+j Tomas en e6. Si el peón retoma, Cf5 recupera la pieza con ventaja.
+f Has ganado un peón y tu caballo ataca a la dama.
+#895 La caza por la columna b
+p El rey de b6 está solo. Tus torres de d4 y e5 y tu dama lo rodean.
+j Das jaque. Si el peón toma, Td6+ y tu dama lo sigue.
+f Es mate en la siguiente.
+#896 El alfil apunta a la dama y a c7
+p Tu torre de e1 mira a e8 por la columna, que tu alfil de e3 tapaba. La dama de d6 cuida a su alfil.
+j Atacas a la dama y destapas la torre. Si toma en f4, Txe8 es mate.
+f El alfil de c7 o el mate: pierden una pieza.
+#897 Dos piezas por la diagonal del rey
+p La dama de f8 defiende a la torre de g7, clavada por tus piezas. Tu alfil de g2 llega a d5.
+j Tomas en e6. Si el caballo retoma, Ad5 lo clava contra su rey.
+f Tu peón c corre y la torre clavada cae.
+#898 La torre de b6 está clavada
+p Las torres se miran en c5 y d5. Tu torre de b4 clava al caballo de b5 contra la torre de b6.
+j Cambias. Luego tu caballo ataca d5 y el caballo no puede moverse bien.
+f Tu peón de a7 corona.
+#899 El caballo tapa la columna de otra manera
+p Las torres se enfrentan en la columna h, con tu caballo de h3 en medio. Desde f2 atacaría a d3, d1 y h1.
+j Lo quitas atacando. Si el alfil toma, comes en h2 dos veces.
+f Has ganado material y la columna h es tuya.
+#900 El caballo cierra a la dama
+p Tu dama de e4 mira a g2 y e2. Tu torre de f8 apunta a f2 y la dama de a5 a tu peón de d5.
+j Amenazas mate en g2. Si el peón toma, Dxe3+ y tu torre entra en f2.
+f El rey sale y tu dama lo persigue.
+#901 El alfil rompe h6
+p Tu dama de f3 mira a f6. El rey de g7 defiende h6 y a su caballo.
+j Tomas con jaque. Si el rey come, Dxf6+ lo saca; si va a g6, tu caballo entra en d5.
+#902 El alfil en d5 no se puede comer
+p Tu torre de b7 y tu alfil miran al alfil de f7, junto a su rey. Tu torre de e2 mira a e8.
+j Lo ofreces ahí. Si lo toma, Txe8 es mate; si cambian torres, comes con jaque.
+f Tu torre en la séptima da mate o gana el caballo.
+#903 Quitar al alfil que cuida f6
+p Tu caballo de h5 mira a f6. El alfil de e7 es quien defiende esa casilla.
+j Lo tomas con la torre. Si la torre retoma, Cf6+; si es la dama, Ag5.
+f Has ganado material y tu alfil queda muy activo.
+#904 El rey en el centro sin casillas
+p El rey de e4 cuida a su torre de d3. Tus torres de d2 y f2 le quitan la segunda fila.
+j Lo echas con el peón. Si va a e5, abandona a la torre.
+#905 La torre desvía a la dama
+p La dama de d8 cuida a8 y d7. Tu alfil de d3 llega a a6 y tu dama a a8.
+j La atacas. Si toma en e7, Aa6 abre el camino y Da8 es mate.
+#906 El caballo contra la torre de c7
+p Las torres y los alfiles están en la columna d. Tu peón de c5 mira a b6.
+j La atacas. Si el alfil toma, Txd8+ y tu peón entra en b6 con jaque.
+f Has ganado un peón y tus peones pasados corren.
+#907 El caballo aprovecha h6
+p Tu alfil de h6 le quita f8 y g7 al rey. Tu dama de c1 llega a g5.
+j Entra en f5 contra e7. Si el peón toma, Dg5+ y Dxg7 es mate.
+f Desde d6 tu caballo ataca a las dos torres.
+#908 Piezas sueltas en b7 y b6
+p El peón de h6 ataca a tu alfil. El caballo de b6 y el alfil de b7 están en tu columna.
+j Cambias en f6. Luego Aa6 ataca al alfil de b7, que cubre al caballo.
+f Has ganado una pieza por un peón.
+#909 El peón e desvía a la dama
+p La dama de d5 cuida al alfil de d2. Tu torre de c2 lo ataca y las damas se miran.
+j La echas. Si toma en e4, comes en d2 con ventaja.
+f La torre clava al alfil y su dama no puede quedarse.
+#910 El caballo abre f8 y f7
+p Tu dama de f4 mira a f7. La torre de f8 y el rey de h7 cuidan ese peón.
+j Tomas en g6. Si el peón retoma, comes en f8; si el rey come, Df5 es mate.
+f Tu torre entra en f7 y el rey no escapa.
+#911 El caballo destapa la séptima
+p Tu caballo de c7 está atacado por la torre de d7. Tu torre de a7 está detrás de él.
+j Sales con jaque y miras a f4. Si el peón toma, comes la torre de d7.
+#912 Atraer a la torre de c7
+p El rey de a8 depende de b7. Tu alfil de a6 y tu torre de b3 apuntan ahí.
+j Tomas en c5. Si la torre retoma, abandona b7 y Ab7+ gana la dama.
+f Recuperas todo con la dama contra torre y dos piezas.
+#913 La torre toma el peón f
+p El alfil de c1 ataca a tu torre de f4. Tu alfil de f5 mira a e4 y tu dama a f2.
+j Tomas en f3. Si el rey retoma, Axe4+ y tu dama entra en f2.
+f El rey sigue huyendo y el ataque no se detiene.
+#914 El peón h echa al caballo
+p El caballo de g3 cuida e2 y e4. Tu caballo de f4 llega a h3 y e2.
+j Lo atacas. Si va a e4, lo cambias y Ch3+ gana la torre de f2.
+#915 Cambiar damas y coronar
+p Las negras amenazan mate en g2. Tu peón de d6 está a dos pasos.
+j Das jaque. Si cambian damas, tu caballo retoma y el peón corre.
+f El peón corona, porque el rey y el alfil no llegan.
+#916 Las torres y el mate en d7
+p El rey de d6 está en el centro. Tus torres dominan la última y la séptima fila.
+j Tomas en e8. Si la torre retoma, Td7 es mate.
+f La siguiente es Cc4 mate.
+#917 El caballo se salva atacando
+p Tu alfil de c4 y tus piezas están clavadas y atacadas. Tu caballo de a4 está en la orilla.
+j Tapas la diagonal y miras a b7. Si el peón toma, Ta3 gana la dama.
+f Solo pierdes una pieza y conservas la calidad de más.
+#918 El peón g abre f7
+p Las damas están en f2 y d4, y tu torre de c1 mira a c7. El alfil de f5 cuida a la torre de c8 y a g6.
+j Lo atacas. Si toma en g4, Df7+ y Dxh7 es mate.
+f Ganas el alfil y tu peón de c7 sigue vivo.
+#919 El peón abre para el caballo y el alfil
+p Tu torre de e1 mira a e8 y tu caballo de d8 a f7. El alfil de d1 está atacado.
+j Atacas al alfil de e8. Si lo toma, comes ahí y Ah5+ descubre a la torre.
+#920 El caballo abre g4 a la dama
+p La dama de h5 está frente a la tuya de d1, con tus dos caballos en medio. Tu alfil mira a f5.
+j Atacas a d7 y descubres la columna. Si el alfil toma, Ch6+ gana la dama.
+#921 El peón interrumpe la gran diagonal
+p El peón de d4 ataca a tu alfil. El alfil de g7 es lo único que impide el mate en f7.
+j Avanzas y amenazas f6. Si la dama toma en e5, Ah6 clava.
+f El mate no se puede evitar.
+#922 El caballo se instala en e6
+p El peón de e5 ataca a tu caballo. Tu dama y tu torre de d1 miran a e6 y d7.
+j Tomas. Si la dama retoma, Txd7+ aprovecha que está clavada.
+f Tu caballo en e6 y tus peones ahogan al rey.
+#923 Un caballo que hace tres cosas
+p Las blancas amenazan mate en f7. Tu dama de d6 mira a h2 y tus torres dominan la columna g.
+j Tapas la diagonal de la dama y atacas a e6. Si lo toma, Th5+ gana.
+f La dama tiene que tomar y tu torre da jaque en h5.
+#924 El caballo aparta a las piezas de e8
+p El caballo de d5 depende de la dama. Tu dama de f3 lo mira y tu torre domina la columna e.
+j Entra en d6 y ataca a e8. Si el alfil toma, Dxd5+ y sigues comiendo.
+#925 El peón rompe la cadena
+p Tu alfil de h2 necesita una salida. Tu torre de e8 mira a e1 y e2.
+j Avanzas. Si el peón toma, tu alfil sale por e5 y abre la columna h.
+f Tu caballo entra en e4 y sus peones quedan sueltos.
+#926 El caballo se cambia por la dama
+p Tu dama de b7 mira a f3 y b6. La torre de e1 y el caballo de f3 atacan e5.
+j Tomas en g5. Si la dama come, Db6+ y tu torre retoma con ataque.
+f El caballo de f3 está clavado delante de su rey y todo cae.
+#927 El alfil elimina al defensor
+p Tu dama de g4 mira a g6 y h5. El alfil de g7 sostiene todo el enroque.
+j Lo atacas. Si toma en h6, Dxg6+ aprovecha la clavada.
+f Tus torres llegan a g1 y h5 cae.
+#928 La torre se cambia por dos piezas
+p Las torres se miran en h7 y f8 con el alfil de f7 en medio. El alfil de h8 está en la esquina.
+j Lo tomas. Si la torre retoma, tu rey ataca al caballo y al alfil.
+f Uno de los dos cae y tienes dos piezas por la torre.
+#929 El rey sin enrocar otra vez
+p Tu dama de h3 mira a c8 por e6. Tu torre de b6 y la de e1 apuntan al rey.
+j Tomas en e6. Si el peón retoma, Dxe6+ gana la torre de c8.
+f Tus torres dominan la séptima fila.
+#930 El peón c a un paso
+p Las damas se miran en b4 y b5. Tu peón de c3 está a dos pasos y tu dama llega a e1.
+j Das jaque. Si la torre toma, De1+; si va a a1, comes en a3 con mate.
+f Desde d4 atacas b2 y a7.
+#931 El caballo se escapa con jaque
+p Las torres se miran en a8 y h8. Tu caballo de d6 está atacado por la torre de d7.
+j Das jaque. Si la torre toma, comes en e8; si el rey se va, tomas en f6.
+f Has ganado un peón y tu caballo sale bien.
+#932 El caballo deja la diagonal a la dama
+p El peón de h3 ataca a tu caballo. Tu dama de c8 mira a h3 a través de g4.
+j Se va atacando a la dama. Si el peón f toma, Dxh3 es mate.
+f La dama, las torres y el rey no tienen buena respuesta.
+#933 La dama defiende demasiado
+p La dama de g3 cuida al alfil de d6 y al peón de h4. Tu torre de d8 y tu dama miran a d6.
+j Tomas en h4. Si la dama retoma, tomas en d6 y su torre queda clavada.
+f La torre de d5 está atacada y nadie la salva.
+#934 La dama rumbo a f5
+p Tu caballo de e7 le quita g8 al rey. Tu dama de d6 llega por c5 a f5 y tu torre de h3 mira a h7.
+j Tomas y preparas Df5. Si ellos comen en f4, sigues igual.
+f La dama en f5 obliga a g6 y tus peones lo rompen.
+#935 La torre abre g5
+p Tu dama de h5 y la de f3 se miran. El alfil de f6 cuida g5 y tu torre de h6 lo ataca.
+j Das jaque. Si el alfil toma, Dxg5+ decide; si el rey va a f8, comes en f6.
+f Tu rey escapa de los jaques y su posición se rompe.
+#936 La dama por el peón c
+p Tu peón de c3 está a dos pasos. La torre de e6 ataca a tu dama, y tu torre de b8 llega a b1.
+j Tomas la torre. Si el peón retoma, avanzas a c2 y nadie llega.
+f El peón corona con jaque.
+#937 El alfil en e4 cierra h7
+p El caballo de d3 está solo. Tus torres de a7 y b5 miran a b8 y e7.
+j Lo atacas y descubres a las torres. Si comen la tuya, Txb8+ da mate.
+#938 El caballo ataca a la dama y a g6
+p Tu dama de h7 está en la misma diagonal que su rey de b1. Tu caballo de d7 llega a e5.
+j La atacas. Si el peón toma, comes en d3; si se va, tomas en h5.
+f El caballo de e4 y la torre de g6 quedan en el aire.
+#939 El peón abre d6 para el caballo
+p Tu peón de d6 está a dos pasos. El alfil de c4 y el rey de f7 quedarían a un salto de d6.
+j Avanzas. Si el caballo toma, Cd6+ gana el alfil.
+#940 El caballo abre la columna b
+p Tu torre de b3 mira a b5 y b6. El caballo de d5 defiende a su dama y tu torre de d1 lo mira.
+j Tomas con jaque. Si el peón retoma, tu torre entra en b5 contra la dama.
+f El rey de a6 no tiene quien lo defienda.
+#941 La dama se cambia por la coronación
+p Las blancas amenazan Dxf7+. Tu peón de c2 está a un paso y tu alfil de c1 le tapa la casilla.
+j Tomas con jaque. Tu alfil sale con otro por e3 y el peón corona.
+f Con dama y torre contra dama, ganas.
+#942 El caballo primero, la torre después
+p Las torres se miran en c2 y c7. El caballo de b4 las ataca y cuida d5.
+j Lo quitas. Si el peón toma, tu torre come en d4 y la dama tiene que elegir.
+f Tu dama recoge los peones de b4.
+#943 La dama defiende y ataca g6
+p La dama de d8 ataca a tus dos piezas. Tu dama de e2 llega a d3 en la diagonal de h7.
+j Preparas un descubierto. Si comen en e7, tomas en d7 con ataque a la dama.
+f Tu torre y tu caballo dominan y el jaque perpetuo no existe.
+#944 El caballo libera e6
+p Las negras amenazan un jaque en e2. La dama de h5 y el rey dependen de su alfil de f6.
+j Atacas a la dama y abres e6. Si toman, De6+ llega al mate.
+f Tu dama come en d6 con tres peones pasados.
+#945 El caballo ofrecido en d6
+p El peón de d6 está entre tus torres y la de d8. Tu dama de e2 está frente a la torre de e8.
+j Tomas. Si el alfil come, sigues con la torre y su dama queda expuesta.
+f Has ganado un peón y tus piezas dominan.
+#946 El caballo abre g5
+p Tu torre de e5 llega a g5 y tu dama a h5. El rey de g7 depende del peón de g6.
+j Das jaque. Si el peón toma, Tg5+ y Dxh5 entran.
+f Su rey no tiene defensa.
+#947 El caballo contra la dama de b6
+p Tu torre de d6 está en la misma fila que la dama de b6, con el peón de c6 en medio.
+j La atacas. Si comen tu caballo, tomas la dama; si se va a b3, cambias.
+f Tu caballo entra en c7 y recoge una torre.
+#948 El caballo y el peón h
+p Las damas se miran en c6 y f6. El rey de g8 tiene débiles g7 y h7.
+j Tapas la fila y amenazas Ce7+. Si la dama toma, h6 lleva al mate en g7.
+f Tu dama y tu torre entran en la séptima.
+#949 El caballo por el alfil clavado
+p Tu torre de e8 mira a e2 y e1. El alfil de g5 y el caballo de d5 están en la quinta fila.
+j Tomas en e5. Si el peón retoma, tu torre come y ataca a las dos piezas.
+f Recuperas la pieza con un peón de más.
+#950 El caballo de f6 cuida h7
+p Tu dama de f5 mira a h7. El caballo de f6 lo defiende, y el peón de h6 ataca a tu caballo.
+j Lo eliminas. Si la dama retoma, Dh7+ y tu caballo de g5 pasa a e4.
+f Tu alfil llega a a3 y el rey no tiene salida.
+#951 El caballo abre d6
+p Tu torre de d1 mira a d6. El alfil de e3 está solo y la dama de c5 lo defiende.
+j Tomas en f6. Si el rey retoma, Txd6+ ataca a todo.
+f Has ganado un peón y tu dama entra en e3.
+#952 Un alfil que mira dos veces
+p Tu torre de d1 llega a d8. El alfil de c8 y el rey dependen de la torre de e6.
+j Le cortas la última fila desde c6. Si la torre toma, Td8+ da mate.
+f Txd8 gana el alfil o da mate.
+#953 El caballo atrae al peón f
+p El rey de f7 y el alfil de e6 están frente a tus piezas. Tu dama llega a f3.
+j Das jaque. Si el peón toma, Df3+ y tu torre come en e6.
+f Si toman la torre, Df8 es mate.
+#954 El alfil toma en h7
+p El caballo de c6 ataca a tu e5 y al de d4. Tu dama de g4 mira a g7 y tu alfil de b1 a h7.
+j Lo comes. Si el rey retoma, tu otro alfil sale y sigue el ataque.
+f Has ganado un peón y su rey está débil.
+#955 El peón desvía al rey
+p El rey de b6 defiende al alfil de b7. Tus torres dominan la columna e.
+j Das jaque. Si toma en c5, Te7 gana el alfil.
+f Tus peones pasados terminan el trabajo.
+#956 La torre abre f3 para la dama
+p Tu dama de f7 y tu torre de f8 están en la columna f. El peón de g3 y el de f2 cuidan al rey.
+j Tomas. Si el rey come, Df3+ y Rg7 abre la columna h a tu torre.
+f La torre llega a h8 y es mate.
+#957 El alfil ataca a f2 y a e1
+p Tu dama de e4 y tu alfil de b7 miran a g2. La torre de e1 ataca a tu dama.
+j Sales con ataque a la dama. Si toma en h4, Dxg2 es mate; si comen la tuya, tomas en f2.
+f Has ganado una calidad.
+#958 El peón despeja d4
+p Tu dama de a8 clava al caballo de e4. La torre de e2 y la dama de f3 están a un salto de d4.
+j Avanzas. Si toma la dama, tu torre la echa y Cd4 llega.
+f Tu peón de c2 está a un paso de coronar.
+#959 La torre atrae al caballo
+p Tu caballo de d5 mira a f6 y e7. Tu alfil de b3 está detrás de él apuntando a f7.
+j Tomas en f7. Si el caballo come, Cf6+ gana la torre de e8.
+#960 La torre quita al caballo de d5
+p El caballo de d5 ataca a tu dama y cuida f6. Tu dama de f4 llega a f8 con jaque.
+j Lo tomas. Si el peón retoma, Df8+ y tu caballo entra en e8.
+f Cf6+ termina el ataque.
+#961 El caballo abre g3
+p El rey de g2 ataca a tu caballo de h3. Tu dama de g6 mira a g3 y tu torre de g8 también.
+j Tomas en f2. Si el rey come, Dxg3+ y luego h2 cae.
+#962 El caballo sale con jaque
+p El peón g ataca a tu caballo. Tu torre de e1 mira a e5 y la torre de e7 lo defiende.
+j Das jaque. Tomen como tomen, tu torre come en e5.
+f Has ganado una pieza.
+#963 Dama contra f7 y a8
+p El alfil de b3 y tu dama miran a f7. La torre de a8 y el caballo de c6 están en la misma diagonal.
+j Amenazas mate en f7. Si lo defienden con la dama, tomas en e5.
+f Tu dama come en a8.
+#964 La torre evita el descubierto
+p El peón de d5 ataca c4. Tu torre de e3 y el alfil de e6 están en la misma columna.
+j Defiendes a tu dama y doblas. Si el caballo va a f5, tomas en d5.
+f El alfil de e6 cae.
+#965 El peón ataca al caballo clavado
+p El caballo de c6 está clavado delante de su dama. Tu alfil de b5 y tu dama de c1 lo miran.
+j Lo atacas. Si el peón toma, tu caballo entra en d4 y son demasiados atacantes.
+f El caballo de c6 cae.
