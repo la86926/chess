@@ -119,6 +119,7 @@ def cierre(b0,b1,yo,ev=None,cae=0):
     if g and not d: return 'Has ganado '+g+'.'
     if g and d and ev is not None and ev>150: return 'Diste '+d+' por '+g+', y la posición está ganada.'
     if ev is not None and ev>150: return ('Diste '+d+', y la posición está ganada.' if d else 'El material sigue igual, pero la posición está ganada.')
+    if ev is not None and ev>60: return 'Quedas mejor.'
     if ev is not None and ev>=-60 and d: return 'Con eso basta para sostener la partida.'
     return ''
 def corta(b,us,yo,tope=8):
@@ -178,6 +179,7 @@ def arma(n,h):
     u=L[-1];cae=0
     if u[0].turn==yo and not z.is_game_over(): cae=len([q for q in presas(z,u[1].to_square,yo) if z.piece_type_at(q)!=6])
     c=h.get('f') or cierre(b,z,yo,ev,cae)
+    if len(L)==1 and 'f' not in h and not c.startswith('Has ganado'): c=''
     if c and c not in K[-1]: K[-1]+=' '+c
     d['k']=K
     if 'a' in h: # escrita a mano: «a jugadas | texto»
