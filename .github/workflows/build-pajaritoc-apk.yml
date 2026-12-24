@@ -8,6 +8,7 @@ on:
       - 'index1.html'
       - 'index2.html'
       - 'index3.html'
+      - 'index4.html'
       - '*.png'
       - '*.mp3'
       - '*.js'
@@ -49,7 +50,7 @@ jobs:
         run: |
           mkdir -p android-app/app/src/main/assets
           mkdir -p android-app/app/src/main/res/drawable
-          cp index.html index1.html index2.html index3.html android-app/app/src/main/assets/
+          cp index.html index1.html index2.html index3.html index4.html android-app/app/src/main/assets/
           cp -f *.png android-app/app/src/main/assets/ || true
           cp -f *.mp3 android-app/app/src/main/assets/ || true
           cp -f *.js android-app/app/src/main/assets/ || true

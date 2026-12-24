@@ -178,6 +178,23 @@
   FUSION[AF.progreso]=fusionarProgreso;FUSION[AF.historial]=fusionarHistorial;FUSION[AF.ultimo]=fusionarSimple;
   FUSION[AF.prefs]=fusionarSimple;FUSION[AF.favoritos]=fusionarFavoritos;FUSION[AF.descubre]=fusionarDescubre;
 
+  /* Partidas históricas: qué partidas ya se vieron ({s:1|0,t}). Gana el cambio más reciente de cada una. */
+  var PARTIDAS='aa_partidas_v1';
+  NORM[PARTIDAS]=function(o){
+    o=plano(o)?o:{};var out={v:ESQUEMA,items:{}},I=plano(o.items)?o.items:{};
+    Object.keys(I).forEach(function(id){var r=I[id];if(plano(r))out.items[id]={s:r.s?1:0,t:num(r.t)};});
+    return out;
+  };
+  FUSION[PARTIDAS]=function(a,b){
+    a=NORM[PARTIDAS](a);b=NORM[PARTIDAS](b);
+    Object.keys(b.items).forEach(function(id){
+      var x=a.items[id],y=b.items[id];
+      if(!x||y.t>x.t||(y.t===x.t&&y.s>x.s))a.items[id]=y;
+    });
+    var out={v:ESQUEMA,items:{}};Object.keys(a.items).sort().forEach(function(id){out.items[id]=a.items[id];});
+    return out;
+  };
+
   /* Fusiona dos mapas {clave: texto} del ámbito aa.
      Las claves estructuradas usan su fusión propia. Las demás (sonido, tema
      de la explicación, encabezado oculto…) gana la que cambió por última vez,

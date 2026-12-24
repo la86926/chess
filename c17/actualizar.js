@@ -11,7 +11,7 @@
   var VERSION=window.C17_VERSION,APP=window.ChessAndroid||null,EN_APP=location.hostname==='appassets.androidplatform.net';
   var fila=document.getElementById('c-act').parentNode,texto=document.getElementById('c-act-txt'),boton=document.getElementById('c-act-btn');
   var lista=document.getElementById('c-act-nov'),menu=document.getElementById('menu-button'),ver=document.getElementById('c-cambios');
-  var nueva=null,ocupado=false,alDia=false,K_VISTA='c17_cambios_vistos';
+  var nueva=null,ocupado=false,alDia=false,K_VISTA='c17_cambios_vistos',sinRed=navigator.onLine===false;
   function mayor(a,b){a=String(a).split('.');b=String(b).split('.');for(var i=0;i<3;i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0;}return false;}
   function poner(k,v){try{localStorage.setItem(k,v);}catch(e){}}
   function leer(k){try{return localStorage.getItem(k);}catch(e){return null;}}
@@ -22,7 +22,7 @@
     menu.setAttribute('aria-label',hay?'Abrir menú: hay una actualización':'Abrir menú');
     boton.hidden=!hay;boton.disabled=ocupado;
     texto.querySelector('b').textContent=hay?'Tienes una nueva actualización':'Versión '+VERSION;
-    texto.querySelector('small').textContent=msj||(hay?'Versión '+nueva.v:alDia?'Tienes la última versión':'');
+    texto.querySelector('small').textContent=msj||(sinRed?'Sin internet: tu avance se guarda aquí':hay?'Versión '+nueva.v:alDia?'Tienes la última versión':'');
     lista.textContent='';lista.hidden=!hay||!(nueva.novedades||[]).length;
     if(hay)(nueva.novedades||[]).slice(0,4).forEach(function(t){var li=document.createElement('li');li.textContent=t;lista.appendChild(li);});
   }
@@ -103,6 +103,18 @@
   window.addEventListener('keydown',function(e){if(e.key==='Escape'&&cerrar()){e.stopImmediatePropagation();e.preventDefault();}},true);
   var atras=window.PC_ANDROID_BACK;
   window.PC_ANDROID_BACK=function(){return cerrar()||(typeof atras==='function'?atras():false);};
+
+  /* ---------- sin internet ----------
+     Se guarda la web completa en segundo plano, cuando la página ya está quieta. La app Android la trae dentro. */
+  function red(){sinRed=navigator.onLine===false;pintar();if(!sinRed)buscar(false);}
+  window.addEventListener('online',red);window.addEventListener('offline',red);
+  if('serviceWorker' in navigator&&!EN_APP&&(location.protocol==='https:'||window.C17_PROBAR_SW)){
+    var datos=navigator.connection&&navigator.connection.saveData;
+    if(!datos||navigator.serviceWorker.controller)window.addEventListener('load',function(){setTimeout(function(){
+      navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).catch(function(){});
+      try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist();}catch(e){}
+    },4000);});
+  }
 
   pintar();buscar(true);
   setInterval(function(){if(document.visibilityState==='visible')buscar(false);},300000);

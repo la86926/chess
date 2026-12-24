@@ -80,7 +80,7 @@ const LOCAL_KEYS = [
   'wp_banner','aa_banner',
   'pc_l3_active_app','pc_tab_ultimo_l1','pc_tab_ultimo_l2',
   'wp_ultimo','wp2_ultimo',
-  'aa_ultimo','aa_tab_ultimo','aa_ultimo_v1','aa_finales_ultimo_v1',
+  'aa_ultimo','aa_tab_ultimo','aa_ultimo_v1','aa_finales_ultimo_v1','aa_partidas_ultima',
   PAGE1_KEY,PAGE2_KEY
 ];
 function isExcludedKey(key){
@@ -282,8 +282,8 @@ function callBridge(frameId,payload,method='apply'){
 function resetFrames(){
   callBridge('app-frame-1',null,'reset');
   callBridge('app-frame-2',null,'reset');
-  // Aprende Ajedrez no tiene puente: se recarga para empezar limpio.
-  try{const f3=document.getElementById('app-frame-3');if(f3&&f3.contentWindow&&f3.getAttribute('src'))f3.contentWindow.location.reload();}catch(e){}
+  // Aprende Ajedrez y Partidas no tienen puente: se recargan para empezar limpio.
+  ['app-frame-3','app-frame-4'].forEach(id=>{try{const f=document.getElementById(id);if(f&&f.contentWindow&&f.getAttribute('src'))f.contentWindow.location.reload();}catch(e){}});
 }
 
 /* Junta la nube con este dispositivo. PC1 y PC2 se fusionan dato por dato y Aprende Ajedrez registro
