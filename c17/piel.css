@@ -178,7 +178,7 @@ html[data-piel] .pc-buscar input{border:0!important;box-shadow:none!important;ba
 
 /* espacio de trabajo: Tu entrenamiento y Explicación */
 html[data-piel] .workspace-shell{background:var(--c-papel)!important;color:var(--c-tinta)!important}
-html[data-piel] .workspace-topbar{background:var(--c-vidrio)!important;-webkit-backdrop-filter:blur(24px) saturate(180%)!important;backdrop-filter:blur(24px) saturate(180%)!important;border-bottom:.5px solid var(--c-linea)!important}
+html[data-piel] .workspace-topbar{background:var(--c-papel)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;border-bottom:.5px solid var(--c-linea)!important}
 html[data-piel][data-enmarcado="si"] .workspace-topbar{padding-left:66px!important}
 html[data-piel] .workspace-topbar h2{font-family:var(--c-ft)!important;font-weight:650!important;letter-spacing:-.04em!important;font-size:clamp(1.8rem,7vw,2.6rem)!important;line-height:1.02!important}
 html[data-piel] .workspace-eyebrow,html[data-piel] .frase-eyebrow{font-family:var(--c-ft)!important;letter-spacing:0!important;text-transform:none!important;font-weight:600!important;color:var(--c-sec)!important;font-size:.82rem!important}
@@ -265,8 +265,8 @@ html[data-piel][data-fondo] #b-sol{background:color-mix(in srgb,var(--c-sec-t) 8
 html[data-piel][data-modo="oscuro"][data-fondo] #b-sol{background:color-mix(in srgb,var(--c-sec) 24%,transparent)!important}
 html[data-piel][data-fondo] .frame{box-shadow:0 0 0 .5px var(--c-linea2),0 40px 80px -36px rgba(20,15,60,.45)!important}
 html[data-piel][data-fondo] .workspace-shell{background:transparent!important}
-html[data-piel][data-fondo] .workspace-bg{background:color-mix(in srgb,var(--c-papel) 82%,transparent)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-html[data-piel][data-fondo] .workspace-shell .plan-hero-card,html[data-piel][data-fondo] .workspace-shell .plan-stat,html[data-piel][data-fondo] .workspace-shell .error-book,html[data-piel][data-fondo] .workspace-shell .explain-section,html[data-piel][data-fondo] .workspace-shell .explanation-hero,html[data-piel][data-fondo] .workspace-shell .frase-card{background:color-mix(in srgb,var(--c-sup) 80%,transparent)!important}
+/* Explicación y Tu entrenamiento tapan la página: el fondo elegido va dentro, opaco, y las tarjetas también */
+html[data-piel][data-fondo] .workspace-bg{background:linear-gradient(color-mix(in srgb,var(--c-papel) var(--c-fondo-velo,55%),transparent),color-mix(in srgb,var(--c-papel) var(--c-fondo-velo,55%),transparent)),var(--c-fondo) center/cover no-repeat,var(--c-papel)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 
 /* =================== Ronda 2 del árbitro =================== */
 /* tinta de texto de cada sección (contraste AA); --c-sec queda para trazos y anillos */
