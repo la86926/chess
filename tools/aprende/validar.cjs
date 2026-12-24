@@ -66,7 +66,13 @@ function revisarSenales(id,g,flechas,marcas,donde){
   for(const f of flechas||[]){
     const [a,b,t]=f,p=g.get(a);
     if(!/^[a-h][1-8]$/.test(a)||!/^[a-h][1-8]$/.test(b)){err(id,donde+': flecha con casillas inválidas '+f);continue;}
+    if(t==='cuadrado'){const n=Math.abs(a.charCodeAt(0)-b.charCodeAt(0));if(!p||p.type!=='p'||n!==Math.abs(a[1]-b[1])||b[1]!==(p.color==='w'?'8':'1'))err(id,donde+': el cuadrado '+a+'–'+b+' no sale de la diagonal de un peón hasta la última fila');continue;}
     if(!p){err(id,donde+': flecha '+a+'→'+b+' sin pieza en '+a);continue;}
+    if(t==='oposicion'){const q=g.get(b),dx=Math.abs(a.charCodeAt(0)-b.charCodeAt(0)),dy=Math.abs(a[1]-b[1]);
+      if(p.type!=='k'||!q||q.type!=='k'||(dx&&dy)||(dx+dy)%2)err(id,donde+': '+a+' y '+b+' no están en oposición');continue;}
+    if(t==='camino'){const c=[a].concat(f[3]||[],[b]);
+      for(let i=1;i<c.length;i++){const g2=new Chess();g2.clear();g2.put(p,c[i-1]);const recto=p.type==='p'&&c[i][0]===c[i-1][0]&&c[i][1]-c[i-1][1]===(p.color==='w'?1:-1)&&!g.get(c[i]);if(!recto&&!ataca(g2,c[i-1],c[i]))err(id,donde+': camino imposible '+c[i-1]+'→'+c[i]);}
+      continue;}
     if(t==='mov'||!t){
       const legal=new Chess(g.fen()).moves({verbose:true}).some(m=>m.from===a&&m.to===b);
       if(!legal){ // jugada del otro bando: se acepta si sería legal con su turno
@@ -109,6 +115,7 @@ async function revisarTarea(id,t,donde,sf){
     return;
   }
   const g=fenLegal(id+' '+donde,t.fen);if(!g)return;
+  if(tipo==='diagonal'){revisarSenales(id,g,[[t.de,t.a,'cuadrado']],[],donde);if(!t.pista||!t.bien)err(id,donde+': falta la pista o el mensaje final');return;}
   if(tipo==='casilla'){
     if(!t.casillas||!t.casillas.length)err(id,donde+': faltan casillas');
     (t.casillas||[]).forEach(s=>{if(!/^[a-h][1-8]$/.test(s))err(id,donde+': casilla inválida '+s);});
