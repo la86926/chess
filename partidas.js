@@ -150,9 +150,9 @@ try{soundOn=localStorage.getItem('aa_partidas_sonido')!=='0';}catch(e){}
     if(p.a)d.push(['Apertura',p.a]);
     if(p.g)d.push(['Campeón tras el duelo',p.g]);
     $('pt-datos').innerHTML=d.map(x=>'<div><dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd></div>').join('');
-    pintarVideo(p);pintarJugadas(p);pintarVisto();
+    pintarVideo(p);pintarVisto();
     $('b-clave').hidden=!p.c;$('b-clave').parentNode.classList.toggle('sin-clave',!p.c);
-    const l=vecinas();boton('pt-previa',l[0],'Anterior');boton('pt-proxima',l[1],'Siguiente');
+    const l=vecinas();boton('[data-ir=previa]',l[0],'Partida anterior');boton('[data-ir=proxima]',l[1],'Partida siguiente');
     $('pt-lista').hidden=true;$('pt-partida').hidden=false;document.body.classList.add('en-partida');
     ir(0,true);scrollTo(0,0);
     try{localStorage.setItem('aa_partidas_ultima',id);}catch(e){}
@@ -162,9 +162,11 @@ try{soundOn=localStorage.getItem('aa_partidas_sonido')!=='0';}catch(e){}
     const o=origen.ids&&origen.ids.length?origen.ids:TODAS.filter(p=>p.t===abierta.t).map(p=>p.id),i=o.indexOf(abierta.id);
     return [o[i-1],o.slice(i+1).find(x=>!vista(x))||o[i+1]];
   }
-  function boton(id,dest,txt){
-    const b=$(id);b.disabled=!dest;b.dataset.id=dest||'';
-    b.textContent=txt;b.setAttribute('aria-label',txt+(dest?': '+POR[dest].n+', '+POR[dest].y:''));
+  /* hay dos parejas de botones: junto a Stockfish y al final de la ficha */
+  function boton(sel,dest,txt){
+    document.querySelectorAll(sel).forEach(b=>{
+      b.disabled=!dest;b.dataset.id=dest||'';b.setAttribute('aria-label',txt+(dest?': '+POR[dest].n+', '+POR[dest].y:''));
+    });
   }
   function cerrarPartida(sinLista){
     if(!abierta)return false;
@@ -172,11 +174,6 @@ try{soundOn=localStorage.getItem('aa_partidas_sonido')!=='0';}catch(e){}
     $('pt-partida').hidden=true;$('pt-lista').hidden=false;document.body.classList.remove('en-partida');
     if(!sinLista){pintarLista();scrollTo(0,yLista);}
     return true;
-  }
-  function pintarJugadas(p){
-    let h='';
-    p.s.forEach((s,k)=>{if(k%2===0)h+='<span class="par"><span class="num">'+(k/2+1)+'.</span>';h+='<button type="button" class="ply'+(k+1===p.c?' brillante':'')+'" data-k="'+(k+1)+'">'+figurina(s)+(k+1===p.c?'<em>!!</em>':'')+'</button>'+(k%2||k===p.s.length-1?'</span> ':'');});
-    $('movelist').innerHTML=h;
   }
   function ir(k,sinAnimar){
     const p=abierta;if(!p)return;
@@ -191,9 +188,6 @@ try{soundOn=localStorage.getItem('aa_partidas_sonido')!=='0';}catch(e){}
     renderBoard();
     const suena=()=>{if(p.s[k-1].includes('x'))sndCapture();else sndMove();};
     if(paso&&!estrella)suena();
-    const ml=$('movelist'),a=ml.querySelector('.now');if(a)a.classList.remove('now');
-    const n=ml.querySelector('[data-k="'+k+'"]');
-    if(n){n.classList.add('now');const r=n.getBoundingClientRect().top-ml.getBoundingClientRect().top+ml.scrollTop-ml.clientHeight/2;ml.scrollTo({top:r,behavior:'auto'});}else ml.scrollTop=0;
     botones();if(state.freemode)pintarRama();
     $('b-clave').setAttribute('aria-pressed',String(k===p.c));
     if(estrella)brillar(suena);else marcarClave(k===p.c);
@@ -272,7 +266,7 @@ try{soundOn=localStorage.getItem('aa_partidas_sonido')!=='0';}catch(e){}
   }
   function pintarVisto(){
     if(!abierta)return;const v=vista(abierta.id),b=$('pt-visto');
-    b.setAttribute('aria-pressed',String(v));b.querySelector('span').textContent=v?'Vista':'Marcar como vista';
+    b.setAttribute('aria-pressed',String(v));b.querySelector('span').textContent=v?'Marcada como vista':'Marcar como vista';
   }
 
   /* ---------- Stockfish: analiza lo que se ve y deja mover las piezas ----------
@@ -282,12 +276,12 @@ try{soundOn=localStorage.getItem('aa_partidas_sonido')!=='0';}catch(e){}
   function prender(si){
     if(si===!!motorOn&&si===state.freemode)return;
     if(si){
-      parar();apagar();state.freemode=true;$('engine-box').hidden=false;$('b-edit').setAttribute('aria-pressed','true');
+      parar();apagar();state.freemode=true;$('engine-box').hidden=false;$('b-motor').setAttribute('aria-pressed','true');
       if(!motor&&!iniciarMotor()){$('eng-line').textContent='No se pudo iniciar Stockfish.';pintarRama();return;}
       motorOn=true;$('eng-eval').textContent='—';$('eng-line').textContent='Analizando posición…';pintarRama();analizarPosicion();
     }else{
       detenerMotor();state.freemode=false;state.sel=null;clearMarks();
-      $('engine-box').hidden=true;$('b-edit').setAttribute('aria-pressed','false');
+      $('engine-box').hidden=true;$('b-motor').setAttribute('aria-pressed','false');
       if(rama)ir(ptr,true);
     }
     boardEl.classList.toggle('pt-libre',si);
@@ -345,15 +339,16 @@ try{soundOn=localStorage.getItem('aa_partidas_sonido')!=='0';}catch(e){}
     parar();apagar();state.sel=sq;showDests(sq);
     if(innerWidth>=769&&e.isPrimary!==false){boardEl.dataset.arrastre='1';startDrag(e,sq,state.game.moves({square:sq,verbose:true}));}
   }
-  $('b-edit').onclick=()=>prender(!state.freemode);
+  /* se llama b-motor y no b-edit porque la portada da medidas propias al b-edit de PC1 y PC2 */
+  $('b-motor').onclick=()=>prender(!state.freemode);
   $('b-volver').onclick=()=>ir(ptr,true);
 
   /* ---------- video ---------- */
   function buscarUrl(p){return 'https://www.youtube.com/results?search_query='+encodeURIComponent('partida de ajedrez '+p.w+' vs '+p.b+' '+p.y+' en español');}
   function pintarVideo(p){
-    const mas='<a class="pt-enlace" target="_blank" rel="noopener" href="'+buscarUrl(p)+'">'+svg(IC.lupa)+(p.v?'Buscar más videos':'Buscar video en español')+'</a>';
-    $('pt-video').innerHTML=(p.v?'<div class="pt-marco"><button type="button" class="pt-poner" aria-label="Ver el video de la partida, en español"><img src="https://i.ytimg.com/vi/'+p.v+'/hqdefault.jpg" alt="" referrerpolicy="no-referrer"><i>'+svg(IC.play)+'</i></button></div>':'')
-      +'<div class="pt-enlaces">'+mas+(p.v?'<a class="pt-enlace" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+p.v+'">'+svg(IC.fuera)+'YouTube</a>':'')+'</div>';
+    const mas='<a class="pt-enlace buscar" target="_blank" rel="noopener" href="'+buscarUrl(p)+'">'+svg(IC.lupa)+(p.v?'Buscar más videos':'Buscar video en español')+'</a>';
+    $('pt-video').innerHTML='<div class="pt-enlaces">'+mas+(p.v?'<a class="pt-enlace yt" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+p.v+'">'+svg(IC.video)+'Ver en YouTube</a>':'')+'</div>'
+      +(p.v?'<div class="pt-marco"><button type="button" class="pt-poner" aria-label="Ver el video de la partida, en español"><img src="https://i.ytimg.com/vi/'+p.v+'/hqdefault.jpg" alt="" referrerpolicy="no-referrer"><i>'+svg(IC.play)+'</i></button></div>':'');
     const im=$('pt-video').querySelector('img');if(im)im.onerror=()=>im.remove();
   }
   $('pt-video').addEventListener('click',e=>{
@@ -380,9 +375,8 @@ try{soundOn=localStorage.getItem('aa_partidas_sonido')!=='0';}catch(e){}
     if(j){const n=j.dataset.j;irPestana('j');jugador=n;pintarLista();}
   });
   $('pt-atras').onclick=()=>cerrarPartida();
-  $('pt-previa').onclick=$('pt-proxima').onclick=function(){if(this.dataset.id)abrir(this.dataset.id);};
+  document.querySelectorAll('[data-ir]').forEach(b=>{b.onclick=()=>{if(b.dataset.id)abrir(b.dataset.id);};});
   $('pt-visto').onclick=()=>marcar(abierta.id,!vista(abierta.id));
-  $('movelist').addEventListener('click',e=>{const b=e.target.closest('.ply');if(b){parar();ir(+b.dataset.k,true);}});
   $('b-ini').onclick=()=>{parar();ir(0,true);};
   $('b-play').onclick=tocar;
   $('b-clave').onclick=()=>{if(!abierta.c)return;parar();ir(abierta.c-1,true);reloj=setTimeout(()=>{reloj=null;if(abierta)ir(ptr+1);},420);};
@@ -422,5 +416,6 @@ try{soundOn=localStorage.getItem('aa_partidas_sonido')!=='0';}catch(e){}
     };
     document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.defaultPrevented)cerrarPartida();});
   };
+  window.ptIr=k=>{parar();ir(k,true);}; /* para las pruebas */
   window.ptAbrir=function(id){const p=POR[id];if(!p)return false;irPestana(p.t);abrir(id);return true;};
 })();

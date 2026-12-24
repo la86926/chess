@@ -1,5 +1,5 @@
 /* Generado por tools/lista-offline.py: no editar a mano */
-self.SW_VERSION="2.0.22";
+self.SW_VERSION="2.0.23";
 self.SW_LISTA={
 "Capture.mp3": "60c4c60669",
 "Error.mp3": "d12284042b",
@@ -17,7 +17,7 @@ self.SW_LISTA={
 "c17/actualizar.js?v=2": "95a7d9d5c8",
 "c17/apple-touch-icon.png": "e2458811bf",
 "c17/caballo.svg": "30dc9fcc06",
-"c17/cambios.js": "845f75d8b1",
+"c17/cambios.js": "16a61a6a78",
 "c17/fav-16.png": "61e904ebb1",
 "c17/fav-32.png": "df02fda605",
 "c17/fav-48.png": "cdb9a5835b",
@@ -61,11 +61,11 @@ self.SW_LISTA={
 "c17/shell.css?v=15": "a9eeceaee8",
 "c17/shell.js?v=14": "94864c3e7b",
 "c17/tokens.css?v=8": "100c2fd6e9",
-"index.html": "66f0035395",
-"index1.html?v=c17-45": "ea62be77cf",
-"index2.html?v=c17-45": "9e5d4fd673",
-"index3.html?v=c17-45": "c031f76ec6",
-"index4.html?v=c17-45": "61e2b4b9d1",
+"index.html": "09ef0ff8de",
+"index1.html?v=c17-46": "ea62be77cf",
+"index2.html?v=c17-46": "9e5d4fd673",
+"index3.html?v=c17-46": "c031f76ec6",
+"index4.html?v=c17-46": "388d238978",
 "l2-exact-video-overrides.js?v=20260905-r5": "9bc2ea2629",
 "l2-model-videos.js?v=20260905-r2": "762a01b46b",
 "l2-rich-explanations.js?v=20261223-r7": "282751ee58",
@@ -126,8 +126,8 @@ self.SW_LISTA={
 "mascotas/zorro-3.webp": "8f064c1fca",
 "mascotas/zorro-cara.webp": "32cd90fb41",
 "partidas-datos.js?v=2": "da0ab64bd5",
-"partidas.css?v=4": "3f85ffb957",
-"partidas.js?v=4": "9dfd33a0f2",
+"partidas.css?v=5": "f8a2fa60d3",
+"partidas.js?v=5": "aa0b83b993",
 "pc-ajedrez.js?v=1": "abee4cd2f4",
 "pc-base.css?v=1": "e014651e8a",
 "pc-cloud-sync.css?v=3": "f2a00e2f8b",

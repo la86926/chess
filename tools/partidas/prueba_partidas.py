@@ -22,7 +22,7 @@ with sync_playwright() as p:
     # cada partida: orientación hacia el ganador, avanza hasta el final sin errores y coincide el FEN
     r=f.evaluate("""()=>{const o=[];for(const p of PARTIDAS){ptAbrir(p.id);const abajo=document.querySelector('.sq').dataset.sq==='a8'?'w':'b';if(abajo!==p.r)o.push(p.id+' orientación');
       if(!document.getElementById('pt-abajo').textContent.includes(p.r==='w'?'Ganaron blancas':'Ganaron negras'))o.push(p.id+' ganador');
-      const g=new Chess();p.s.forEach(s=>g.move(s));document.querySelector('[data-k="'+p.s.length+'"]').click();if(state.game.fen()!==g.fen())o.push(p.id+' fen');}return o;}""")
+      const g=new Chess();p.s.forEach(s=>g.move(s));ptIr(p.s.length);if(state.game.fen()!==g.fen())o.push(p.id+' fen');}return o;}""")
     ok(r==[],'71 partidas: tablero del lado del ganador y llegan al final '+str(r[:4]))
     f.click('#pt-atras');f.click('.tab[data-v=v]');ok(f.locator('.pt-carta').count()==71,'todas pasaron a Vistas')
     f.click('.tab[data-v=m]');ok(f.locator('.pt-carta').count()==0 and f.locator('.pt-vacio').count()==1,'«Por ver» queda vacía')
@@ -37,6 +37,15 @@ with sync_playwright() as p:
     f.click('#b-sig')
     f.click('#b-flip');ok(f.evaluate("document.querySelector('.sq').dataset.sq")=='a8','girar')
     ok(f.locator('.pt-poner').count()==1 and 'Buscar más videos' in f.inner_text('#pt-video'),'video y «Buscar más videos»')
+    ok(f.locator('#movelist').count()==0,'sin la notación')
+    f.evaluate("ptAbrir('mundial-1972')");f.evaluate("marcada=document.getElementById('pt-visto').getAttribute('aria-pressed')==='true'");
+    if not f.evaluate('marcada'): f.click('#pt-visto')
+    ok(f.inner_text('#pt-visto').strip()=='Marcada como vista','«Marcada como vista»')
+    f.evaluate("document.querySelector('.tab[data-v=m]').click()");f.click('[data-f=todas]');f.click('.pt-carta >> nth=0')
+    ok(f.is_disabled('.pt-ir[data-ir=previa]') and not f.is_disabled('.pt-ir[data-ir=proxima]'),'primera partida: «Anterior» apagado')
+    f.click('.pt-ir[data-ir=proxima]');n1=f.inner_text('#pt-nombre');f.click('.pt-ir[data-ir=previa]');ok(n1!=f.inner_text('#pt-nombre')=='El sacrificio de Morphy','pasar y volver entre partidas')
+    f.click('.pt-ir[data-ir=proxima]');f.evaluate("document.querySelector('.tab[data-v=m]').click()");f.click('.pt-carta >> nth=30');ok(f.is_disabled('.pt-ir[data-ir=proxima]'),'última partida: «Siguiente» apagado')
+    ok(f.locator('.pt-enlace').all_inner_texts()==['Buscar más videos','Ver en YouTube'],'botones de video')
     f.evaluate("ptAbrir('mundial-1987')");ok(f.locator('.pt-poner').count()==0 and 'Buscar video en español' in f.inner_text('#pt-video') and not f.is_visible('#b-clave'),'sin video: solo buscar; sin jugada brillante: sin botón !!')
     f.evaluate("ptAbrir('kasparov-topalov-1999')");f.click('.pt-poner');g.wait_for_timeout(300);ok('vnf-ktmpjjw' in f.get_attribute('.pt-marco iframe','src'),'abre el video')
     f.click('.pt-jug button >> nth=0');ok(f.inner_text('#pt-titulo')=='Veselin Topalov' and f.locator('.pt-carta').count()==4,'tocar un nombre abre sus partidas: '+f.inner_text('#pt-titulo'))
@@ -68,8 +77,8 @@ with sync_playwright() as p:
             if f.evaluate(js): return True
             g.wait_for_timeout(200)
         return False
-    f.click('[data-k="46"]');ok(not f.is_visible('#engine-box'),'Stockfish empieza apagado')
-    f.click('#b-edit');ok(hasta("document.getElementById('eng-line').textContent.startsWith('Mejor línea')&&!!document.querySelector('.eng-arrow')"),'Stockfish analiza: '+f.inner_text('#eng-eval')+' '+f.inner_text('#eng-line').replace('\n',' '))
+    f.evaluate('ptIr(46)');ok(not f.is_visible('#engine-box'),'Stockfish empieza apagado')
+    f.click('#b-motor');ok(hasta("document.getElementById('eng-line').textContent.startsWith('Mejor línea')&&!!document.querySelector('.eng-arrow')"),'Stockfish analiza: '+f.inner_text('#eng-eval')+' '+f.inner_text('#eng-line').replace('\n',' '))
     toca=lambda *c:[(f.locator('.sq[data-sq="%s"]'%q).tap(),g.wait_for_timeout(120)) for q in c]
     toca('a5','c6');ok(f.is_visible('#b-volver') and f.evaluate('state.game.history().length')==47 and 'Tu variante' in f.inner_text('#pt-var'),'mover otra pieza abre una variante')
     ok(hasta("document.getElementById('eng-line').textContent.startsWith('Mejor línea')"),'analiza la variante')
@@ -80,15 +89,18 @@ with sync_playwright() as p:
     for _ in range(9): f.click('#b-sig')
     ok(hasta("document.getElementById('eng-line').textContent.startsWith('Mejor línea')") and f.evaluate("fenAnalizado===state.game.fen()&&(()=>{const u=document.querySelector('.eng-arrow');return !!u})()"),'pasar jugadas deprisa: analiza la última')
     f.evaluate("ptAbrir('larsen-spassky-1970')");ok(not f.is_visible('#engine-box') and not f.evaluate('state.freemode'),'otra partida: Stockfish apagado')
-    f.evaluate("ptAbrir('mundial-1929')");f.click('[data-k="60"]');f.click('#b-edit');ok(hasta("document.getElementById('eng-line').textContent.includes('Jaque mate')"),'en el mate lo dice')
-    f.evaluate("ptAbrir('bogoljubow-alekhine-1922')");f.click('#b-edit');k=f.evaluate("abiertaK=(()=>{const p=PARTIDAS.find(p=>p.id==='bogoljubow-alekhine-1922');return p.s.findIndex(s=>s.includes('='))})()");f.click('[data-k="%d"]'%k);g.wait_for_timeout(300)
-    m=f.evaluate("(()=>{const m=state.game.moves({verbose:true}).find(m=>m.promotion);return [m.from,m.to]})()");toca(*m);ok(f.is_visible('#promo-modal'),'pregunta a qué pieza coronar');f.click('[data-promo=n]');ok('=N' in f.evaluate('state.game.history().slice(-1)[0]') and f.is_visible('#b-volver'),'corona en caballo');f.click('#b-edit');ok(not f.is_visible('#engine-box') and f.evaluate('state.game.history().length')==k,'apagar vuelve a la partida')
-    f.evaluate("ptAbrir('capablanca-marshall-1918')");f.click('#b-edit')
+    f.evaluate("ptAbrir('mundial-1929')");f.evaluate('ptIr(60)');f.click('#b-motor');ok(hasta("document.getElementById('eng-line').textContent.includes('Jaque mate')"),'en el mate lo dice')
+    f.evaluate("ptAbrir('bogoljubow-alekhine-1922')");f.click('#b-motor');k=f.evaluate("abiertaK=(()=>{const p=PARTIDAS.find(p=>p.id==='bogoljubow-alekhine-1922');return p.s.findIndex(s=>s.includes('='))})()");f.evaluate('ptIr(%d)'%k);g.wait_for_timeout(300)
+    m=f.evaluate("(()=>{const m=state.game.moves({verbose:true}).find(m=>m.promotion);return [m.from,m.to]})()");toca(*m);ok(f.is_visible('#promo-modal'),'pregunta a qué pieza coronar');f.click('[data-promo=n]');ok('=N' in f.evaluate('state.game.history().slice(-1)[0]') and f.is_visible('#b-volver'),'corona en caballo');f.click('#b-motor');ok(not f.is_visible('#engine-box') and f.evaluate('state.game.history().length')==k,'apagar vuelve a la partida')
+    f.evaluate("ptAbrir('capablanca-marshall-1918')");f.click('#b-motor')
+    ok(f.evaluate("document.getElementById('b-motor').offsetWidth>110&&!document.getElementById('b-motor').getAttribute('style')"),'la portada no cambia el botón Stockfish')
     for w,h in [(320,568),(375,667),(768,1024),(1024,700),(1440,900)]:
         g.set_viewport_size({'width':w,'height':h});f=[x for x in g.frames if 'index4' in x.url][0]
         for q in ("ptAbrir('capablanca-marshall-1918')","document.querySelector('.tab[data-v=j]').click()","document.querySelector('.tab[data-v=c]').click()","document.querySelector('.tab[data-v=f]').click()"):
             f.evaluate(q);g.wait_for_timeout(120)
-            if f.evaluate("document.documentElement.scrollWidth>innerWidth+1||[...document.querySelectorAll('.tabs .tab')].some(t=>t.offsetParent&&(t.scrollWidth>t.clientWidth+1||t.getBoundingClientRect().right>innerWidth))"): ok(False,'desborde a %d px: %s'%(w,q))
+            z=f.evaluate("""()=>{const o=[...document.querySelectorAll('.tabs .tab,.pt-ir,.pt-sf,.pt-enlace')].filter(t=>t.offsetParent&&(t.scrollWidth>t.clientWidth+1||t.getBoundingClientRect().right>innerWidth)).map(t=>t.textContent+' '+t.scrollWidth+'/'+t.clientWidth);
+              if(document.documentElement.scrollWidth>innerWidth+1)o.push('página '+document.documentElement.scrollWidth);return o;}""")
+            if z: ok(False,'desborde a %d px: %s %s'%(w,q,z))
     ok(not err,'sin errores de JavaScript '+' | '.join(err[:3]))
     b.close()
 print('\nRESULTADO:','TODO CORRECTO' if not mal else 'FALLOS: %d'%len(mal));sys.exit(1 if mal else 0)

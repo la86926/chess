@@ -1,6 +1,7 @@
 /* Chess de L · cambios de cada versión, de la más nueva a la más antigua.
    En cada versión nueva se agrega una entrada aquí y se repite en version.json («novedades»). */
 window.C17_CAMBIOS=[
+  {v:'2.0.23',f:'24 dic 2026',c:['Partidas: pasa a la partida anterior o siguiente junto a Stockfish','Botones más visibles para buscar más videos y ver la partida en YouTube','Pantalla más limpia: sin la lista de jugadas','El botón Stockfish de Partidas ya se ve completo']},
   {v:'2.0.22',f:'24 dic 2026',c:['Guarda tus partidas favoritas con el corazón','Pestaña «Favoritas»: por año o por apertura, y con buscador','Tus favoritas se sincronizan con Mi ID']},
   {v:'2.0.21',f:'24 dic 2026',c:[
     'Nueva sección Partidas: 71 partidas históricas y de los Mundiales, ordenadas por año',

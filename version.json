@@ -1,8 +1,9 @@
 {
-  "v": "2.0.22",
+  "v": "2.0.23",
   "novedades": [
-    "Guarda tus partidas favoritas con el corazón",
-    "Pestaña «Favoritas»: por año o por apertura, y con buscador",
-    "Tus favoritas se sincronizan con Mi ID"
+    "Partidas: pasa a la partida anterior o siguiente junto a Stockfish",
+    "Botones más visibles para buscar más videos y ver la partida en YouTube",
+    "Pantalla más limpia: sin la lista de jugadas",
+    "El botón Stockfish de Partidas ya se ve completo"
   ]
 }
