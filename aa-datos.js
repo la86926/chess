@@ -196,8 +196,8 @@
     return out;
   };
 
-  /* las aperturas y los finales de peones, estudiados y favoritos, se guardan igual */
-  [PARTIDAS_FAV,'aa_aperturas_v1','aa_aperturas_favoritas_v1','aa_finpeones_v1','aa_finpeones_favoritas_v1'].forEach(function(k){NORM[k]=NORM[PARTIDAS];FUSION[k]=FUSION[PARTIDAS];});
+  /* las aperturas y las estructuras de peones, estudiadas y favoritas, se guardan igual */
+  [PARTIDAS_FAV,'aa_aperturas_v1','aa_aperturas_favoritas_v1','aa_estructuras_v1','aa_estructuras_favoritas_v1'].forEach(function(k){NORM[k]=NORM[PARTIDAS];FUSION[k]=FUSION[PARTIDAS];});
 
   /* Fusiona dos mapas {clave: texto} del ámbito aa.
      Las claves estructuradas usan su fusión propia. Las demás (sonido, tema

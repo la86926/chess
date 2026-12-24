@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Escenas animadas (pc-escena.js): se recorren las 219 lecciones de Aprende y se traza la diagonal con el dedo en Aprende y en Finales.
+"""Escenas animadas (pc-escena.js): se recorren las 219 lecciones de Aprende y se traza la diagonal con el dedo en Aprende.
    Uso: python3 tools/prueba_escenas.py   (con la web servida en http://localhost:8765)"""
-import os,sys
+import sys
 from playwright.sync_api import sync_playwright
 malos=[]
 def ok(c,t):
@@ -17,7 +17,7 @@ def arrastrar(g,cdp,de,a,pasos=12):
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
     c=b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,service_workers='block')
-    c.add_init_script("try{for(const k of ['pc_tutorial_visto_v1','aa_tour_visto_v1','aa_finpeones_mano','aa_aperturas_mano'])localStorage.setItem(k,'1')}catch(e){}")
+    c.add_init_script("try{for(const k of ['pc_tutorial_visto_v1','aa_tour_visto_v1','aa_aperturas_mano'])localStorage.setItem(k,'1')}catch(e){}")
     g=c.new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)));cdp=c.new_cdp_session(g)
     g.goto('http://localhost:8765/index3.html');g.wait_for_timeout(1500)
     r=g.evaluate("""async()=>{const m=[];let n=0,largo=0,peor='';soundOn=false;
@@ -41,12 +41,5 @@ with sync_playwright() as p:
     arrastrar(g,cdp,'b4','f8');g.wait_for_timeout(300);ok(g.locator('.es-cuadrado .es-lado').count()==4,'al llegar a la última fila salen los cuatro lados');g.wait_for_timeout(900)
     ok(g.locator('.es-cuadrado .es-lado').count()==4 and g.evaluate('state.game.fen()')==fen,'el cuadrado queda y la posición no cambia')
     ok('salió el cuadrado' in g.inner_text('body'),'aparece el mensaje de ejercicio resuelto')
-    if os.path.exists(os.path.join(os.path.dirname(__file__),'..','index6.html')):
-        g.goto('http://localhost:8765/index6.html');g.wait_for_timeout(1200)
-        g.evaluate("apAbrir('cuadrado','o')");g.wait_for_timeout(600)
-        ok(g.locator('.es-traza .es-guia').count()==1,'Finales pide trazar la diagonal')
-        g.evaluate("boardEl.scrollIntoView({block:'center'})");arrastrar(g,cdp,'a4','e8');g.wait_for_timeout(1100);ok(g.locator('.es-lado').count()==4,'y de ella salen los cuatro lados')
-        g.click('#b-sig');g.wait_for_timeout(300);ok(g.locator('.es-traza').count()==0 and g.locator('.es-cuadrado').count()==1,'el paso siguiente lo dibuja solo')
-        g.evaluate("apAbrir('cuadrado','o')");g.wait_for_timeout(400);g.evaluate("document.querySelector('#b-play').click()");g.wait_for_timeout(2300);ok(g.locator('.es-traza .es-lado').count()==4,'con ▶ la diagonal se traza sola')
     ok(not er,'sin errores al final '+str(er[:3]));b.close()
 print('TODO CORRECTO' if not malos else 'FALLOS: %d'%len(malos));sys.exit(bool(malos))

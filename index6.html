@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="es" data-piel data-seccion="fn">
+<html lang="es" data-piel data-seccion="es">
 <head>
-<link rel="preload" href="finales-datos.js?v=2" as="script">
-<link rel="preload" href="aperturas.js?v=12" as="script">
+<link rel="preload" href="estructuras-datos.js?v=1" as="script">
+<link rel="preload" href="aperturas.js?v=13" as="script">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0F1411">
-<title>Finales de peones</title>
+<title>Estructuras de peones</title>
 <script>window.PC_SECCION='6';window.PC_CLAVE='aa_';window.PC_CLAVE_PESTANA='';</script>
 <script src="pc-inicio.js?v=1"></script>
 <link rel="icon" type="image/svg+xml" sizes="any" href="c17/logo.svg?v=3">
@@ -15,11 +15,10 @@
 <link rel="stylesheet" href="pc-tactica.css?v=1">
 <link rel="stylesheet" href="pc-diseno.css?v=1">
 <link rel="stylesheet" href="c17/fuentes.css?v=3">
-<link rel="stylesheet" href="c17/tokens.css?v=10">
+<link rel="stylesheet" href="c17/tokens.css?v=11">
 <link rel="stylesheet" href="c17/piel.css?v=16">
 <link rel="stylesheet" href="partidas.css?v=7">
-<link rel="stylesheet" href="pc-escena.css?v=1">
-<link rel="stylesheet" href="aperturas.css?v=9">
+<link rel="stylesheet" href="aperturas.css?v=10">
 <script src="c17/piel.js?v=9" defer></script>
 <script src="c17/fondos.js?v=5"></script>
 </head>
@@ -27,7 +26,7 @@
 <header class="topbar">
   <div class="hdr-marca">
     <button class="home-icon" id="b-home" type="button" aria-label="Ir al inicio"><span class="crest c17-logo" role="img" aria-label="Chess de L"></span></button>
-    <span class="titulo"><b>Finales de peones</b><small id="pt-total"></small></span>
+    <span class="titulo"><b>Estructuras de peones</b><small id="pt-total"></small></span>
   </div>
   <div class="hdr-centro">
     <div class="pc-modo" id="pc-modo" role="group" aria-label="Apariencia">
@@ -38,17 +37,17 @@
     <button class="pc-tablero" id="pc-tablero-btn" type="button" aria-haspopup="dialog" aria-label="Cambiar el tema del tablero"><i class="pc-muestra" aria-hidden="true"></i><span id="pc-tablero-nombre">Cielo</span></button>
   </div>
   <nav class="tabs" id="tabs">
-    <button class="tab active" type="button" data-v="g">Ganar</button>
-    <button class="tab" type="button" data-v="s">Salvar</button>
-    <button class="tab" type="button" data-v="e">Estudiados</button>
-    <button class="tab" type="button" data-v="f">Favoritos</button>
+    <button class="tab active" type="button" data-v="c">Cerradas</button>
+    <button class="tab" type="button" data-v="a">Abiertas</button>
+    <button class="tab" type="button" data-v="e">Estudiadas</button>
+    <button class="tab" type="button" data-v="f">Favoritas</button>
   </nav>
 </header>
 
 <main class="pt-lista" id="pt-lista">
   <div class="pt-cab">
     <div class="pt-cab-txt"><h1 id="pt-titulo"></h1><p id="pt-cuenta"></p></div>
-    <label class="pt-buscar" id="pt-buscar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.800" cy="10.800" r="6.300"/><path d="M15.500 15.500L20 20"/></svg><input id="pt-busca" type="search" placeholder="Nombre" aria-label="Buscar en favoritos" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></label>
+    <label class="pt-buscar" id="pt-buscar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.800" cy="10.800" r="6.300"/><path d="M15.500 15.500L20 20"/></svg><input id="pt-busca" type="search" placeholder="Nombre" aria-label="Buscar en favoritas" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></label>
   </div>
   <div class="pt-rejilla" id="pt-rejilla"></div>
 </main>
@@ -109,11 +108,10 @@
 <script src="pc-ajedrez.js?v=1"></script>
 <script src="pc-tablero.js?v=6"></script>
 <script src="pc-motor.js?v=1"></script>
-<script src="aa-datos.js?v=20261224-finales"></script>
-<script src="finales-datos.js?v=2"></script>
+<script src="aa-datos.js?v=20261224-estructuras"></script>
+<script src="estructuras-datos.js?v=1"></script>
 <script src="pt-comun.js?v=2"></script>
-<script src="pc-escena.js?v=1"></script>
-<script src="aperturas.js?v=12"></script>
+<script src="aperturas.js?v=13"></script>
 <script src="pc-sistema.js?v=2"></script>
 <script>aperturasListas();</script>
 </body>

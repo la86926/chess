@@ -1,4 +1,4 @@
-/* Chess de L · escenas: las explicaciones animadas sobre el tablero (Aprende Ajedrez, Aperturas y Finales).
+/* Chess de L · escenas: las explicaciones animadas sobre el tablero de Aprende Ajedrez.
    Cada señal cuenta lo que pasa, en orden y una por una:
      mov      la pieza recorre el camino (fantasma) y deja su silueta en la llegada
      ataque   el rayo sale de la pieza, llega al blanco y lo apunta · amenaza: igual, latiendo

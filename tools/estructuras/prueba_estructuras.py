@@ -1,0 +1,64 @@
+#!/usr/bin/env python3
+"""Recorre la sección Estructuras de peones en un navegador. Uso: python3 -m http.server 8765 (en la raíz) y luego python3 tools/estructuras/prueba_estructuras.py"""
+import sys
+from playwright.sync_api import sync_playwright
+mal=0
+def ok(c,t):
+    global mal
+    if not c: mal+=1
+    print('✓' if c else '✗',t)
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    c=b.new_context(viewport={'width':390,'height':844},has_touch=True,service_workers='block')
+    c.add_init_script("try{localStorage.setItem('pc_tutorial_visto_v1','1')}catch(e){}")
+    g=c.new_page();err=[];g.on('pageerror',lambda e:err.append(str(e)))
+    marco=lambda:[x for x in g.frames if 'index6' in x.url][0]
+    g.goto('http://localhost:8765/index.html?metodo=6&estructura=erizo');g.wait_for_timeout(2500);f=marco()
+    ok(f.inner_text('#pt-total')=='El erizo','enlace directo a una estructura')
+    ok(f.evaluate("state.orient")=='b','se ve del lado de quien la forma')
+    ok(f.locator('.ap-fila .ap-mano').count()==1,'la mano enseña a tocar un apartado')
+    r=f.evaluate("""async()=>{
+      const malos=[];let pasos=0;soundOn=false;const L=t=>t.split('\\n').map(r=>r.split('|')[0].trim().replace(/[!?]+$/,''));
+      for(const a of ESTRUCTURAS){
+        const sig=document.getElementById('b-sig'),base=L(a.m),partes=['m','o','f','w','c','b','x'].concat(a.l.map((l,i)=>['l',i]));
+        for(const p of partes){
+          apAbrir(a.id,p[0],p[1]);const rot=()=>document.getElementById('ap-rotulo').textContent,r0=rot();let s=0;
+          while(!sig.disabled&&s++<70){sig.click();pasos++;
+            const t=document.getElementById('ap-dicho').textContent.trim();
+            if(!t||/undefined|null|NaN/.test(t))malos.push(a.id+': '+t);
+            if(rot()!==r0)malos.push(a.id+' '+p+' cambió de apartado');}
+          if(!/^Fin/.test((document.querySelector('.ap-cab-t strong')||{}).textContent))malos.push(a.id+' '+p+' no avisa el final');
+          let j=base;if(p[0]==='l')j=a.l[p[1]][1].split(' ');
+          else if('wbx'.includes(p[0])){const e=a[p[0]],x=e.a||'+';j=(x[0]==='+'?base.concat(x.slice(1).split(' ')):x.split(' ')).filter(Boolean).concat(L(e.m));}
+          const h=new Chess();j.forEach(m=>h.move(m));if(h.fen()!==state.game.fen())malos.push(a.id+' '+p+' posición final');
+          await new Promise(r=>setTimeout(r,0));
+        }
+        const e=JSON.parse(localStorage.getItem('aa_estructuras_v1')||'{}').items||{};
+        if(!e[a.id]||!e[a.id].s)malos.push(a.id+' no quedó estudiada');
+      }
+      return {malos,pasos};}""")
+    ok(not r['malos'],f"las 16 lecciones se recorren enteras ({r['pasos']} pasos) {r['malos'][:5]}")
+    r=f.evaluate("""async()=>{const m=[];let n=0;
+      for(const a of ESTRUCTURAS)for(const c of 'ofc')for(let i=0;i<a[c].length;i++){apAbrir(a.id,c);apIr(i);
+        const q=a[c][i][1].split(/\\s+/).length;await new Promise(r=>setTimeout(r,260+(c==='o'?1100:0)+q*440));
+        const h=document.querySelectorAll('.ap-dibujo g,.ap-casilla,.ap-esqueleto').length;n+=h;if(h!==q)m.push(a.id+c+i+' '+h+'/'+q);
+        if(c==='o'){const v=[...document.querySelectorAll('#board .sq')].filter(e=>{const z=state.game.get(e.dataset.sq),x=e.querySelector('.pc');return z&&(z.type==='p')===x.classList.contains('ap-fuera');}).length;if(v)m.push(a.id+' esqueleto '+v);}
+        else if(document.querySelector('.ap-fuera'))m.push(a.id+c+i+' piezas apagadas');}
+      return {m,n};}""")
+    ok(not r['m'],f"cada señal se dibuja y el esqueleto deja solo los peones ({r['n']}) {r['m'][:5]}")
+    f.evaluate("apAbrir('carlsbad','w')");f.evaluate("document.querySelector('#b-motor').click()");g.wait_for_timeout(2500)
+    ok(any(ch.isdigit() for ch in f.inner_text('#eng-eval')),'Stockfish evalúa: '+f.inner_text('#eng-eval'))
+    f.evaluate("tryMove('b2','b4')");ok('11. ' in f.inner_text('#pt-var'),'se puede probar otra jugada: '+f.inner_text('#pt-var'));f.click('#b-volver');f.evaluate("document.querySelector('#b-motor').click()")
+    f.click('#ap-ver');f.click('#pt-guardar');ok(f.inner_text('#pt-guardar span')=='Guardada','se guarda en favoritas')
+    f.click('#pt-atras');f.evaluate("document.querySelector('.tab[data-v=f]').click()");ok(f.locator('.pt-item').count()==1,'aparece en Favoritas')
+    f.evaluate("document.querySelector('.tab[data-v=e]').click()");ok(f.locator('.pt-item').count()==16,'Estudiadas: 16')
+    f.evaluate("document.querySelector('.tab[data-v=c]').click()");n=f.locator('.pt-item').count();f.evaluate("document.querySelector('.tab[data-v=a]').click()");ok(n==6 and f.locator('.pt-item').count()==10,'6 cerradas y 10 abiertas')
+    g.evaluate("document.querySelector('#menu-button').click()");g.wait_for_timeout(700);ok(g.inner_text('.app-choice[data-app="6"] .ac-cifra')=='16 / 16','el menú cuenta 16 / 16');g.keyboard.press('Escape');g.wait_for_timeout(500)
+    for w,h in [(320,568),(390,844),(844,390),(768,1024),(1280,800)]:
+        g.set_viewport_size({'width':w,'height':h})
+        for q in ["apAbrir('espanola-cambio','m')","apAbrir('nimzo-doblados')"]:
+            f.evaluate(q);g.wait_for_timeout(250);s=f.evaluate("document.documentElement.scrollWidth-innerWidth")
+            if s>0: ok(False,f'{w}×{h}: se sale {s}px')
+        f.click('#pt-atras');g.wait_for_timeout(200);s=f.evaluate("document.documentElement.scrollWidth-innerWidth");ok(s<=0,f'{w}×{h} sin desbordes')
+    ok(not err,'sin errores de JavaScript '+str(err[:3]))
+print('RESULTADO:','TODO CORRECTO' if not mal else f'{mal} FALLOS');sys.exit(bool(mal))

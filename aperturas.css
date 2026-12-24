@@ -1,5 +1,5 @@
-/* Chess de L · Aperturas y Finales de peones. Lo común (tarjetas, tablero, controles, video) está en partidas.css */
-html[data-piel][data-seccion="fn"]{--c-sec:var(--c-fn);--c-sec-t:var(--c-agua);--c-sec-txt:var(--c-fn-t);--c-ap:var(--c-fn);--c-ap-t:var(--c-fn-t);--ap-mia:#12A07F;--ap-rival:#E2502F;--ap-floja:#E5304F}
+/* Chess de L · Aperturas y Estructuras de peones. Lo común (tarjetas, tablero, controles, video) está en partidas.css */
+html[data-piel][data-seccion="es"]{--c-sec:var(--c-es);--c-sec-t:var(--c-agua);--c-sec-txt:var(--c-es-t);--c-ap:var(--c-es);--c-ap-t:var(--c-es-t);--ap-mia:#12A07F;--ap-rival:#E2502F;--ap-floja:#E5304F}
 html[data-piel][data-seccion="ap"]{--c-sec:var(--c-ap);--c-sec-t:var(--c-rosa);--c-sec-txt:var(--c-ap-t);--ap-mia:#12A07F;--ap-rival:#E2502F;--ap-floja:#E5304F}
 /* tarjeta con el tablero en pequeño */
 .ap-carta{grid-template-columns:88px minmax(0,1fr) auto;padding:.7rem .9rem .7rem .7rem}
@@ -21,6 +21,17 @@ html[data-piel][data-seccion="ap"]{--c-sec:var(--c-ap);--c-sec-t:var(--c-rosa);-
 .c-m,.c-o,.c-l{--tono:var(--c-ap);--tono-t:var(--c-ap-t)}
 .c-f,.c-k{--tono:var(--ap-mia);--tono-t:var(--c-bien)}
 .c-c,.c-x{--tono:var(--ap-floja);--tono-t:var(--c-mal)}
+/* estructuras: el plan de cada bando lleva su rey */
+.c-w,.c-b,[data-seccion="es"] :is(.c-f,.c-c){--tono:var(--c-es);--tono-t:var(--c-es-t)}
+.ap-fila i svg.rey{width:27px;height:27px;stroke-width:initial}
+[data-seccion="es"] .ap-fila:is(.c-f,.c-w) i{background:#7D93A6}[data-seccion="es"] .ap-fila:is(.c-c,.c-b) i{background:#DCE6EE}
+/* el esqueleto: solo los peones, unidos a los que protegen */
+.ap-fuera{opacity:.09;transform:scale(.8)}
+.ap-esqueleto{inset:0;width:100%;height:100%;z-index:1;overflow:visible}
+.ap-esqueleto rect{fill-opacity:.3}
+.ap-esqueleto rect.mia{fill:var(--ap-mia)}.ap-esqueleto rect.rival{fill:var(--ap-rival)}
+.ap-esqueleto .l{fill:none;stroke-width:.15;stroke-linecap:round}
+.ap-esqueleto .l.mia{stroke:var(--ap-mia)}.ap-esqueleto .l.rival{stroke:var(--ap-rival)}
 .ap-fila{position:relative;display:grid;grid-template-columns:36px minmax(0,1fr) 22px;align-items:center;gap:.8rem;width:100%;min-height:62px;padding:.55rem .85rem .55rem .75rem;border:0;background:none;text-align:left;color:var(--c-tinta);touch-action:manipulation}
 .ap-fila+.ap-fila::before{content:"";position:absolute;top:0;left:3.75rem;right:0;border-top:.5px solid var(--c-linea2)}
 .ap-fila:active{background:var(--c-relleno)}
@@ -90,9 +101,6 @@ html[data-piel][data-seccion="ap"]{--c-sec:var(--c-ap);--c-sec-t:var(--c-rosa);-
 @keyframes ap-salta{from{opacity:0;transform:scale(.4)}}
 @keyframes ap-llena{from{transform:scaleX(0);transform-origin:left}}
 
-.ap-dibujo .oposicion{opacity:1}
-.ap-dibujo .oposicion path{fill:none;stroke:#7458E8;stroke-width:.09;stroke-linecap:round;stroke-dasharray:.01 .2}
-.ap-dibujo .oposicion circle{fill:#7458E8;stroke:#fff;stroke-width:.05}
 
 /* mano que enseña el primer toque */
 .pt-ctrl .play{position:relative}
@@ -118,7 +126,7 @@ html[data-piel][data-seccion="ap"]{--c-sec:var(--c-ap);--c-sec-t:var(--c-rosa);-
   .ap-texto{margin:.5rem 0 .4rem;min-height:7.9rem;padding:.7rem .9rem .8rem}
 }
 @media(max-width:600px){
-  :is([data-seccion="ap"],[data-seccion="fn"]) .tabs .tab{flex:1 1 auto;padding-left:.3rem;padding-right:.3rem;font-size:.84rem;letter-spacing:-.015em}
+  :is([data-seccion="ap"],[data-seccion="es"]) .tabs .tab{flex:1 1 auto;padding-left:.3rem;padding-right:.3rem;font-size:.84rem;letter-spacing:-.015em}
   .ap-dicho p{font-size:1.06rem;line-height:1.36}
   .ap-rotulo{gap:.45rem;padding-left:.2rem;padding-right:.2rem}.ap-rotulo b{font-size:1.04rem}.ap-rotulo small{font-size:.75rem;padding:.16rem .5rem}
 }
