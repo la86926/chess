@@ -121,9 +121,45 @@ function readPage(scope){
     return obj&&typeof obj==='object'&&!Array.isArray(obj)?obj:{};
   }catch(e){return {};}
 }
-function captureScope(scope){
-  return {storage:captureStorage(scope),page:{},updatedAt:localStamp(scope)||Date.now()};
+/* PC1 y PC2: cada dato lleva su sello (ver pc-fusion.js). El registro vive en este dispositivo;
+   a la nube viajan solo las fechas. «selladoEn» dice qué escritura las puso: si una versión antigua
+   escribió después, no coincide con updatedAt y se usa la fecha de la sección. */
+const REGISTRO_PREFIX='pc_cloud_sync_sellos_';
+const PREFIJO={l1:'wp_',l2:'wp2_'};
+function leerRegistro(scope){
+  try{const o=JSON.parse(localStorage.getItem(REGISTRO_PREFIX+scope)||'null');return o&&typeof o==='object'&&!Array.isArray(o)?o:null;}catch(e){return null;}
 }
+function guardarRegistro(scope,reg){try{localStorage.setItem(REGISTRO_PREFIX+scope,JSON.stringify(reg));}catch(e){}}
+/* Estado de una sección en este dispositivo, con los cambios recién detectados ya sellados */
+function estadoLocal(scope){
+  const storage=soloCompartido(scope,captureStorage(scope)),previo=leerRegistro(scope),ahora=Date.now();
+  const r=window.PCFusion.sellar(storage,previo||{},previo?ahora:(localStamp(scope)||1),ahora);
+  if(r.cambio||!previo)guardarRegistro(scope,r.registro);
+  const sellos={};Object.keys(r.registro).forEach(k=>{sellos[k]=r.registro[k][0];});
+  return {storage,sellos,cambio:r.cambio};
+}
+function soloCompartido(scope,mapa){
+  const out={};
+  Object.keys(mapa||{}).forEach(k=>{if((scope==='l2'?isL2Key(k):isL1Key(k))&&k!==MOVED_KEY&&k!==MOVED_CODE_KEY)out[k]=mapa[k]==null?'':String(mapa[k]);});
+  return out;
+}
+/* Junta este dispositivo con la nube y deja el resultado aquí. Devuelve lo que cambió en cada lado. */
+function fusionarSeccion(scope,parte,force){
+  const local=estadoLocal(scope),nube={storage:soloCompartido(scope,parte&&parte.storage),sellos:window.PCFusion.sellosNube(parte)};
+  const f=window.PCFusion.fusionar(PREFIJO[scope],local,nube,!!force);
+  return {local,f,atrasada:!parte||!window.PCFusion.mismo(f.storage,nube.storage)};
+}
+function escribirSeccion(scope,f){
+  const cambiadas=[],reg={};
+  Object.keys(f.storage).forEach(k=>{
+    try{if(localStorage.getItem(k)!==f.storage[k]){localStorage.setItem(k,f.storage[k]);cambiadas.push(k);}}catch(e){}
+    reg[k]=[f.sellos[k]||1,window.PCFusion.huella(f.storage[k])];
+  });
+  guardarRegistro(scope,reg);
+  return cambiadas;
+}
+function paraNube(f){const t=Date.now();return {storage:f.storage,sellos:f.sellos,page:{},updatedAt:t,selladoEn:t};}
+function captureScope(scope){return paraNube(estadoLocal(scope));}
 /* Cuándo cambió por última vez cada sección (L1 / L2) en ESTE dispositivo.
    Sirve para que al sincronizar gane siempre el cambio más reciente. */
 const STAMP_PREFIX='pc_cloud_sync_ts_';
@@ -208,33 +244,8 @@ function clearAllAppState(){
       if(isL1Key(key)||isL2Key(key))clearCookie(key);
     });
   }catch(e){}
-  try{localStorage.removeItem(AA_SELLOS_KEY);}catch(e){}
+  [AA_SELLOS_KEY,REGISTRO_PREFIX+'l1',REGISTRO_PREFIX+'l2'].forEach(k=>{try{localStorage.removeItem(k);}catch(e){}});
   try{window.dispatchEvent(new StorageEvent('storage',{key:'pc_modo',newValue:null}));}catch(e){}
-}
-
-function applyStorage(scope,remote){
-  const changed=[];
-  const map=(remote&&typeof remote==='object'&&!Array.isArray(remote))?remote:{};
-  const existing=[];
-  try{
-    for(let i=0;i<localStorage.length;i++){
-      const key=localStorage.key(i);
-      if((scope==='l2'?isL2Key(key):isL1Key(key)))existing.push(key);
-    }
-  }catch(e){}
-  existing.forEach(key=>{
-    if(!Object.prototype.hasOwnProperty.call(map,key)){
-      try{localStorage.removeItem(key);changed.push(key);}catch(e){}
-    }
-  });
-  Object.keys(map).forEach(key=>{
-    if(!(scope==='l2'?isL2Key(key):isL1Key(key)))return;
-    const value=map[key]==null?'':String(map[key]);
-    try{
-      if(localStorage.getItem(key)!==value){localStorage.setItem(key,value);changed.push(key);}
-    }catch(e){}
-  });
-  return changed;
 }
 
 function injectBridge(frame){
@@ -275,84 +286,37 @@ function resetFrames(){
   try{const f3=document.getElementById('app-frame-3');if(f3&&f3.contentWindow&&f3.getAttribute('src'))f3.contentWindow.location.reload();}catch(e){}
 }
 
-/* Ejercicios resueltos de PC1 y PC2: se suman, nunca se restan. Aunque una sección se tome entera
-   de la nube (o se suba entera desde aquí), los resueltos de ambos lados se juntan. */
-const CLAVE_RESUELTOS={l1:'wp_solved',l2:'wp2_solved'};
-function listaResueltos(raw){
-  let v=null;try{v=typeof raw==='string'?JSON.parse(raw):raw;}catch(e){v=null;}
-  const out=[];
-  const poner=x=>{const n=Number(x);if(Number.isInteger(n)&&n>0)out.push(n);};
-  if(Array.isArray(v))v.forEach(poner);else if(v&&typeof v==='object')Object.keys(v).forEach(poner);
-  return out;
-}
-function unirResueltos(a,b){
-  const vistos=new Set(),out=[];
-  a.concat(b).forEach(n=>{if(!vistos.has(n)){vistos.add(n);out.push(n);}});
-  return out;
-}
-/* Escribe en este dispositivo la unión; devuelve true si aquí faltaba algo */
-function completarResueltosLocal(scope,lista){
-  const k=CLAVE_RESUELTOS[scope];
-  let actual=[];try{actual=listaResueltos(localStorage.getItem(k));}catch(e){}
-  const union=unirResueltos(actual,lista);
-  if(union.length===actual.length)return false;
-  try{localStorage.setItem(k,JSON.stringify(union));}catch(e){}
-  return true;
-}
-
+/* Junta la nube con este dispositivo. PC1 y PC2 se fusionan dato por dato y Aprende Ajedrez registro
+   por registro: nada de lo hecho aquí sin conexión se pierde. force = la persona acaba de escribir su
+   ID en un dispositivo sin avance: manda la nube. */
 async function applyRemote(data,force){
   if(!data||typeof data!=='object')return;
   applyingRemote=true;
   clearTimeout(uploadTimer);
-  const keepPending=new Set(pendingScopes);
+  const subir=new Set(pendingScopes);
   pendingScopes.clear();
-  // Una sección se toma de la nube solo si allí es más reciente que en este dispositivo
-  // (o si la persona acaba de escribir su código para recuperar el avance).
-  const usar={};
-  ['l1','l2'].forEach(scope=>{
-    const local=localStamp(scope), remoto=remoteStamp(data[scope]);
-    usar[scope]=!!data[scope]&&(force||!local||remoto>local);
-  });
-  let subirAaDespues=false;
-  const subirDespues=['l1','l2'].filter(scope=>!usar[scope]&&(keepPending.has(scope)||localStamp(scope)>remoteStamp(data[scope])));
   try{
-    const antes={};
-    ['l1','l2'].forEach(scope=>{try{antes[scope]=listaResueltos(localStorage.getItem(CLAVE_RESUELTOS[scope]));}catch(e){antes[scope]=[];}});
-    const c1=usar.l1?applyStorage('l1',data.l1.storage):[];
-    const c2=usar.l2?applyStorage('l2',data.l2.storage):[];
-    if(usar.l1)setLocalStamp('l1',remoteStamp(data.l1)||Date.now());
-    if(usar.l2)setLocalStamp('l2',remoteStamp(data.l2)||Date.now());
+    const cambio={l1:[],l2:[]};
     ['l1','l2'].forEach(scope=>{
-      if(!data[scope])return;
-      const remotos=listaResueltos(((data[scope].storage)||{})[CLAVE_RESUELTOS[scope]]);
-      const union=unirResueltos(antes[scope],remotos);
-      if(completarResueltosLocal(scope,union))(scope==='l1'?c1:c2).push(CLAVE_RESUELTOS[scope]);
-      // a la nube le faltan resueltos de este dispositivo: se suben
-      if(union.length>remotos.length&&subirDespues.indexOf(scope)<0){setLocalStamp(scope,Math.max(localStamp(scope),remoteStamp(data[scope])+1));subirDespues.push(scope);}
+      const r=fusionarSeccion(scope,data[scope],force);
+      cambio[scope]=escribirSeccion(scope,r.f);
+      setLocalStamp(scope,Math.max(localStamp(scope),remoteStamp(data[scope])));
+      if(r.atrasada&&Object.keys(r.f.storage).length)subir.add(scope);
     });
-    const changed=[...new Set(c1.concat(c2))];
-
-    // Aprende Ajedrez: siempre se fusiona (no hay «gana el más reciente» para todo el ámbito).
-    if(aplicarAa(data.aa))subirAaDespues=true;
-
+    if(aplicarAa(data.aa))subir.add('aa');
     // La sección en pantalla y los ejercicios activos son exclusivos del dispositivo.
     // Recibir o recuperar Mi ID nunca hace clic en otra sección.
-
-    if(usar.l1)callBridge('app-frame-1',{page:(data.l1&&data.l1.page)||{},changedKeys:changed});
-    if(usar.l2)callBridge('app-frame-2',{page:(data.l2&&data.l2.page)||{},changedKeys:changed});
-    if(!usar.l1&&c1.length)callBridge('app-frame-1',null,'refresh');
-    if(!usar.l2&&c2.length)callBridge('app-frame-2',null,'refresh');
+    const todas=cambio.l1.concat(cambio.l2);
+    if(todas.length){
+      callBridge('app-frame-1',{page:{},changedKeys:todas});
+      callBridge('app-frame-2',{page:{},changedKeys:todas});
+    }
     setStatus('Sincronizado','ok');
   }finally{
     setTimeout(()=>{
       applyingRemote=false;
-      // lo de este dispositivo era más nuevo: se sube para que la nube quede al día
-      if(subirAaDespues||keepPending.has('aa'))subirDespues.push('aa');
-      if(subirDespues.length&&currentRef){
-        subirDespues.forEach(scope=>pendingScopes.add(scope));
-        clearTimeout(uploadTimer);
-        uploadTimer=setTimeout(pushPending,200);
-      }
+      subir.forEach(scope=>pendingScopes.add(scope));
+      if(pendingScopes.size&&currentRef){clearTimeout(uploadTimer);uploadTimer=setTimeout(pushPending,200);}
     },650);
   }
 }
@@ -376,31 +340,28 @@ async function pushPending(){
   if(!currentRef||applyingRemote||!pendingScopes.size)return;
   const scopes=[...pendingScopes];
   pendingScopes.clear();
-  const patch={timestamp:serverTimestamp(),updatedBy:clientId,schemaVersion:1};
-  if(scopes.includes('l1'))patch.l1=captureScope('l1');
-  if(scopes.includes('l2'))patch.l2=captureScope('l2');
+  const secciones=scopes.filter(x=>x!=='aa');
   try{
     lastUploadAt=Date.now();
-    if(patch.l1||patch.l2){
-      // se lee la nube en la misma transacción: si otro dispositivo resolvió ejercicios, se suman
-      const ref=currentRef,faltaban={};
+    if(secciones.length){
+      // se lee la nube en la misma transacción y se sube ya fusionado: lo de otro dispositivo no se pisa
+      const ref=currentRef;let hechas={};
       await runTransaction(db,async tx=>{
         const snap=await tx.get(ref);
-        const nube=snap.exists()?(snap.data()||{}):{};
-        ['l1','l2'].forEach(scope=>{
-          if(!patch[scope])return;
-          const k=CLAVE_RESUELTOS[scope];
-          const locales=listaResueltos(patch[scope].storage[k]);
-          const remotos=listaResueltos(nube[scope]&&nube[scope].storage&&nube[scope].storage[k]);
-          const union=unirResueltos(locales,remotos);
-          faltaban[scope]=union.length>locales.length?union:null;
-          if(union.length)patch[scope].storage[k]=JSON.stringify(union);
-        });
-        tx.set(ref,patch,{merge:true});
+        if(!snap.exists())throw new Error('El perfil ya no existe.');
+        const nube=snap.data()||{},patch={};hechas={};
+        if(movedTo(nube))return; // el ID cambió en otro dispositivo: al seguirlo se vuelve a subir
+        secciones.forEach(scope=>{hechas[scope]=fusionarSeccion(scope,nube[scope],false);patch[scope]=paraNube(hechas[scope].f);});
+        tx.update(ref,{...patch,timestamp:serverTimestamp(),updatedBy:clientId,schemaVersion:1});
       });
-      ['l1','l2'].forEach(scope=>{
-        if(faltaban[scope]&&completarResueltosLocal(scope,faltaban[scope]))callBridge(scope==='l1'?'app-frame-1':'app-frame-2',null,'refresh');
+      const cambiadas=[];
+      Object.keys(hechas).forEach(scope=>{
+        // solo si nada cambió aquí mientras se subía; si cambió, el aviso de ese cambio lo sube después
+        if(window.PCFusion.mismo(soloCompartido(scope,captureStorage(scope)),hechas[scope].local.storage))cambiadas.push(...escribirSeccion(scope,hechas[scope].f));
+        else pendingScopes.add(scope);
       });
+      if(cambiadas.length){callBridge('app-frame-1',{page:{},changedKeys:cambiadas});callBridge('app-frame-2',{page:{},changedKeys:cambiadas});}
+      if(pendingScopes.size){clearTimeout(uploadTimer);uploadTimer=setTimeout(pushPending,300);}
     }
     if(scopes.includes('aa'))await subirAa();
     setStatus('Sincronizado','ok');
@@ -781,11 +742,19 @@ function installChangeWatchers(){
     // Aprende Ajedrez se fusiona clave por clave: un cambio hecho mientras llega la nube
     // (por ejemplo, abrir otra lección) se sella y se sube después; nunca se pierde.
     if(scope==='aa'){sellarAa(e.key);cuandoLibre(()=>queueUpload('aa'));return;}
-    if(applyingRemote)return;
-    // Solo guardar cambios de datos compartidos; navegación y página son locales.
-    if(scope)queueUpload(scope);
+    // PC1 y PC2: el cambio se detecta comparando con lo último sellado, así que uno hecho mientras
+    // llegaba la nube (p. ej. elegir otra mascota) también se sube; el eco de la nube no cambia nada.
+    if(scope)cuandoLibre(()=>{if(estadoLocal(scope).cambio)queueUpload(scope);});
   });
-  window.addEventListener('online',()=>{if(currentRef&&pendingScopes.size){clearTimeout(uploadTimer);uploadTimer=setTimeout(pushPending,300);}});
+  // Al volver la conexión: se sube lo pendiente o, si se abrió sin internet, se conecta con el ID.
+  const alVolver=()=>{
+    if(navigator.onLine===false)return;
+    if(!currentRef)reconectar();
+    else if(pendingScopes.size){clearTimeout(uploadTimer);uploadTimer=setTimeout(pushPending,300);}
+  };
+  window.addEventListener('online',alVolver);
+  document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')alVolver();});
+  setInterval(()=>{if(statusState==='error'&&document.visibilityState==='visible')alVolver();},30000);
   // El cambio de apariencia sí se sincroniza; cambiar entre secciones NO.
   document.addEventListener('click',e=>{
     if(!currentRef)return;
@@ -813,23 +782,26 @@ async function boot(){
   }
   // Sin ID: todo queda en este dispositivo (el ID se crea cuando la persona quiera, en «Mi ID»)
   if(!stored){currentCode='';currentRef=null;setStatus('Sin ID','off');return;}
-  currentCode=stored;setStatus('Conectando…','busy');
+  currentCode=stored;
+  await reconectar();
+}
+/* Conecta con el ID guardado. Sin internet se queda en «Sin conexión» y se reintenta al volver. */
+let conectando=false;
+async function reconectar(){
+  if(conectando||currentRef||!currentCode)return;
+  conectando=true;
+  const code=currentCode;
+  setStatus('Conectando…','busy');
   try{
     await asegurarSesion();
-  }catch(e){
-    console.error('PC cloud auth:',e);
-    setStatus('Sin conexión','error');
-    return;
-  }
-  try{
-    const ref=await refFor(stored);
-    const snap=await getDoc(ref);
-    if(snap.exists())await connectExisting(stored,snap);
-    else{currentCode='';currentRef=null;try{localStorage.removeItem(SYNC_CODE_KEY);}catch(e){}setStatus('Sin ID','off');toast('Tu ID «'+stored+'» ya no existe. Entra con otro desde «Mi ID».');}
+    const snap=await getDoc(await refFor(code));
+    if(currentCode!==code||currentRef)return;
+    if(snap.exists())await connectExisting(code,snap);
+    else{currentCode='';currentRef=null;try{localStorage.removeItem(SYNC_CODE_KEY);}catch(e){}setStatus('Sin ID','off');toast('Tu ID «'+code+'» ya no existe. Entra con otro desde «Mi ID».');}
   }catch(e){
     console.error('PC cloud boot:',e);
     setStatus('Sin conexión','error');
-  }
+  }finally{conectando=false;}
 }
 window.PCSync={
   get id(){return currentCode;},get estado(){return statusState;},

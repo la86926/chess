@@ -1,0 +1,24 @@
+// Fusión dato por dato de PC1/PC2 (pc-fusion.js): node tools/aprende/prueba-fusion-pc.cjs
+const F=require('../../pc-fusion.js');let mal=0;
+const ok=(c,m)=>{console.log((c?'  ✓ ':'  ✗ ')+m);if(!c)mal++;};
+const est=(st,se)=>({storage:st,sellos:se});
+const f=(a,b,m)=>F.fusionar('wp_',a,b,m).storage;
+ok(f(est({pc_mascota_elegida:'gato'},{pc_mascota_elegida:20}),est({pc_mascota_elegida:'panda',pc_modo:'claro'},{pc_mascota_elegida:10,pc_modo:30})).pc_mascota_elegida==='gato','gana la mascota más reciente aunque otra cosa sea más nueva');
+ok(f(est({},{}),est({pc_modo:'claro'},{pc_modo:1})).pc_modo==='claro','lo que solo está en la nube llega');
+ok(f(est({pc_modo:'claro'},{pc_modo:1}),est({},{})).pc_modo==='claro','lo que solo está aquí no se borra');
+const x=est({wp_solved:'[1,2,3]',wp_solved_at:'{"1":5,"2":9}',wp_hist_log:'[{"n":2,"t":9},{"n":1,"t":5}]',wp_error_book:'{"4":{"n":4,"last":3}}'},{wp_solved:9}),y=est({wp_solved:'[4,1]',wp_solved_at:'{"1":3,"4":7}',wp_hist_log:'[{"n":4,"t":7},{"n":1,"t":5}]',wp_error_book:'{"4":{"n":4,"last":8},"6":{"n":6,"last":1}}'},{wp_solved:20});
+const r=f(x,y),r2=f(y,x);
+ok(JSON.parse(r.wp_solved).sort().join()==='1,2,3,4','los resueltos se suman');
+ok(r.wp_solved_at==='{"1":3,"2":9,"4":7}','queda la primera fecha de cada ejercicio');
+ok(JSON.parse(r.wp_hist_log).map(e=>e.t).join()==='9,7,5','el historial se une sin repetir');
+ok(JSON.parse(r.wp_error_book)[4].last===8&&JSON.parse(r.wp_error_book)[6],'libro de errores: registro más reciente');
+const e1=est(r,{}),z=F.fusionar('wp_',e1,est(r2,{}));ok(F.mismo(F.fusionar('wp_',est(z.storage,{}),est(z.storage,{})).storage,z.storage)&&F.mismo(z.storage,Object.assign({},z.storage)),'fusionar dos veces no cambia nada');
+ok(F.mismo(F.fusionar('wp_',est(r,{}),est(r2,{})).storage,r2),'con el mismo contenido se queda el texto de la nube (sin ida y vuelta)');
+const c=f(est({wp_hist_log:'[{"n":9,"t":50}]',wp_solved_at:'{}',wp_hist_corte:'40'},{wp_hist_corte:40}),est({wp_hist_log:'[{"n":1,"t":5}]',wp_solved_at:'{"1":5}'},{}));
+ok(c.wp_hist_log==='[{"n":9,"t":50}]'&&c.wp_solved_at==='{}','un historial vaciado no vuelve desde otro dispositivo');
+ok(f(est({wp_hist_log:'[]',wp_hist_quitados:'[5]'},{}),est({wp_hist_log:'[{"n":1,"t":5}]'},{})).wp_hist_log==='[]','una fecha borrada no vuelve');
+let s=F.sellar({a:'1'},{},7,100);ok(s.cambio&&s.registro.a[0]===7,'lo que nunca se selló usa la fecha de la sección');
+let s2=F.sellar({a:'1'},s.registro,7,200);ok(!s2.cambio,'sin cambios no se resella');
+let s3=F.sellar({a:'2'},s.registro,7,200);ok(s3.cambio&&s3.registro.a[0]===200,'un cambio que nadie avisó se detecta');
+ok(F.sellosNube({storage:{a:'1'},sellos:{a:5},selladoEn:9,updatedAt:9}).a===5&&F.sellosNube({storage:{a:'1'},sellos:{a:5},selladoEn:9,updatedAt:12}).a===12,'si una versión antigua escribió después, vale la fecha de la sección');
+console.log(mal?'FALLOS: '+mal:'TODO CORRECTO');process.exit(mal?1:0);

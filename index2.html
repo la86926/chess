@@ -1129,7 +1129,7 @@ if(b.id==='b-hist-close'){
     pedirConfirmacion('¿Resetear el historial de fechas? Tu conteo de resueltos se mantiene.', ()=>{
       try{ localStorage.setItem('wp2_solved_at_backup', JSON.stringify(solvedAt)); }catch(err){}
       try{ localStorage.setItem('wp2_hist_log_backup', JSON.stringify(histLog)); }catch(err){}
-      solvedAt={}; saveSolvedAt(); histLog=[]; saveHistLog(); renderHistorial();
+      marcarCorteHistorial(Date.now()); solvedAt={}; saveSolvedAt(); histLog=[]; saveHistLog(); renderHistorial();
 
     });
   }
@@ -1138,7 +1138,7 @@ if(b.id==='b-hist-close'){
     try{ const r=localStorage.getItem('wp2_hist_log_backup'); backup=r?JSON.parse(r):null; }catch(err){}
     if(!backup || !Object.keys(backup).length){ setStatus('no','No hay ninguna copia de historial para recuperar.'); return; }
     pedirConfirmacion('¿Recuperar el historial desde la última copia guardada?', ()=>{
-      histLog=backup; saveHistLog(); renderHistorial();
+      marcarCorteHistorial(0); histLog=backup; saveHistLog(); renderHistorial();
     });
   }
 });
@@ -1517,6 +1517,7 @@ $('hist-list').onclick=e=>{
   const x=e.target.closest('.hist-x');
   if(x){
     const t=Number(x.dataset.del);
+    anotarBorradoHistorial(t);
     histLog=histLog.filter(en=>en.t!==t);
     saveHistLog(); renderHistorial();
     return;

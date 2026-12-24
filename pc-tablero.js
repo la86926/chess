@@ -125,6 +125,16 @@ function loadHistLog(){
 function saveHistLog(){
   try{localStorage.setItem(PC_CLAVE+'hist_log',JSON.stringify(histLog));}catch(e){}
 }
+/* Para sincronizar: hasta cuándo se vació el historial y qué fechas se borraron una por una.
+   Sin esto, otro dispositivo con la lista antigua las devolvería. */
+function marcarCorteHistorial(t){
+  try{localStorage.setItem(PC_CLAVE+'hist_corte',String(t));if(!t)localStorage.setItem(PC_CLAVE+'hist_quitados','[]');}catch(e){}
+}
+function anotarBorradoHistorial(t){
+  let l=[];try{l=JSON.parse(localStorage.getItem(PC_CLAVE+'hist_quitados')||'[]');}catch(e){}
+  if(!Array.isArray(l))l=[];
+  l.push(t);try{localStorage.setItem(PC_CLAVE+'hist_quitados',JSON.stringify(l.slice(-600)));}catch(e){}
+}
 function loadSolvedAt(){
   try{const r=localStorage.getItem(PC_CLAVE+'solved_at');return r?JSON.parse(r):{};}
   catch(e){return {};}
