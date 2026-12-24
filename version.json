@@ -1,6 +1,8 @@
 {
-  "v": "2.0.29",
+  "v": "2.0.30",
   "novedades": [
-    "Corrección de errores"
+    "Explicaciones nuevas en los 1128 ejercicios de PC1 y los 1000 de PC2, escritas para cada posición",
+    "El tablero se mueve jugada por jugada y dice qué pasa en cada una",
+    "«¿Y si…?» muestra qué ocurre con otra jugada"
   ]
 }

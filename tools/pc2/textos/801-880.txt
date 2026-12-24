@@ -178,7 +178,7 @@ j Lo echas y sigues con b4. Tu caballo se queda en d5 para siempre.
 p La dama de d5 ataca a tu torre de a8. Tu dama de b6 mira a f2 y g1.
 j La mueves con ataque a e4. Ninguna pieza blanca la echa de ahí.
 #860 Cambiar el alfil de g5
-p El alfil de g5 clava a f6. Tu caballo de c5 y tus peones de a5 y b4 dominan.
+p El alfil de g5 presiona a f6. Tu caballo de c5 y tus peones de a5 y b4 dominan.
 j Lo echas. Si se va a e3, tu alfil de c8 y tu f5 salen.
 #861 El peón g contra f6
 p Su rey de g8 tiene f6, g6 y h7. Tu dama de e3 mira a h6.
