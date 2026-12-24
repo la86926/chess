@@ -26,14 +26,14 @@
   function escuchar(doc,win){
     var g=null;
     function poner(p){
-      p=Math.max(0,Math.min(1,p));g.p=p;fondo.style.opacity=p;
+      p=Math.max(0,Math.min(1,p));g.p=p;fondo.style.setProperty('--p',p);
       panel.style.transform='translateX(calc((-100% - 24px)*'+(1-p).toFixed(4)+'))';
     }
     function soltar(cancelado){
       var h=g;g=null;if(!h||!h.va)return;
       var v=h.v,abre=cancelado?h.era:v>.35?true:v<-.35?false:h.p>.5;
       menu(abre);void panel.offsetWidth;
-      fondo.classList.remove('arrastra');fondo.style.opacity='';panel.style.transform='';
+      fondo.classList.remove('arrastra');fondo.style.removeProperty('--p');panel.style.transform='';
     }
     doc.addEventListener('touchstart',function(e){
       if(g&&g.va)soltar(true);g=null;

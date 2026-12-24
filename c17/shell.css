@@ -25,8 +25,11 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-f
 .menu-button.open .mb-x{opacity:1;transform:none}
 
 /* ---------- menú lateral: un panel de vidrio que flota ---------- */
-.drawer-backdrop{position:fixed;inset:0;z-index:10000;background:var(--c-velo);opacity:0;visibility:hidden;transition:opacity .35s var(--c-suave),visibility .35s}
-.drawer-backdrop.open{opacity:1;visibility:visible}
+/* solo el velo de atrás se desvanece: el panel es siempre opaco, también mientras se desliza */
+.drawer-backdrop{position:fixed;inset:0;z-index:10000;visibility:hidden;transition:visibility .45s}
+.drawer-backdrop::before{content:"";position:absolute;inset:0;background:var(--c-velo);opacity:0;transition:opacity .35s var(--c-suave)}
+.drawer-backdrop.open{visibility:visible}
+.drawer-backdrop.open::before{opacity:1}
 .drawer{
   position:absolute;left:calc(8px + env(safe-area-inset-left));top:calc(8px + env(safe-area-inset-top));bottom:calc(8px + env(safe-area-inset-bottom));
   width:min(calc(100vw - 16px),372px);
@@ -40,6 +43,7 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-f
 .drawer-backdrop.open .drawer{transform:none}
 /* mientras el dedo lo lleva (c17/gestos.js) */
 .drawer-backdrop.arrastra{visibility:visible;transition:none}
+.drawer-backdrop.arrastra::before{opacity:var(--p,1);transition:none}
 .drawer-backdrop.arrastra .drawer{transition:none}
 .drawer-backdrop.arrastra .drawer>*{opacity:1;transform:none;transition:none}
 .drawer>*{opacity:0;transform:translateY(6px);transition:opacity .45s var(--c-suave),transform .55s var(--c-mov)}
@@ -258,7 +262,7 @@ html[data-modo="oscuro"] .mi-id-btn[data-modo="crear"]{background:color-mix(in s
   *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
   .tuto-mano{animation-duration:3s!important;animation-iteration-count:infinite!important}
 }
-.drawer.c-vidrio{background:color-mix(in srgb,var(--c-papel) 88%,transparent)}
+.drawer.c-vidrio{background:var(--c-papel);-webkit-backdrop-filter:none;backdrop-filter:none}
 
 /* ---------- fondo del contenedor (se ve en Mi ID) ---------- */
 html[data-fondo] .mi-id{background:transparent}

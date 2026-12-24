@@ -17,7 +17,7 @@ with sync_playwright() as p:
             cdp.send('Input.dispatchTouchEvent',{'type':'touchMove','touchPoints':[{'x':x0+(x1-x0)*i/n,'y':y0+(y1-y0)*i/n}]});g.wait_for_timeout(pausa)
         if suelta: cdp.send('Input.dispatchTouchEvent',{'type':'touchEnd','touchPoints':[]});g.wait_for_timeout(700)
     ab=lambda:g.evaluate("document.getElementById('drawer-backdrop').classList.contains('open')")
-    limpio=lambda:g.evaluate("(()=>{const f=document.getElementById('drawer-backdrop'),d=f.querySelector('.drawer');return !f.classList.contains('arrastra')&&!f.style.opacity&&!d.style.transform})()")
+    limpio=lambda:g.evaluate("(()=>{const f=document.getElementById('drawer-backdrop'),d=f.querySelector('.drawer');return !f.classList.contains('arrastra')&&!f.style.getPropertyValue('--p')&&!d.style.transform})()")
     izq=lambda:g.evaluate("document.querySelector('.drawer').getBoundingClientRect().left")
     for m in '12345':
         g.goto('http://localhost:8765/index.html?metodo='+m);g.wait_for_timeout(2800)
@@ -31,7 +31,8 @@ with sync_playwright() as p:
     dedo(40,200,300,202);ok(ab(),'en PC1, desde una casilla vacía del borde sí');dedo(300,300,60,300)
     g.goto('http://localhost:8765/index.html?metodo=5');g.wait_for_timeout(2500)
     dedo(30,120,75,121,n=10,pausa=60);ok(not ab() and limpio(),'un recorrido corto y lento no lo abre')
-    dedo(30,120,190,121,suelta=False);ok(-260<izq()<-120,'el menú sigue al dedo');cdp.send('Input.dispatchTouchEvent',{'type':'touchCancel','touchPoints':[]});g.wait_for_timeout(600);ok(not ab() and limpio(),'si el sistema corta el gesto, vuelve a su sitio')
+    dedo(30,120,190,121,suelta=False);ok(-260<izq()<-120,'el menú sigue al dedo')
+    ok(g.evaluate("(()=>{const f=document.getElementById('drawer-backdrop'),d=f.querySelector('.drawer'),c=getComputedStyle(d);return getComputedStyle(f).opacity==='1'&&c.opacity==='1'&&/^rgb\\(/.test(c.backgroundColor)})()"),'y es opaco mientras se desliza');cdp.send('Input.dispatchTouchEvent',{'type':'touchCancel','touchPoints':[]});g.wait_for_timeout(600);ok(not ab() and limpio(),'si el sistema corta el gesto, vuelve a su sitio')
     dedo(30,120,300,121);dedo(200,500,206,350);ok(ab(),'desplazar el menú hacia abajo no lo cierra')
     y=g.evaluate("(()=>{const e=[...document.querySelectorAll('.drawer *')].find(e=>/auto|scroll/.test(getComputedStyle(e).overflowX)&&e.scrollWidth>e.clientWidth+4);if(!e)return 0;e.scrollIntoView({block:'center'});const r=e.getBoundingClientRect();return r.top+r.height/2})()")
     if y: dedo(300,y,120,y);ok(ab(),'deslizar los fondos no cierra el menú')

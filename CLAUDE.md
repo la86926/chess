@@ -6,6 +6,7 @@ Web en GitHub Pages y app Android con el mismo contenido. Publicar = subir a `ma
 1. `index.html`: `v2.0.x` junto a la marca, `Versión 2.0.x` y `window.C17_VERSION`.
 2. `version.json`: `v` y `novedades` (hasta 4 frases cortas, en lenguaje sencillo).
 3. `c17/cambios.js`: una entrada arriba de todo, con las mismas frases.
+   Retoque que no se quiere anunciar: `novedades` vacío, sin entrada en `cambios.js`, y `window.C17_ANUNCIADA` en `index.html` con la última versión que sí la tiene (quitarlo en la siguiente versión anunciada).
 4. Si cambió un archivo, subir su `?v=` donde se carga; si cambió `index1/2/3/4/5.html`, subir `?v=c17-NN` en `index.html`.
 
 5. Al final, `python3 tools/lista-offline.py` (lista de archivos para usar la web sin internet).
