@@ -1,5 +1,5 @@
 /* Generado por tools/lista-offline.py: no editar a mano */
-self.SW_VERSION="2.0.26";
+self.SW_VERSION="2.0.27";
 self.SW_LISTA={
 "Capture.mp3": "60c4c60669",
 "Error.mp3": "d12284042b",
@@ -20,7 +20,7 @@ self.SW_LISTA={
 "c17/actualizar.js?v=2": "95a7d9d5c8",
 "c17/apple-touch-icon.png": "e2458811bf",
 "c17/caballo.svg": "30dc9fcc06",
-"c17/cambios.js": "2266dd8d30",
+"c17/cambios.js": "4a0075b860",
 "c17/fav-16.png": "61e904ebb1",
 "c17/fav-32.png": "df02fda605",
 "c17/fav-48.png": "cdb9a5835b",
@@ -52,6 +52,7 @@ self.SW_LISTA={
 "c17/fondos/f12.webp": "9032799c82",
 "c17/fuentes.css?v=3": "b12aa815d5",
 "c17/fuentes/instrument.woff2": "46b06ec2ab",
+"c17/gestos.js?v=1": "c581ee237a",
 "c17/logo-192.png": "49919b0abc",
 "c17/logo-512.png": "29a55a1b01",
 "c17/logo-maskable-192.png": "ddf63643b1",
@@ -61,10 +62,10 @@ self.SW_LISTA={
 "c17/piel.css?v=15": "6e3da99d63",
 "c17/piel.js?v=9": "f97f2e3c84",
 "c17/qrcode.js?v=1": "79ec86f828",
-"c17/shell.css?v=16": "10326e288d",
+"c17/shell.css?v=17": "2a1ce09ce2",
 "c17/shell.js?v=16": "81408732ef",
 "c17/tokens.css?v=9": "44cff858fd",
-"index.html": "b686b20474",
+"index.html": "9a780516f3",
 "index1.html?v=c17-59": "aa8d8868fa",
 "index2.html?v=c17-59": "744a465fe6",
 "index3.html?v=c17-59": "4c27e547ea",

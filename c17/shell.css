@@ -38,6 +38,10 @@ body{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-f
 }
 .drawer::-webkit-scrollbar{display:none}
 .drawer-backdrop.open .drawer{transform:none}
+/* mientras el dedo lo lleva (c17/gestos.js) */
+.drawer-backdrop.arrastra{visibility:visible;transition:none}
+.drawer-backdrop.arrastra .drawer{transition:none}
+.drawer-backdrop.arrastra .drawer>*{opacity:1;transform:none;transition:none}
 .drawer>*{opacity:0;transform:translateY(6px);transition:opacity .45s var(--c-suave),transform .55s var(--c-mov)}
 .drawer-backdrop.open .drawer>*{opacity:1;transform:none}
 .drawer-backdrop.open .drawer>*:nth-child(2){transition-delay:.04s}

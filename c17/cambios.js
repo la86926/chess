@@ -1,6 +1,7 @@
 /* Chess de L · cambios de cada versión, de la más nueva a la más antigua.
    En cada versión nueva se agrega una entrada aquí y se repite en version.json («novedades»). */
 window.C17_CAMBIOS=[
+  {v:'2.0.27',f:'24 dic 2026',c:['Desliza desde el lado izquierdo para abrir el menú, y hacia la izquierda para ocultarlo','En el menú, Partidas ahora se llama «Las mejores partidas»','Al reproducir una partida, las jugadas pasan más despacio','En Aperturas hay más tiempo para leer cada explicación']},
   {v:'2.0.26',f:'24 dic 2026',c:[
     'Nueva sección Aperturas: 12 aperturas y 18 defensas explicadas sobre el tablero',
     'Cada una con su línea principal, objetivo, puntos fuertes y débiles, un error y un truco',

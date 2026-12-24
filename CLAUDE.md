@@ -18,6 +18,7 @@ La compilación se detiene si las versiones o esa lista no coinciden. El APK, `C
 - Partidas (`index4.html`): `partidas.js`, `partidas-datos.js`; validar con `node tools/partidas/validar.cjs`. Lo visto se guarda en `aa_partidas_v1` y lo favorito en `aa_partidas_favoritas_v1`.
 - Aperturas (`index5.html`): `aperturas.js`, `aperturas.css`, `aperturas-datos.js` (el formato se explica arriba del archivo); validar con `python3 tools/aperturas/validar.py`. Claves `aa_aperturas_v1` y `aa_aperturas_favoritas_v1`.
 - Sincronización: `pc-fusion.js` (PC1 y PC2, dato por dato) y `aa-datos.js` (Aprende, Partidas y Aperturas).
+- Menú con el dedo (deslizar): `c17/gestos.js`; prueba `tools/prueba_gesto_menu.py`.
 - Sin internet: `sw.js` (no se usa en la app Android).
 - Copia para probar sin publicar: `python3 tools/copia-de-prueba.py CARPETA DIRECCION`.
 - Pruebas: `tools/aprende/`, `tools/partidas/`, `tools/aperturas/`.
