@@ -17,7 +17,7 @@ with sync_playwright() as p:
     ok(f.inner_text('#pt-total')=='Defensa Caro-Kann','enlace directo a una defensa')
     ok(f.evaluate("state.orient")=='b','la defensa se ve del lado de las negras')
     ok(f.locator('.ap-fila .ap-mano').count()==1,'la mano enseña a tocar un apartado')
-    ok(f.is_visible('#ap-indice') and not f.is_visible('.board') and f.locator('.ap-fila').count()==12,'primero se ve el índice de apartados, sin tablero')
+    ok(f.is_visible('#ap-indice') and not f.is_visible('.board') and f.locator('.ap-fila').count()==14,'primero se ve el índice de apartados, sin tablero')
     f.click('.ap-fila >> nth=0');ok(f.is_visible('.board') and not f.is_visible('#ap-indice'),'al tocar uno se abre el tablero, sin el índice')
     ok(f.locator('#b-play .ap-mano').count()==1,'y la mano enseña ▶')
     f.click('#b-play');g.wait_for_timeout(3500)

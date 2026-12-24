@@ -75,7 +75,12 @@ for a in A:
     if not all(nombres) or len(set(nombres)) < len(nombres) or max(map(len, nombres)) > 34: no(d, 'nombres de las líneas', nombres)
     e = chess.Board(); [e.push_san(limpio(s)) for s, _, _ in pasos(a['m'])]; finales = [e.epd()]
     for l in a['l']:
-        e = chess.Board(); [jugar(e, s, d+' '+l[0]) for s in l[1].split()]; T.append(l[2]); n += 1; finales.append(e.epd())
+        e = chess.Board(); T.append(l[2]); n += 1; notas = dict(l[3]) if len(l) > 3 else {}
+        for i, s in enumerate(l[1].split(), 1):
+            jugar(e, s, d+' '+l[0]); x = notas.pop(str(i), None)
+            if x: x = [y.strip() for y in x.split('|')]+['']; T.append(x[0]); senales(e, x[1], d+' '+l[0]+' '+s)
+        if notas: no(d, l[0], 'notas fuera de la línea', notas)
+        finales.append(e.epd())
     if len(set(finales)) < len(finales): no(d, 'dos líneas llegan a la misma posición')
     for t in T:
         if len(t) > 105: no(d, 'texto largo', len(t), t)
