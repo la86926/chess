@@ -11,6 +11,7 @@ with sync_playwright() as p:
     c=b.new_context(viewport={'width':390,'height':844},has_touch=True);c.add_init_script(V);g=c.new_page();err=[]
     g.on('pageerror',lambda e:err.append(str(e)))
     g.route('https://www.youtube-nocookie.com/**',lambda r:r.fulfill(body='<p>video</p>',content_type='text/html'))
+    g.route('https://i.ytimg.com/**',lambda r:r.abort())
     g.goto('http://localhost:8765/index.html');g.wait_for_timeout(1200)
     g.click('#menu-button');g.wait_for_timeout(400);g.screenshot(path='/tmp/w/menu4.png');g.click('.app-choice[data-app="4"]');g.wait_for_timeout(1200)
     f=[x for x in g.frames if 'index4' in x.url][0]
@@ -20,7 +21,7 @@ with sync_playwright() as p:
     todas=f.evaluate("PARTIDAS.map(p=>({id:p.id,r:p.r,n:p.s.length}))")
     # cada partida: orientación hacia el ganador, avanza hasta el final sin errores y coincide el FEN
     r=f.evaluate("""()=>{const o=[];for(const p of PARTIDAS){ptAbrir(p.id);const abajo=document.querySelector('.sq').dataset.sq==='a8'?'w':'b';if(abajo!==p.r)o.push(p.id+' orientación');
-      if(!document.getElementById('pt-abajo').textContent.includes('Ganó'))o.push(p.id+' ganador');
+      if(!document.getElementById('pt-abajo').textContent.includes(p.r==='w'?'Ganaron blancas':'Ganaron negras'))o.push(p.id+' ganador');
       const g=new Chess();p.s.forEach(s=>g.move(s));document.querySelector('[data-k="'+p.s.length+'"]').click();if(state.game.fen()!==g.fen())o.push(p.id+' fen');}return o;}""")
     ok(r==[],'71 partidas: tablero del lado del ganador y llegan al final '+str(r[:4]))
     f.click('#pt-atras');f.click('.tab[data-v=v]');ok(f.locator('.pt-carta').count()==71,'todas pasaron a Vistas')
@@ -30,9 +31,13 @@ with sync_playwright() as p:
     f.click('.pt-carta');f.click('#b-play');g.wait_for_timeout(2700);n=f.evaluate('state.game.history().length');ok(2<=n<=4,'reproduce sola (%d jugadas)'%n)
     f.click('#b-play');g.wait_for_timeout(1300);ok(f.evaluate('state.game.history().length')==n,'pausa')
     f.click('#b-ant');ok(f.evaluate('state.game.history().length')==n-1,'retrocede una');f.click('#b-sig');ok(f.evaluate('state.game.history().length')==n,'avanza una')
-    f.click('#b-clave');g.wait_for_timeout(800);ok(f.evaluate("state.game.history().length")==34 and f.locator('.pt-clave').count()==1,'estrella: jugada clave')
+    f.click('#b-clave');g.wait_for_timeout(1300);ok(f.locator('.pt-escena').count()==1,'la jugada brillante se anima')
+    g.wait_for_timeout(2300);ok(f.evaluate("state.game.history().length")==34 and f.locator('.pt-clave').count()==1 and f.locator('.pt-escena').count()==0 and f.evaluate("getComputedStyle(cellOf('f3').querySelector('.pc')).visibility")=='visible','queda el sello !! y la pieza en su sitio')
+    f.click('#b-ant');f.click('#b-sig');g.wait_for_timeout(200);f.click('#b-ant');g.wait_for_timeout(700);ok(f.locator('.pt-escena,.pt-clave').count()==0 and f.evaluate("document.querySelectorAll('.pc[style*=hidden]').length")==0,'se puede cortar la animación')
+    f.click('#b-sig')
     f.click('#b-flip');ok(f.evaluate("document.querySelector('.sq').dataset.sq")=='a8','girar')
-    ok(f.locator('a.pt-poner').count()==1,'sin video: buscar en YouTube')
+    ok(f.locator('.pt-poner').count()==1 and 'Buscar más videos' in f.inner_text('#pt-video'),'video y «Buscar más videos»')
+    f.evaluate("ptAbrir('mundial-1987')");ok(f.locator('.pt-poner').count()==0 and 'Buscar video en español' in f.inner_text('#pt-video') and not f.is_visible('#b-clave'),'sin video: solo buscar; sin jugada brillante: sin botón !!')
     f.evaluate("ptAbrir('kasparov-topalov-1999')");f.click('.pt-poner');g.wait_for_timeout(300);ok('vnf-ktmpjjw' in f.get_attribute('.pt-marco iframe','src'),'abre el video')
     f.click('.pt-jug button >> nth=0');ok(f.inner_text('#pt-titulo')=='Veselin Topalov' and f.locator('.pt-carta').count()==4,'tocar un nombre abre sus partidas: '+f.inner_text('#pt-titulo'))
     f.click('.pt-carta >> nth=0')
