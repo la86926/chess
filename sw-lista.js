@@ -1,5 +1,5 @@
 /* Generado por tools/lista-offline.py: no editar a mano */
-self.SW_VERSION="2.0.32";
+self.SW_VERSION="2.0.33";
 self.SW_LISTA={
 "Capture.mp3": "60c4c60669",
 "Error.mp3": "d12284042b",
@@ -65,7 +65,7 @@ self.SW_LISTA={
 "c17/shell.css?v=19": "97d71c1120",
 "c17/shell.js?v=17": "bdb3c1b8a5",
 "c17/tokens.css?v=9": "44cff858fd",
-"index.html": "6ba481b02c",
+"index.html": "26dc56749e",
 "index1.html?v=c17-63": "ab5a11061e",
 "index2.html?v=c17-63": "fa3171b2ec",
 "index3.html?v=c17-63": "0e7268ee27",
