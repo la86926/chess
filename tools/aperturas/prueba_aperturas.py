@@ -17,7 +17,7 @@ with sync_playwright() as p:
     ok(f.inner_text('#pt-total')=='Defensa Caro-Kann','enlace directo a una defensa')
     ok(f.evaluate("state.orient")=='b','la defensa se ve del lado de las negras')
     ok(f.locator('.ap-fila .ap-mano').count()==1,'la mano enseña a tocar un apartado')
-    ok(f.is_visible('#ap-indice') and not f.is_visible('.board') and f.locator('.ap-fila').count()==11,'primero se ve el índice de apartados, sin tablero')
+    ok(f.is_visible('#ap-indice') and not f.is_visible('.board') and f.locator('.ap-fila').count()==12,'primero se ve el índice de apartados, sin tablero')
     f.click('.ap-fila >> nth=0');ok(f.is_visible('.board') and not f.is_visible('#ap-indice'),'al tocar uno se abre el tablero, sin el índice')
     ok(f.locator('#b-play .ap-mano').count()==1,'y la mano enseña ▶')
     f.click('#b-play');g.wait_for_timeout(3500)
@@ -59,6 +59,7 @@ with sync_playwright() as p:
     # apartados y líneas: nada cambia solo
     R="document.getElementById('ap-rotulo').textContent"
     f.evaluate("apAbrir('italiana')");ok([x.inner_text() for x in f.locator('#ap-indice h3').all()]==['La base','Error y truco','Otras líneas'],'el índice tiene tres grupos')
+    ok(f.inner_text('.ap-fila >> nth=0').split('\n')[:2]==['Giuoco Pianissimo','Línea principal · 6 jugadas'],'la línea principal lleva su nombre')
     f.click('.ap-fila:has-text("Gambito Evans")');ok(f.evaluate(R)=='Línea 1 de 3Gambito Evans','sobre el tablero dice qué línea es y cuántas hay')
     f.click('#b-play');g.wait_for_timeout(15000)
     ok(f.evaluate(R).endswith('Gambito Evans') and f.is_disabled('#b-sig') and not f.evaluate("document.querySelector('#b-play').classList.contains('on')"),'▶ se detiene al terminar y › queda apagado')

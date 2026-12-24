@@ -70,8 +70,13 @@ for a in A:
             if not jugar(e, s, d+' '+c): break
             T.append(t); senales(e, z, d+' '+c+' '+s); n += 1
         if not re.search(r'!!?|\?', x['m']): no(d, c, 'sin jugada marcada')
+    # cada línea (también la principal, «r») lleva su propio nombre y termina en una posición distinta
+    nombres = [a.get('r', '')] + [l[0] for l in a['l']]
+    if not all(nombres) or len(set(nombres)) < len(nombres) or max(map(len, nombres)) > 34: no(d, 'nombres de las líneas', nombres)
+    e = chess.Board(); [e.push_san(limpio(s)) for s, _, _ in pasos(a['m'])]; finales = [e.epd()]
     for l in a['l']:
-        e = chess.Board(); [jugar(e, s, d+' '+l[0]) for s in l[1].split()]; T.append(l[2]); n += 1
+        e = chess.Board(); [jugar(e, s, d+' '+l[0]) for s in l[1].split()]; T.append(l[2]); n += 1; finales.append(e.epd())
+    if len(set(finales)) < len(finales): no(d, 'dos líneas llegan a la misma posición')
     for t in T:
         if len(t) > 105: no(d, 'texto largo', len(t), t)
         if t and not re.search(r'[.…?]$', t): no(d, 'sin punto', t)
