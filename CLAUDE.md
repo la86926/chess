@@ -6,7 +6,7 @@ Web en GitHub Pages y app Android con el mismo contenido. Publicar = subir a `ma
 1. `index.html`: `v2.0.x` junto a la marca, `Versión 2.0.x` y `window.C17_VERSION`.
 2. `version.json`: `v` y `novedades` (hasta 4 frases cortas, en lenguaje sencillo).
 3. `c17/cambios.js`: una entrada arriba de todo, con las mismas frases.
-4. Si cambió un archivo, subir su `?v=` donde se carga; si cambió `index1/2/3/4.html`, subir `?v=c17-NN` en `index.html`.
+4. Si cambió un archivo, subir su `?v=` donde se carga; si cambió `index1/2/3/4/5.html`, subir `?v=c17-NN` en `index.html`.
 
 5. Al final, `python3 tools/lista-offline.py` (lista de archivos para usar la web sin internet).
 
@@ -14,9 +14,10 @@ La compilación se detiene si las versiones o esa lista no coinciden. El APK, `C
 
 ## Código
 - Común a PC1, PC2 y Aprende: `pc-*.js` y `pc-*.css`. PC1 y Aprende comparten además `pc-tactica.*`.
-- `pc-tablero.js` y `pc-motor.js` (arranque de Stockfish) los usan las cuatro secciones; Partidas adapta `tryMove` en `partidas.js`.
+- `pc-tablero.js` y `pc-motor.js` (arranque de Stockfish) los usan las cinco secciones. `pt-comun.js` (y `partidas.css`) es común a Partidas y Aperturas: tablero, «!!», Stockfish con variantes, video y lo guardado.
 - Partidas (`index4.html`): `partidas.js`, `partidas-datos.js`; validar con `node tools/partidas/validar.cjs`. Lo visto se guarda en `aa_partidas_v1` y lo favorito en `aa_partidas_favoritas_v1`.
-- Sincronización: `pc-fusion.js` (PC1 y PC2, dato por dato) y `aa-datos.js` (Aprende y Partidas).
+- Aperturas (`index5.html`): `aperturas.js`, `aperturas.css`, `aperturas-datos.js` (el formato se explica arriba del archivo); validar con `python3 tools/aperturas/validar.py`. Claves `aa_aperturas_v1` y `aa_aperturas_favoritas_v1`.
+- Sincronización: `pc-fusion.js` (PC1 y PC2, dato por dato) y `aa-datos.js` (Aprende, Partidas y Aperturas).
 - Sin internet: `sw.js` (no se usa en la app Android).
 - Copia para probar sin publicar: `python3 tools/copia-de-prueba.py CARPETA DIRECCION`.
 - Pruebas: `tools/aprende/`, `tools/partidas/`.

@@ -1,0 +1,79 @@
+#!/usr/bin/env python3
+"""Recorre la sección Aperturas en un navegador. Uso: python3 -m http.server 8765 (en la raíz) y luego python3 tools/aperturas/prueba_aperturas.py"""
+import sys
+from playwright.sync_api import sync_playwright
+mal=0
+def ok(c,t):
+    global mal
+    if not c: mal+=1
+    print('✓' if c else '✗',t)
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    c=b.new_context(viewport={'width':390,'height':844},has_touch=True,service_workers='block')
+    c.add_init_script("try{localStorage.setItem('pc_tutorial_visto_v1','1')}catch(e){}")
+    g=c.new_page();err=[];g.on('pageerror',lambda e:err.append(str(e)))
+    marco=lambda:[x for x in g.frames if 'index5' in x.url][0]
+    g.goto('http://localhost:8765/index.html?metodo=5&apertura=caro-kann');g.wait_for_timeout(2500);f=marco()
+    ok(f.inner_text('#pt-total')=='Defensa Caro-Kann','enlace directo a una defensa')
+    ok(f.evaluate("state.orient")=='b','la defensa se ve del lado de las negras')
+    ok(f.locator('.ap-mano').count()==1,'la mano enseña el botón ▶ la primera vez')
+    f.click('#b-play');g.wait_for_timeout(4200)
+    ok(f.locator('.ap-mano').count()==0,'la mano se va al tocar')
+    ok(f.evaluate("state.game.history().length")>=1 and f.evaluate("document.querySelector('#b-play').classList.contains('on')"),'▶ avanza solo')
+    f.click('#b-play');ok(not f.evaluate("document.querySelector('#b-play').classList.contains('on')"),'▶ se detiene')
+    # recorrido completo de las 30, paso a paso
+    r=f.evaluate("""async()=>{
+      const malos=[];let pasos=0;soundOn=false;
+      for(const a of APERTURAS){
+        apAbrir(a.id);let seguro=0;
+        while(!document.getElementById('b-sig').disabled&&seguro++<400){
+          document.getElementById('b-sig').click();pasos++;
+          const t=document.getElementById('ap-dicho').textContent.trim();
+          if(!t||/undefined|null|NaN/.test(t))malos.push(a.id+': '+t);
+          if(pasos%25===0)await new Promise(r=>setTimeout(r,0));
+        }
+        const e=JSON.parse(localStorage.getItem('aa_aperturas_v1')||'{}').items||{};
+        if(!e[a.id]||!e[a.id].s)malos.push(a.id+' no quedó estudiada');
+      }
+      return {malos,pasos};}""")
+    ok(not r['malos'],f"las 30 lecciones se recorren enteras ({r['pasos']} pasos) {r['malos'][:4]}")
+    # señales: dentro del tablero y en cada idea
+    r=f.evaluate("""async()=>{const m=[];let n=0;
+      for(const a of APERTURAS)for(const c of 'ofc'){for(let i=0;i<a[c].length;i++){apAbrir(a.id,c);apIr(i);await new Promise(r=>setTimeout(r,1500));
+        const q=(a[c][i][1]||'').split(/\\s+/).filter(Boolean).length,h=document.querySelectorAll('.ap-dibujo g,.ap-casilla').length;n+=h;if(h!==q)m.push(a.id+c+i+' '+h+'/'+q);if(a.id>'d')break;}if(a.id>'d')break;}
+      return {m,n};}""")
+    ok(not r['m'],f"cada señal se dibuja ({r['n']}) {r['m'][:5]}")
+    # volver atrás entre capítulos
+    f.evaluate("apAbrir('italiana','o')");f.click('#b-ant');g.wait_for_timeout(200)
+    ok(f.get_attribute('.ap-caps [aria-pressed=true]','data-c')=='m' and f.evaluate("state.game.history().length")==12,'«anterior» vuelve al final del capítulo previo')
+    # jugada brillante y mate
+    f.evaluate("apAbrir('italiana','k')");f.click('#b-sig');g.wait_for_timeout(700)
+    ok(f.locator('.pt-escena').count()==1,'«!!» enciende la animación brillante');g.wait_for_timeout(2300);ok(f.locator('.pt-clave').count()==1,'queda el sello «!!»')
+    f.evaluate("apIr(5)");ok(f.evaluate("state.game.in_checkmate()") and f.locator('.mate-badge').count()==1,'el truco termina en mate')
+    # líneas
+    f.evaluate("apAbrir('italiana','l')");ok(f.locator('.ap-lineas button').count()==3,'apartado Líneas');f.click('.ap-lineas button >> nth=0')
+    f.evaluate("apIr(1)");ok(f.evaluate("state.game.history().slice(-1)[0]")=='b4','el Gambito Evans parte de donde se aparta')
+    ok(g.evaluate("PC_ANDROID_BACK()") is True and f.locator('.ap-lineas').count()==1,'Atrás de Android vuelve a la lista de líneas')
+    # motor y variante propia
+    f.evaluate("apAbrir('italiana')");f.evaluate("apIr(5)");f.evaluate("document.querySelector('#b-motor').click()");g.wait_for_timeout(3500)
+    ok(any(ch.isdigit() for ch in f.inner_text('#eng-eval')),'Stockfish evalúa: '+f.inner_text('#eng-eval'))
+    f.evaluate("tryMove('f8','e7')");ok('Tu variante' in f.inner_text('#pt-var'),'se puede probar otra jugada');f.click('#b-volver')
+    ok(f.evaluate("state.game.history().length")==5,'«Volver a la lección»')
+    f.evaluate("tryMove('f8','c5')");ok(f.locator('#pt-var small').count()==0 and f.evaluate("state.game.history().length")==6,'la jugada de la lección avanza la lección')
+    f.evaluate("document.querySelector('#b-motor').click()")
+    # favoritas
+    f.click('#pt-guardar');ok(f.inner_text('#pt-guardar span')=='Guardada','se guarda en favoritas')
+    f.click('#pt-atras');f.evaluate("document.querySelector('.tab[data-v=f]').click()");ok(f.locator('.pt-item').count()==1,'aparece en Favoritas')
+    f.fill('#pt-busca','italian');ok(f.locator('.pt-item').count()==1,'el buscador encuentra');f.fill('#pt-busca','zzz');ok('Ninguna' in f.inner_text('#pt-rejilla'),'y avisa si no hay')
+    g.reload();g.wait_for_timeout(1800);f=marco();f.evaluate("document.querySelector('.tab[data-v=f]').click()");ok(f.locator('.pt-item').count()==1,'sigue tras recargar')
+    f.evaluate("document.querySelector('.tab[data-v=e]').click()");ok(f.locator('.pt-item').count()==30,'Estudiadas: 30')
+    # tamaños: nada se sale y los controles se ven
+    for w,h in [(320,568),(390,844),(844,390),(768,1024),(1280,800),(1920,1080)]:
+        g.set_viewport_size({'width':w,'height':h})
+        for q in ["apAbrir('india-de-dama')","apAbrir('gambito-de-dama','l')"]:
+            f.evaluate(q);g.wait_for_timeout(250)
+            s=f.evaluate("document.documentElement.scrollWidth-innerWidth");t=f.evaluate("(()=>{const r=document.querySelector('#board').getBoundingClientRect();return Math.abs(r.width-r.height)})()")
+            if s>0 or t>1: ok(False,f'{w}×{h}: se sale {s}px, tablero {t}')
+        f.click('#pt-atras');g.wait_for_timeout(200);s=f.evaluate("document.documentElement.scrollWidth-innerWidth");ok(s<=0,f'{w}×{h} sin desbordes')
+    ok(not err,'sin errores de JavaScript '+str(err[:3]))
+print('RESULTADO:','TODO CORRECTO' if not mal else f'{mal} FALLOS');sys.exit(bool(mal))

@@ -23,6 +23,7 @@
     '1':{t:'Método PC1',s:'Táctica hasta que salga sola',c1:'--c-cielo',c2:'--c-lila'},
     '2':{t:'Método PC2',s:'Pensar como un maestro',c1:'--c-lila',c2:'--c-rosa'},
     '4':{t:'Partidas',s:'Las que hicieron historia',c1:'--c-melon',c2:'--c-rosa'},
+    '5':{t:'Aperturas',s:'Cómo empezar cada partida',c1:'--c-rosa',c2:'--c-melon'},
     'id':{t:'Mi ID',s:'Tu avance, en todos tus dispositivos',c1:'--c-mant',c2:'--c-lila'}
   };
   var pasando=false,ultimoCambio=0;
@@ -84,7 +85,7 @@
     if(l)for(var k in l){if(l[k]&&l[k].estado==='completada'&&(!CAT_AA||CAT_AA.porId[k]))n++;}
     return n;
   }
-  function contarPartidas(){var p=json('aa_partidas_v1'),l=(p&&p.items)||{},n=0;for(var k in l)if(l[k]&&l[k].s)n++;return n;}
+  function contarItems(clave){var p=json(clave),l=(p&&p.items)||{},n=0;for(var k in l)if(l[k]&&l[k].s)n++;return n;}
   function fijar(arco,frac){
     if(!arco)return;
     var l=parseFloat(arco.style.getPropertyValue('--l'))||0;
@@ -93,7 +94,7 @@
     arco.style.setProperty('--o',(l*(1-Math.min(1,f))).toFixed(2));
   }
   function pintarAvance(){
-    var datos={'3':[contarAprende(),CAT_AA?CAT_AA.total:219,'aa'],'1':[contarLista('wp_solved'),1128,'pc1'],'2':[contarLista('wp2_solved'),1000,'pc2'],'4':[contarPartidas(),100,'pt']};
+    var datos={'3':[contarAprende(),CAT_AA?CAT_AA.total:219,'aa'],'1':[contarLista('wp_solved'),1128,'pc1'],'2':[contarLista('wp2_solved'),1000,'pc2'],'4':[contarItems('aa_partidas_v1'),100,'pt'],'5':[contarItems('aa_aperturas_v1'),30,'ap']};
     for(var app in datos){
       var hecho=Math.min(datos[app][0],datos[app][1]),total=datos[app][1],frac=hecho/total,id=datos[app][2];
       var el=document.querySelector('.app-choice[data-app="'+app+'"]');

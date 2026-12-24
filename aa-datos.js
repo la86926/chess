@@ -196,7 +196,8 @@
     return out;
   };
 
-  NORM[PARTIDAS_FAV]=NORM[PARTIDAS];FUSION[PARTIDAS_FAV]=FUSION[PARTIDAS];
+  /* las aperturas estudiadas y favoritas se guardan igual */
+  [PARTIDAS_FAV,'aa_aperturas_v1','aa_aperturas_favoritas_v1'].forEach(function(k){NORM[k]=NORM[PARTIDAS];FUSION[k]=FUSION[PARTIDAS];});
 
   /* Fusiona dos mapas {clave: texto} del ámbito aa.
      Las claves estructuradas usan su fusión propia. Las demás (sonido, tema

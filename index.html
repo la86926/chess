@@ -12,11 +12,11 @@
 (function(){try{if(!localStorage.getItem('c17_barra_local_v1')){localStorage.removeItem('wp_banner');localStorage.removeItem('aa_banner');localStorage.setItem('c17_barra_local_v1','1');}}catch(e){}})();
 (function(){
   try{
-    var a=null,m=/[?&]metodo=([1234])(?:&|$)/.exec(location.search);
+    var a=null,m=/[?&]metodo=([12345])(?:&|$)/.exec(location.search);
     if(m)a=m[1];
     if(!a){try{a=localStorage.getItem('pc_l3_active_app');}catch(e){}}
     if(!a){var c=document.cookie.match('(?:^|; )pc_l3_active_app=([^;]*)');a=c?decodeURIComponent(c[1]):null;}
-    if(a!=='1'&&a!=='2'&&a!=='3'&&a!=='4'){
+    if(a!=='1'&&a!=='2'&&a!=='3'&&a!=='4'&&a!=='5'){
       var nuevo=true;
       try{
         if(localStorage.getItem('pc_cloud_sync_code_v1'))nuevo=false;
@@ -115,8 +115,8 @@
 </script>
 <link rel="stylesheet" href="pc-cloud-sync.css?v=3">
 <link rel="stylesheet" href="c17/fuentes.css?v=3">
-<link rel="stylesheet" href="c17/tokens.css?v=8">
-<link rel="stylesheet" href="c17/shell.css?v=15">
+<link rel="stylesheet" href="c17/tokens.css?v=9">
+<link rel="stylesheet" href="c17/shell.css?v=16">
 </head>
 <body>
 <button class="menu-button c-vidrio" id="menu-button" type="button" aria-label="Abrir menú" aria-expanded="false"><svg class="mb-lado" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="3.5"/><path d="M9.5 4.5v15M5.6 8.2h1.6M5.6 11h1.6"/></svg><svg class="mb-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg></button>
@@ -130,6 +130,7 @@
       <button class="app-choice active" data-app="1" type="button"><span class="ac-icono" aria-hidden="true"><svg viewBox="0 0 34 34"><circle class="pista" cx="17.0" cy="17.0" r="14"/><circle class="arco " cx="17.0" cy="17.0" r="14" style="--l:87.96"/></svg></span><span class="ac-txt"><span class="ac-nombre">Método PC1<span class="ac-nivel">Avanzado</span></span><span class="ac-sub">1128 ejercicios tácticos</span></span><span class="ac-cifra">0</span></button>
       <button class="app-choice" data-app="2" type="button"><span class="ac-icono" aria-hidden="true"><svg viewBox="0 0 34 34"><circle class="pista" cx="17.0" cy="17.0" r="14"/><circle class="arco " cx="17.0" cy="17.0" r="14" style="--l:87.96"/></svg></span><span class="ac-txt"><span class="ac-nombre">Método PC2<span class="ac-nivel">Muy avanzado</span></span><span class="ac-sub">1000 ejercicios posicionales</span></span><span class="ac-cifra">0</span></button>
       <button class="app-choice" data-app="4" type="button"><span class="ac-icono" aria-hidden="true"><svg viewBox="0 0 34 34"><circle class="pista" cx="17.0" cy="17.0" r="14"/><circle class="arco " cx="17.0" cy="17.0" r="14" style="--l:87.96"/></svg></span><span class="ac-txt"><span class="ac-nombre">Partidas<span class="ac-nivel">Para ver</span></span><span class="ac-sub">100 partidas históricas</span></span><span class="ac-cifra">0</span></button>
+      <button class="app-choice" data-app="5" type="button"><span class="ac-icono" aria-hidden="true"><svg viewBox="0 0 34 34"><circle class="pista" cx="17.0" cy="17.0" r="14"/><circle class="arco " cx="17.0" cy="17.0" r="14" style="--l:87.96"/></svg></span><span class="ac-txt"><span class="ac-nombre">Aperturas<span class="ac-nivel">Para aprender</span></span><span class="ac-sub">30 aperturas y defensas</span></span><span class="ac-cifra">0</span></button>
     </nav>
     <div class="grupo">
       <button class="app-choice app-choice-id" data-app="id" type="button"><span class="ac-icono" aria-hidden="true"><span><svg viewBox="0 0 24 24"><g transform="rotate(-45 12 12)" fill="currentColor"><path fill-rule="evenodd" d="M6.2 7.2a4.8 4.8 0 1 1 0 9.6a4.8 4.8 0 1 1 0-9.6zM6.2 10.4a1.6 1.6 0 1 0 0 3.2a1.6 1.6 0 1 0 0-3.2z"/><rect x="9.6" y="10.6" width="12.4" height="2.8" rx="1.1"/><rect x="15.4" y="12.4" width="2.3" height="4.2" rx=".7"/><rect x="18.9" y="12.4" width="2.3" height="3.2" rx=".7"/></g></svg></span></span><span class="ac-txt"><span class="ac-nombre">Mi ID</span><small id="mi-id-sub">Crea tu ID y sincroniza tus dispositivos</small></span><span></span></button>
@@ -153,8 +154,8 @@
     </div>
   </aside>
 </div>
-<iframe class="app-frame active" id="app-frame-1" data-src="index1.html?v=c17-48" title="Método PC1 (Avanzado)" allow="autoplay"></iframe>
-<iframe class="app-frame" id="app-frame-2" data-src="index2.html?v=c17-48" title="Método PC2 (Muy avanzado)" allow="autoplay"></iframe>
+<iframe class="app-frame active" id="app-frame-1" data-src="index1.html?v=c17-49" title="Método PC1 (Avanzado)" allow="autoplay"></iframe>
+<iframe class="app-frame" id="app-frame-2" data-src="index2.html?v=c17-49" title="Método PC2 (Muy avanzado)" allow="autoplay"></iframe>
 <!-- Mi ID: crear, entrar, cambiar o salir del ID que sincroniza el avance de las tres secciones -->
 <section class="app-frame mi-id" id="app-frame-id" aria-label="Mi ID"><div class="mi-id-in" id="mi-id">
   <h1>Mi ID</h1>
@@ -162,8 +163,9 @@
   <div class="mi-id-cuenta" id="mi-id-cuenta"></div>
 </div></section>
 <!-- Cada sección se carga la primera vez que se abre: al entrar solo se descarga y prepara la que se va a usar. -->
-<iframe class="app-frame" id="app-frame-3" data-src="index3.html?v=c17-48" title="Aprende Ajedrez" allow="autoplay"></iframe>
-<iframe class="app-frame" id="app-frame-4" data-src="index4.html?v=c17-48" title="Partidas históricas" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+<iframe class="app-frame" id="app-frame-3" data-src="index3.html?v=c17-49" title="Aprende Ajedrez" allow="autoplay"></iframe>
+<iframe class="app-frame" id="app-frame-4" data-src="index4.html?v=c17-49" title="Partidas históricas" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+<iframe class="app-frame" id="app-frame-5" data-src="index5.html?v=c17-49" title="Aperturas y defensas" allow="autoplay; fullscreen; encrypted-media; picture-in-picture" allowfullscreen></iframe>
 <script>
 (function(){
   var menuButton=document.getElementById('menu-button');
@@ -227,10 +229,10 @@
     }catch(e){}
     return false;
   }
-  /* Un enlace directo (?metodo=1|2|3|4) manda: se abre esa sección y ninguna otra se descarga. */
-  var enlaceMetodo=/[?&]metodo=([1234])(?:&|$)/.exec(location.search);
+  /* Un enlace directo (?metodo=1|2|3|4|5) manda: se abre esa sección y ninguna otra se descarga. */
+  var enlaceMetodo=/[?&]metodo=([12345])(?:&|$)/.exec(location.search);
   if(enlaceMetodo) selectApp(enlaceMetodo[1]);
-  else if(guardado==='2'||guardado==='3'||guardado==='4') selectApp(guardado);
+  else if(guardado==='2'||guardado==='3'||guardado==='4'||guardado==='5') selectApp(guardado);
   else if(guardado!=='1'&&!hayAvanceOCodigo()) selectApp('3');
   /* Solo se carga la sección que se va a ver; las demás, la primera vez que se abran. */
   (function(){var f=document.getElementById('app-frame-'+activeApp);if(f&&!f.getAttribute('src')&&f.dataset.src)f.setAttribute('src',f.dataset.src);})();
@@ -297,7 +299,7 @@
     }
     if(activeApp==='id'){
       var ultima=null;try{ultima=localStorage.getItem('pc_l3_active_app');}catch(e){}
-      selectApp(/^[1234]$/.test(ultima||'')?ultima:'3');
+      selectApp(/^[12345]$/.test(ultima||'')?ultima:'3');
       return true;
     }
     try{
@@ -634,9 +636,9 @@
   </section>
 </div>
 <script src="aa-catalogo.js?v=20261021-aa69"></script>
-<script src="aa-datos.js?v=20261224-favoritas"></script>
+<script src="aa-datos.js?v=20261224-aperturas"></script>
 <script src="pc-fusion.js?v=1"></script>
-<script type="module" src="pc-cloud-sync.js?v=15"></script>
+<script type="module" src="pc-cloud-sync.js?v=16"></script>
 <script>
 /* ==================================================================
    Tutorial de bienvenida
@@ -688,6 +690,12 @@
     {titulo:'Partidas',texto:'Partidas oficiales memorables y una de cada uno de 40 Mundiales, ordenadas por año. El tablero siempre se ve del lado de quien ganó.',modo:'saludo'},
     {titulo:'Tus pestañas',texto:'Elige memorables o Mundiales, o busca por jugador. Lo que termines de ver pasa a «Vistas» y ya no se repite.',app:'tabs',modo:'toque'},
     {titulo:'Abre una partida',texto:'Toca una tarjeta. Dentro, ▶ la reproduce y la estrella te lleva a la jugada clave.',app:'pt-rejilla',modo:'toque',final:true}
+  ];
+  /* Recorrido de Aperturas */
+  var PASOS_AP=[
+    {titulo:'Aperturas',texto:'Aperturas de las blancas y defensas de las negras: la línea principal, el objetivo, los puntos fuertes y débiles, un error y un truco.',modo:'saludo'},
+    {titulo:'Tus pestañas',texto:'Elige aperturas o defensas. Lo que termines pasa a «Estudiadas» y lo que marques con el corazón, a «Favoritas».',app:'tabs',modo:'toque'},
+    {titulo:'Abre una lección',texto:'Toca una tarjeta. Dentro, ▶ explica toda la lección sobre el tablero.',app:'pt-rejilla',modo:'toque',final:true}
   ];
   var PASOS=PASOS_PC;
 
@@ -791,7 +799,7 @@
     try{var f=frameActivo(),d=f&&f.contentDocument;if(d&&d.documentElement)col=getComputedStyle(d.documentElement).getPropertyValue('--dark').trim();}catch(e){}
     if(luz(col)==null)col=CIELO;
     var L=luz(col);
-    var fa=frameActivo(),tono={'app-frame-3':'var(--c-aa-t)','app-frame-1':'var(--c-pc1-t)','app-frame-2':'var(--c-pc2-t)','app-frame-4':'var(--c-pt-t)'}[fa&&fa.id]||'var(--c-acento-t)';
+    var fa=frameActivo(),tono={'app-frame-3':'var(--c-aa-t)','app-frame-1':'var(--c-pc1-t)','app-frame-2':'var(--c-pc2-t)','app-frame-4':'var(--c-pt-t)','app-frame-5':'var(--c-ap-t)'}[fa&&fa.id]||'var(--c-acento-t)';
     raiz.style.setProperty('--tuto-acento',tono);
     raiz.style.setProperty('--tuto-acento-txt',tono);
   }
@@ -812,7 +820,7 @@
   function abrir(desde){
     if(abierto)return;
     abierto=true;paso=desde||0;
-    var fa=frameActivo();PASOS=(fa&&fa.id==='app-frame-3')?PASOS_AA:(fa&&fa.id==='app-frame-4')?PASOS_PT:PASOS_PC;
+    var fa=frameActivo();PASOS=(fa&&fa.id==='app-frame-3')?PASOS_AA:(fa&&fa.id==='app-frame-4')?PASOS_PT:(fa&&fa.id==='app-frame-5')?PASOS_AP:PASOS_PC;
     raiz.classList.add('open');raiz.setAttribute('aria-hidden','false');
     pintar();
     clearInterval(reloj);reloj=setInterval(function(){
@@ -871,13 +879,13 @@
   try{ q=new URLSearchParams(location.search); }catch(e){ return; }
   n=parseInt(q.get('ejercicio'),10);
   m=q.get('metodo');
-  /* Partidas: ?metodo=4&partida=levitsky-marshall-1912 */
-  var par=String(q.get('partida')||'');
-  if(m==='4' && /^[a-z0-9-]{4,60}$/.test(par)){
-    try{ q.delete('partida'); q.delete('metodo'); var r4=q.toString(); history.replaceState(history.state,'',location.pathname+(r4?'?'+r4:'')+location.hash); }catch(e){}
+  /* Partidas: ?metodo=4&partida=levitsky-marshall-1912 · Aperturas: ?metodo=5&apertura=italiana */
+  var D={'4':['partida','ptAbrir'],'5':['apertura','apAbrir']}[m],ido=D?String(q.get(D[0])||''):'';
+  if(D && /^[a-z0-9-]{4,60}$/.test(ido)){
+    try{ q.delete(D[0]); q.delete('metodo'); var r4=q.toString(); history.replaceState(history.state,'',location.pathname+(r4?'?'+r4:'')+location.hash); }catch(e){}
     var t4=Date.now();
     (function abrir4(){
-      var w4=null; try{ w4=document.getElementById('app-frame-4').contentWindow; if(w4&&typeof w4.ptAbrir==='function'){ w4.ptAbrir(par); return; } }catch(e){}
+      var w4=null; try{ w4=document.getElementById('app-frame-'+m).contentWindow; if(w4&&typeof w4[D[1]]==='function'){ w4[D[1]](ido); return; } }catch(e){}
       if(Date.now()-t4<20000) setTimeout(abrir4,150);
     })();
     return;
@@ -920,7 +928,7 @@
   })();
 })();
 </script>
-<script src="c17/shell.js?v=15"></script>
+<script src="c17/shell.js?v=16"></script>
 <script>window.C17_VERSION='2.0.25';</script>
 <script src="c17/actualizar.js?v=2"></script>
 <script>

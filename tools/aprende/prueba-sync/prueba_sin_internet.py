@@ -61,7 +61,7 @@ try:
     C=ctx(b,"window.C17_PROBAR_SW=1");c=C.new_page();e2=[];c.on('pageerror',lambda e:e2.append(str(e)))
     c.goto(URL+'?metodo=1');ok(esperar(lambda:c.evaluate("caches.keys().then(async k=>{for(const n of k){const x=await caches.open(n);if(await x.match(new URL('sw-lista.json',location)))return true}return false})"),40),'guarda todo en segundo plano')
     web.terminate();web.wait();time.sleep(.3)
-    for m,f,q in [('1','index1',"!!document.querySelector('#board .pc')"),('2','index2',"!!document.querySelector('#board .pc')"),('3','index3',"!!(window.AAApp&&AAApp.listo)"),('4','index4',"document.querySelectorAll('.pt-carta').length===60")]:
+    for m,f,q in [('1','index1',"!!document.querySelector('#board .pc')"),('2','index2',"!!document.querySelector('#board .pc')"),('3','index3',"!!(window.AAApp&&AAApp.listo)"),('4','index4',"document.querySelectorAll('.pt-carta').length===60"),('5','index5',"document.querySelectorAll('.pt-carta').length===12")]:
         try: c.goto(URL+'?metodo='+m,timeout=15000);r=esperar(lambda:marco(c,f).evaluate(q))
         except Exception as e: r=False;print(e)
         ok(r,'sección '+m+' abre sin internet')
