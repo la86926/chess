@@ -45,6 +45,29 @@ with sync_playwright() as p:
     g.goto('http://localhost:8765/index.html?metodo=4&partida=levitsky-marshall-1912');g.wait_for_timeout(1500)
     f=[x for x in g.frames if 'index4' in x.url][0];ok(f.inner_text('#pt-nombre')=='La lluvia de oro','enlace directo a una partida')
     g.goto('http://localhost:8765/index.html');g.wait_for_timeout(1200);ok('index4' in g.frames[1].url or any('index4' in x.url for x in g.frames),'recuerda la sección al volver')
+    # Stockfish: analiza, deja mover, guarda la variante aparte y vuelve a la partida
+    f=[x for x in g.frames if 'index4' in x.url][0];f.evaluate("ptAbrir('kasparov-topalov-1999')")
+    def hasta(js,s=20):
+        for _ in range(s*5):
+            if f.evaluate(js): return True
+            g.wait_for_timeout(200)
+        return False
+    f.click('[data-k="46"]');ok(not f.is_visible('#engine-box'),'Stockfish empieza apagado')
+    f.click('#b-edit');ok(hasta("document.getElementById('eng-line').textContent.startsWith('Mejor línea')&&!!document.querySelector('.eng-arrow')"),'Stockfish analiza: '+f.inner_text('#eng-eval')+' '+f.inner_text('#eng-line').replace('\n',' '))
+    toca=lambda *c:[(f.locator('.sq[data-sq="%s"]'%q).tap(),g.wait_for_timeout(120)) for q in c]
+    toca('a5','c6');ok(f.is_visible('#b-volver') and f.evaluate('state.game.history().length')==47 and 'Tu variante' in f.inner_text('#pt-var'),'mover otra pieza abre una variante')
+    ok(hasta("document.getElementById('eng-line').textContent.startsWith('Mejor línea')"),'analiza la variante')
+    toca('a8','c6');f.click('#b-ant');ok(f.evaluate('state.game.history().length')==47,'atrás dentro de la variante');f.click('#b-sig');ok(f.evaluate('state.game.history().length')==48 and f.is_disabled('#b-sig'),'adelante dentro de la variante')
+    f.click('#b-volver');ok(f.evaluate('state.game.history().length')==46 and not f.is_visible('#b-volver'),'volver a la partida')
+    toca('d1','d4');g.wait_for_timeout(300);ok(f.locator('.pt-escena').count()==1 and not f.is_visible('#b-volver') and f.evaluate('state.game.history().length')==47,'acertar la jugada brillante sigue la partida y la anima')
+    # comparar siempre con la posición visible al pasar jugadas deprisa
+    for _ in range(9): f.click('#b-sig')
+    ok(hasta("document.getElementById('eng-line').textContent.startsWith('Mejor línea')") and f.evaluate("fenAnalizado===state.game.fen()&&(()=>{const u=document.querySelector('.eng-arrow');return !!u})()"),'pasar jugadas deprisa: analiza la última')
+    f.evaluate("ptAbrir('larsen-spassky-1970')");ok(not f.is_visible('#engine-box') and not f.evaluate('state.freemode'),'otra partida: Stockfish apagado')
+    f.evaluate("ptAbrir('mundial-1929')");f.click('[data-k="60"]');f.click('#b-edit');ok(hasta("document.getElementById('eng-line').textContent.includes('Jaque mate')"),'en el mate lo dice')
+    f.evaluate("ptAbrir('bogoljubow-alekhine-1922')");f.click('#b-edit');k=f.evaluate("abiertaK=(()=>{const p=PARTIDAS.find(p=>p.id==='bogoljubow-alekhine-1922');return p.s.findIndex(s=>s.includes('='))})()");f.click('[data-k="%d"]'%k);g.wait_for_timeout(300)
+    m=f.evaluate("(()=>{const m=state.game.moves({verbose:true}).find(m=>m.promotion);return [m.from,m.to]})()");toca(*m);ok(f.is_visible('#promo-modal'),'pregunta a qué pieza coronar');f.click('[data-promo=n]');ok('=N' in f.evaluate('state.game.history().slice(-1)[0]') and f.is_visible('#b-volver'),'corona en caballo');f.click('#b-edit');ok(not f.is_visible('#engine-box') and f.evaluate('state.game.history().length')==k,'apagar vuelve a la partida')
+    f.evaluate("ptAbrir('capablanca-marshall-1918')");f.click('#b-edit')
     for w,h in [(320,568),(375,667),(768,1024),(1024,700),(1440,900)]:
         g.set_viewport_size({'width':w,'height':h});f=[x for x in g.frames if 'index4' in x.url][0]
         for q in ("ptAbrir('capablanca-marshall-1918')","document.querySelector('.tab[data-v=j]').click()","document.querySelector('.tab[data-v=c]').click()"):
