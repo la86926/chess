@@ -24,6 +24,7 @@
     '2':{t:'Método PC2',s:'Pensar como un maestro',c1:'--c-lila',c2:'--c-rosa'},
     '4':{t:'Partidas',s:'Las que hicieron historia',c1:'--c-melon',c2:'--c-rosa'},
     '5':{t:'Aperturas',s:'Cómo empezar cada partida',c1:'--c-rosa',c2:'--c-melon'},
+    '6':{t:'Finales de peones',s:'Cómo terminar cada partida',c1:'--c-agua',c2:'--c-menta'},
     'id':{t:'Mi ID',s:'Tu avance, en todos tus dispositivos',c1:'--c-mant',c2:'--c-lila'}
   };
   var pasando=false,ultimoCambio=0;
@@ -94,7 +95,7 @@
     arco.style.setProperty('--o',(l*(1-Math.min(1,f))).toFixed(2));
   }
   function pintarAvance(){
-    var datos={'3':[contarAprende(),CAT_AA?CAT_AA.total:219,'aa'],'1':[contarLista('wp_solved'),1128,'pc1'],'2':[contarLista('wp2_solved'),1000,'pc2'],'4':[contarItems('aa_partidas_v1'),100,'pt'],'5':[contarItems('aa_aperturas_v1'),30,'ap']};
+    var datos={'3':[contarAprende(),CAT_AA?CAT_AA.total:219,'aa'],'1':[contarLista('wp_solved'),1128,'pc1'],'2':[contarLista('wp2_solved'),1000,'pc2'],'4':[contarItems('aa_partidas_v1'),100,'pt'],'5':[contarItems('aa_aperturas_v1'),30,'ap'],'6':[contarItems('aa_finpeones_v1'),18,'fn']};
     for(var app in datos){
       var hecho=Math.min(datos[app][0],datos[app][1]),total=datos[app][1],frac=hecho/total,id=datos[app][2];
       var el=document.querySelector('.app-choice[data-app="'+app+'"]');

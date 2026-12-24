@@ -24,6 +24,8 @@ const PT=(function(){
       d.items[id]={s:s?1:0,t:Date.now()};AADatos.guardar(clave,d);return true;
     }};
   }
+  /* número de la jugada n; F = posición de partida si no es la inicial */
+  function numero(F,n){const k=n-1+(F&&/ b( |$)/.test(F)?1:0);return (Math.floor(k/2)+1)+(k%2?'… ':'. ');}
   const llano=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
 
   /* ---------- animaciones sobre el tablero ---------- */
@@ -113,14 +115,14 @@ const PT=(function(){
   function pintarRama(){
     const v=$('pt-var');$('b-volver').hidden=!rama;
     if(!rama){v.textContent='Mueve las piezas para probar otra jugada.';return;}
-    let h='';const q=o.hechas().length;rama.m.forEach((s,i)=>{const k=q+i;h+=(k%2===0?(k/2+1)+'. ':i===0?((k-1)/2+1)+'… ':'')+'<span'+(i+1===rama.n?' class="now"':'')+'>'+figurina(s)+'</span> ';});
+    let h='';const q=o.hechas().length;rama.m.forEach((s,i)=>{const x=numero(o.F&&o.F(),q+i+1);h+=(x.includes('.')||!i?x:'')+'<span'+(i+1===rama.n?' class="now"':'')+'>'+figurina(s)+'</span> ';});
     v.innerHTML='<small>Tu variante</small> '+h;
   }
   /* pone en el tablero la posición de partida y las n primeras jugadas de la variante */
   function verRama(n){
     const sig=n>rama.n;state.sinAnimacion=suelta||Math.abs(n-rama.n)!==1;rama.n=n;
     if(!n&&!sig){o.reponer();return;}
-    state.sel=null;state.game=new Chess();o.hechas().forEach(s=>state.game.move(s));
+    state.sel=null;state.game=o.nuevo?o.nuevo(o.F()):new Chess();o.hechas().forEach(s=>state.game.move(s));
     let u;for(let i=0;i<n;i++)u=state.game.move(rama.m[i]);
     renderBoard();marcarReyMate();if(sig){if(u.captured)sndCapture();else sndMove();}
     pintarRama();o.pintar();
@@ -207,5 +209,5 @@ const PT=(function(){
       return cerrar();
     };
   }
-  return {esc:esc,svg:svg,IC:IC,BRILLANTE:BRILLANTE,CALMA:CALMA,guardado:guardado,llano:llano,lugar:lugar,capa:capa,ultima:ultima,marcarClave:marcarClave,brillar:brillar,apagar:apagar,visor:visor,video:video,atras:atras};
+  return {numero:numero,esc:esc,svg:svg,IC:IC,BRILLANTE:BRILLANTE,CALMA:CALMA,guardado:guardado,llano:llano,lugar:lugar,capa:capa,ultima:ultima,marcarClave:marcarClave,brillar:brillar,apagar:apagar,visor:visor,video:video,atras:atras};
 })();

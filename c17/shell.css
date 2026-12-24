@@ -104,6 +104,7 @@ html[data-modo="oscuro"] .app-choice.active{background:color-mix(in srgb,var(--s
 .app-choice[data-app="2"]{--sec:var(--c-pc2);--sec-tinte:var(--c-lila)}
 .app-choice[data-app="4"]{--sec:var(--c-pt);--sec-tinte:var(--c-melon)}
 .app-choice[data-app="5"]{--sec:var(--c-ap);--sec-tinte:var(--c-rosa)}
+.app-choice[data-app="6"]{--sec:var(--c-fn);--sec-tinte:var(--c-agua)}
 .app-choice[data-app="id"]{--sec:var(--c-id);--sec-tinte:var(--c-mant)}
 .ac-icono{width:34px;height:34px;display:grid;place-items:center}
 .ac-icono svg{width:34px;height:34px;transform:rotate(-90deg)}
@@ -308,6 +309,7 @@ html[data-fondo] .mi-id-form,html[data-fondo] .c-copiar,html[data-fondo] .mi-id-
 .app-choice[data-app="2"]{--sec-txt:var(--c-pc2-t)}
 .app-choice[data-app="4"]{--sec-txt:var(--c-pt-t)}
 .app-choice[data-app="5"]{--sec-txt:var(--c-ap-t)}
+.app-choice[data-app="6"]{--sec-txt:var(--c-fn-t)}
 .ac-nivel{color:var(--sec-txt)}
 .c-cambio.breve{transition:clip-path .3s var(--c-mov),opacity .22s var(--c-suave)}
 .c-cambio.sin-titulo div{opacity:0!important;transform:translateY(-6px)!important;transition:opacity .16s,transform .3s var(--c-mov)!important}
