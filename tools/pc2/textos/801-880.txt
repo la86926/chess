@@ -1,0 +1,245 @@
+#801 Entregar un peón por la casilla d6
+p Las blancas quieren tomar en d5 y en c6. Tu caballo de c8 espera una casilla.
+j Tomas y tomas en e4. Tu caballo va a d6 contra su alfil y sus peones de c3 y c4 quedan solos.
+#802 Una entrada que no se ve
+p Las blancas quieren cambiar o defender con Cb3. Tu alfil de a6 domina la diagonal hasta f1.
+j Tomas en d4 y tu alfil entra en e2. Si comen la dama, la tuya toma en c2 con ventaja.
+#803 Quitar el alfil y abrir el rey
+p El rey de g8 perdió su peón g. El alfil de e6 defiende d5 y f5, y el de c5 mira a f2.
+j Lo cambias. Tu e4 abre el centro y tu dama ve a su rey desde b3.
+#804 Preparar la columna g
+p Las blancas quieren Tb2 y Rh1. Tu dama y tu torre ya miran a g2.
+j El rey sale de la columna. Tu otra torre va a g8 y f4 se une al ataque.
+#805 Aprovechar al alfil lejano
+p El alfil de h5 clava a tu caballo. Las negras quieren tomar en d4.
+j Lo echas y luego f4 y f5 lo encierran. Tu centro avanza con ganancia.
+#806 Buscar c1 para la torre
+p El caballo de e5 y los alfiles de d6 y b7 están bien puestos. Tu peón de a5 fija a6.
+j Cambias en e5. Tus torres van a c1 y a4 contra b4 y a6.
+#807 Llevar el caballo a c6
+p Las blancas quieren Ce5. Tu alfil de b7 domina d5 y e4.
+j Vuelve para ir a c6. Desde allí ataca a5 y d4 y defiende todo.
+#808 Entregar un peón antes de que enroquen
+p Tu dama de d2 y tu alfil miran a g5 y h6. Su rey de e8 está detrás de su dama.
+j Rompes. Si van a g4, tu e6 abre su rey y tú enrocas largo.
+#809 El caballo contra d6
+p El alfil de d6 y la dama de c7 miran a h2. El alfil de g4 clava a f3.
+j Lo echas y vuelves por g3 al otro flanco. Tu e4 ya está preparado.
+#810 Quitar el alfil de casillas negras
+p Tu caballo de b5 está atacado por a6. Su rey sigue en e8.
+j Das jaque y cambias. Tu torre se queda en d6 y no puede enrocar cómodo.
+#811 Cambiar la mejor pieza blanca
+p El alfil de f1 y la torre de f2 cuidan e2. Tu torre de a4 mira a e4.
+j Lo enfrentas. Tu torre se queda en la fila y e4 está sin defensa.
+#812 Clavar para tomar en f6
+p Tu alfil de e4 está clavado por la torre. Las negras quieren Ab7.
+j Ataca al alfil de f6. Si toman en e4, tu torre recupera y su enroque se rompe.
+s Cambias en e4 y d4 cae, pero su rey queda abierto. Tu a4 y tus torres llegan primero.
+#813 Quitar el alfil activo
+p Las negras tienen sus piezas mejor puestas. El alfil de b6 mira a f2 y d4.
+j Lo ofreces en e3. Si cambian, las casillas negras de su lado quedan solas.
+#814 El peón h contra g6
+p Las negras quieren frenar con h5. Tu dama de b3 presiona d5.
+j Llegas antes. Si pasan a g5, tu h6 echa a g7; si toman, tu torre entra.
+#815 Ganar espacio atacando
+p Las negras quieren Ta3 para molestar. Tu caballo de d5 domina.
+j El peón encierra a c6 y mira a d6. Tu alfil irá a c4 con b5 detrás.
+#816 Amenazar Ag5
+p Su rey de e7 no ha enrocado. Tu caballo de e5 está atacado por d7.
+j Abres la diagonal del alfil. Si toman, das jaque en g5 y su dama cae.
+s Su caballo va a f6 y tú lo clavas. Tu dama entra en h5 y e8 y su rey no escapa.
+#817 Fijar g7 y h6
+p Tu caballo de d4 domina y va a f5. Su caballo de e7 lo defiende.
+j El peón le quita g6 y clava los suyos. Tu b4 cierra el otro lado.
+#818 Entregar la torre por el caballo
+p El caballo de d5 ataca a tu dama. Tu torre de d8 y tu alfil miran a d2 y b2.
+j Lo eliminas. Si retoman, tu caballo sale atacando y su rey sigue en e1.
+#819 Avanzar cuando el peón está atacado
+p Las blancas amenazan Txe5. Tu alfil de c6 y tu torre de f4 miran a g4 y f2.
+j El peón se salva y cierra la columna. Si van a c4, tu alfil sigue por d5.
+#820 El peón f no cambia: avanza
+p Las negras quieren tomar en f4. Su alfil de c8 aún no sale.
+j Lo encierras. Tu caballo va a e4 y d5 y tu torre apoya por f3.
+#821 Abrir líneas para el alfil de d7
+p Las blancas quieren b4. Tu alfil de d7 mira a a4 y b5.
+j Tomas y su peón a queda débil. Tu alfil va a a4 y tu caballo a e4.
+#822 Ofrecer un peón por la columna g
+p La dama de h6 mira a h4 y f4. Tus torres de f2 y g2 esperan.
+j La torre entra en g5. Si toman en h4, doblas en la columna g contra g6 y g7.
+#823 Abrir la diagonal hacia e8
+p Las negras quieren enrocar. Su rey sigue en e8 y f7 es débil.
+j Tomas y das jaque en h5. Tu alfil vuelve por g4 contra e6.
+#824 Atacar el caballo y no defender a4
+p La dama de c6 ataca a4. Tu torre de e3 y tu dama miran a e8 y f7.
+j El peón va a h5 a echarlo. Si comen en a4, tu ataque llega primero.
+#825 Abrir el centro antes de Cf5
+p Las negras quieren Tad8. Tu caballo de h4 mira a f5 y g6.
+j Tomas en d5 y tu dama va a g3 contra e5 y g7. Tu f4 rompe después.
+#826 Cambiar para entrar en e4
+p El rey de f2 está sin protección. Tu dama de h3 y tu caballo miran a d3 y e4.
+j Tu alfil se cambia por el de c2. Tu caballo da jaque en e4 y su rey corre.
+#827 Buscar h5 con la torre
+p Tu dama de g5 y tu torre miran a su rey. El caballo de e3 cuida f5.
+j La torre apoya h5. Si toman, tu torre entra en la columna h.
+#828 Romper el soporte de sus piezas
+p Las damas se miran en h4 y e7. Tu alfil de a2 y el de c3 cruzan el tablero.
+j Atacas e4. Tu torre de f1 cae sobre f6 y su enroque se rompe.
+#829 Echar el centro con f5
+p Tu caballo de c5 mira a d3 y e4. Las blancas defienden d4 y c4.
+j Lo golpeas. Cuando cambien, tu caballo de f8 va por e6 a d4.
+#830 No comer la torre todavía
+p Tu caballo ataca a las dos torres. El alfil de e7 cuida c5 y f8.
+j Ofreces el cambio. Tu otro caballo va a c5 y la torre de h8 sigue atrapada.
+#831 Romper el centro en tensión
+p Las blancas quieren d5 para ganar espacio. Tus piezas miran a c4 y e4.
+j Llegas antes. Si toman, tu e4 encierra; si no, tomas tú.
+#832 Quitar el alfil que cuida la gran diagonal
+p El alfil de a6 está lejos. Tu dama de h4 mira a d8 y h7.
+j Lo ofreces en h6. Tu caballo irá a g5 y la dama entrará en h7.
+#833 Tomar y responder en c4
+p Las negras quieren cambiar torres en c2. Tu caballo de e5 domina d7 y c6.
+j Tomas el peón. Tras los cambios, tu dama va a d2 y las casillas negras son tuyas.
+#834 El caballo camino de d3
+p Las negras quieren enrocar. Su peón de b4 dejó débil c4.
+j El tuyo destapa la dama y va a d3. Si su alfil va a e4, tu f3 lo echa.
+#835 Cambiar el alfil que sostiene d6
+p El alfil de b4 clava y defiende. Su caballo de b8 no ha salido.
+j Lo ofreces. Tu torre retoma en a3 y presiona a6 y c3.
+#836 Echar al alfil con los peones
+p Su rey de e7 no ha enrocado. El caballo de c3 está clavado por b4.
+j Lo atacas y sigues con b4. Aunque des material, tu caballo entra en d5 con jaque.
+#837 Dejar e4 para desarrollarse
+p Las blancas quieren e5. Tu caballo de c5 y tu alfil de c8 miran a a6 y d3.
+j El peón asegura b4 y c5. Tu alfil sale por a6 contra la dama de c4.
+#838 El caballo por la calidad
+p El alfil de f5 mira a g6 y e4. Tu caballo de g6 está atacado.
+j Va a h4 contra f3 y f5. Tomas en e4 y das jaque en f3 ganando la torre.
+#839 El centro avanza y encierra
+p Las blancas quieren tomar en d5. Su alfil de b2 está detrás de c3.
+j Pasas de largo atacando. Tu caballo de b8 sale por c6 hacia d4 y e5.
+#840 Entregar la calidad por el alfil de c6
+p El alfil de c6 presiona e4 y tapa la columna c. Las negras quieren Dxd6.
+j Lo quitas. Si la torre retoma, tu alfil da jaque en a4 y la recuperas.
+#841 Entregar el caballo para atrapar
+p Tu caballo de b4 está atacado por d4 y a3. El alfil de c4 no tiene salida.
+j Dejas b5 lista. Si comen el caballo, tomas en c4 y tus alfiles dominan.
+#842 Alejar la torre de b8
+p El caballo de c4 ataca a e3. Tu alfil no quiere cambiarse.
+j Se va atacando a la torre. Luego pasa a d4 y su caballo se queda colgando.
+#843 Entregar un peón por la gran diagonal
+p El peón de c4 molesta y tu alfil de b2 está encerrado. Su dama mira a h2.
+j Lo tomas. Tu e4 y tu caballo ganan espacio y su alfil de g7 no ataca nada.
+#844 Romper el centro contra g7
+p Las negras quieren g5 contra tu caballo. Tu alfil de b2 mira a e5 y g7.
+j Atacas e5. Si toman, tu dama y tu torre de f1 entran.
+#845 Fijar los peones y buscar g4
+p Las negras tienen a6, b5 y c6. Tu alfil de f3 no encuentra diagonal.
+j Los fijas. Tu alfil sale por g4 hacia f5 y su alfil de c5 no te ataca.
+#846 El alfil escapa del cambio
+p El caballo de b2 ataca a tu alfil. El de g2 y el tuyo miran a la misma diagonal.
+j Lo guardas. Tu f4 y g4 quitarán las casillas de e3 a su otro alfil.
+#847 Disputar la columna d
+p Las negras quieren e4. Tu alfil de c4 y tu caballo miran a d5 y c5.
+j La torre frena d6. Tu alfil irá a d5 y su rey de a7 está en la mira.
+#848 Echar al caballo y seguir con e5
+p El caballo de e5 y el peón de d5 te ahogan. Tu caballo de e8 no tiene casillas.
+j Lo echas. Tu e5 le quita d4 y tus piezas encuentran f7 y d6.
+#849 Atacar c3 y b2
+p El rey de b1 y su alfil de b3 dependen de c3. Tu caballo de d5 es tu mejor pieza.
+j Lo golpeas. Tomen o cambien, tu dama irá a g6 con jaque.
+#850 Mantener las torres para dominar
+p Las torres están enfrentadas en a7 y c7. Tu dama de a1 las apoya.
+j No cambias: te quedas en a6. Tu dama y tu otra torre se doblan contra d6 y b5.
+#851 Entregar el peón y abrir f7
+p Tus torres de d1 y f1 miran a d7 y f7. Su rey sigue en e8.
+j Entra en e6. Si enrocan, tomas en f7 y tu torre llega con jaque.
+#852 Defender atacando g3
+p Las blancas quieren Tb8 contra c8. Tu alfil de g7 mira a c3.
+j Atacas e3 y g3. Tu alfil sale por h3 y su rey queda encerrado.
+#853 El caballo contra b3
+p La dama de g3 mira a e5 y g7. El alfil de b3 domina hasta f7.
+j Lo ataca y defiende e6. Si va a d5, tu caballo pasa a a4 contra c3.
+#854 Entregar la calidad por peones
+p La dama de h5 clava a g6. Su rey sigue en e1.
+j Tomas en d4. Si comen en h8, tu peón entra en c3 y su rey no aguanta.
+#855 Romper el flanco con la torre en h1
+p Las negras quieren tomar en f3. Su rey está en e8 y su dama en a3.
+j Atacas g5. Si toman, tu alfil recupera en h4 contra f6 y e7.
+#856 Romper los peones de b5
+p Las negras quieren c4. Tu alfil de e2 y tu caballo miran a b5.
+j Lo atacas. Si toman, sus peones de a6 y c5 quedan solos.
+#857 Entregar una pieza por el centro
+p Las negras acaban de avanzar c4 y d5 parece firme. Tu alfil de g2 lo mira.
+j Tomas en c4. Si retoman, tu d5 ataca a e6 y c6 y la recuperas.
+#858 Ganar espacio echando al alfil
+p El alfil de c4 ataca d5. La dama de e4 mira a e6 y c6.
+j Lo echas y sigues con b4. Tu caballo se queda en d5 para siempre.
+#859 La torre lateral
+p La dama de d5 ataca a tu torre de a8. Tu dama de b6 mira a f2 y g1.
+j La mueves con ataque a e4. Ninguna pieza blanca la echa de ahí.
+#860 Cambiar el alfil de g5
+p El alfil de g5 clava a f6. Tu caballo de c5 y tus peones de a5 y b4 dominan.
+j Lo echas. Si se va a e3, tu alfil de c8 y tu f5 salen.
+#861 El peón g contra f6
+p Su rey de g8 tiene f6, g6 y h7. Tu dama de e3 mira a h6.
+j Lo rompes. Tu dama entra en g5 y d5 cae.
+#862 Ofrecer la torre de d1
+p La dama de h5 mira a d1 y f3. Las negras quieren g5.
+j El alfil ataca f8 y defiende. Si van a e8, tu dama y tu torre entran en d6.
+#863 Preparar g5 contra el alfil
+p El alfil de f4 sostiene e5. Las blancas quieren h4 para frenarte.
+j Llegas antes. Con g5 y h5 lo encierras y tú enrocas largo.
+#864 Abrir líneas contra b7 y c6
+p Las negras quieren e4 contra tu alfil de a1. Tu dama y tu alfil miran a c6 y e5.
+j Tomas. Tu torre va a b1 y b5 rompe los peones.
+#865 Encerrar los alfiles
+p El alfil de f4 y el caballo de d2 están a tiro. Las blancas quieren Cf3.
+j Lo echas. Aunque abras la h, sus peones de d5 y g3 quedan débiles.
+#866 Entregar la torre para bloquear
+p Tu torre de e5 está atacada por d7. El peón de d4 encierra a b2.
+j Va a b5 y mira a a5 y b7. Tu alfil toma en d4 si se distraen.
+#867 Poner la torre donde presiona
+p Los peones de b5 y a4 se han adelantado. La columna c está medio abierta.
+j La torre mira a c4 y c5. Tu alfil de d6 y tu caballo siguen contra su rey.
+#868 Entregar la calidad en e6
+p El alfil de e6 va a ir a d5. El rey de g8 tiene f7 y g6 delante.
+j Lo quitas. Tu dama va a e2 y tu alfil da jaque en c4.
+s Recuperas en e5 y su rey está en h8. Tus piezas dominan todas las casillas blancas.
+#869 Un sacrificio de dama por jaque continuo
+p La dama de b7 ataca a tu torre y a la tuya. Su alfil de e3 mira a a7.
+j Tomas en a5. Si comen en a8, caes en c3 y e3.
+s Tu dama da jaque en e3 y su rey no se esconde: es un empate por repetición.
+#870 Entregar un peón por el flanco de dama
+p Las negras quieren Ac3 contra e1. Tu alfil de g2 mira a c6 y b7.
+j Atacas a a5 y c5. Tu caballo sale por b3 y la diagonal queda abierta.
+#871 Tomar para tener d5 y e4
+p Las negras quieren f4 para encerrarte. Tu alfil de f3 está tapado.
+j Lo abres. Tu alfil va a d5 y tu caballo a e3 y e4.
+#872 La torre en la cuarta fila
+p La dama de a4 ataca a a7. Sus peones de c3 y d4 dependen de sus torres.
+j La torre la echa y presiona d4 y a4. Tu otra torre llega a c8.
+#873 Dejar un peón por la diagonal
+p Las blancas quieren tomar en c5 y abrir la d. El rey de c1 está expuesto.
+j Atacas a b3. Si toman, tu caballo entra en a4 y tus piezas lo rodean.
+#874 Quitar el defensor de d5
+p Tus piezas miran a d5 y f5. El caballo de f6 cuida las dos.
+j El caballo ataca a su dama. Al cambiar en f6, su enroque queda abierto.
+#875 Centralizar el alfil
+p El alfil de g2 mira a e4 y b7. Las blancas quieren Dc2 y c6.
+j Va a d5, donde defiende e4 y ataca a2. Tu b5 y c6 lo dejan ahí.
+#876 Entregar una pieza por e3
+p Las torres están enfrentadas. Tu alfil de g7 está tapado por f6.
+j Sale por h6 a la diagonal de d2 y c1. Si tapan con e3, tomas con jaque.
+s Tu caballo toma en e3 y f1. Al final tienes torre y peones por dos piezas menores.
+#877 Cambiar para sostener e5
+p El alfil de d5 domina y el caballo de d7 mira a e5. Las negras quieren tomarlo.
+j Lo cambias con jaque. Tu caballo va a f3 y e5 está seguro.
+#878 La dama por la diagonal a7
+p Las negras quieren d5. Tu alfil de f2 mira a b6 y c5.
+j Se une a él contra b6. Tu torre de d2 domina la columna.
+#879 Tomar para que no entren
+p Las blancas amenazan fxg6. Sus damas y torres miran a e6 y f7.
+j Tomas tú. Al cambiar damas, tu torre queda en e7 y tu alfil de b7 domina.
+#880 Entregar la torre por dos peones y ataque
+p El caballo de e6 bloquea y las negras quieren tomar en d4. Tu dama de c4 mira a f7.
+j Lo quitas. Tu dama da jaque en e6 y su rey queda en la esquina.

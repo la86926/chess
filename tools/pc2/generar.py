@@ -333,7 +333,9 @@ def main():
         if n in M:
             h=dict(M[n]);b=chess.Board(x['fen']);c=b.turn;_,ev,_=alternativa(x,r,b);us=linea(x,r)
             if us!=x['u']: h['l']=us
-            if 'a' in h:
+            if n>150:   # lo que no se escribió a mano (cómo sigue, la otra jugada…) sale del análisis
+                for k,w in auto(x,r).items(): h.setdefault(k,w)
+            if 'a' in h and isinstance(h['a'],str):
                 li,tx=h['a'].split('|');us=leer(x['fen'],li);h['a']=[us,tx.strip()]
                 e=next((rel(l[0],c) for l in r['A'] if l[1] and l[1][0]==us[0]),None)
                 if e is None: e=evs.get(f'{n}:{us[0]}')
