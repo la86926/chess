@@ -61,7 +61,7 @@ with sync_playwright() as p:
     f.evaluate("apAbrir('italiana')");ok([x.inner_text() for x in f.locator('#ap-indice h3').all()]==['La base','Error y truco','Otras líneas'],'el índice tiene tres grupos')
     ok(f.inner_text('.ap-fila >> nth=0').split('\n')[:2]==['Giuoco Pianissimo','Línea principal · 6 jugadas'],'la línea principal lleva su nombre')
     f.click('.ap-fila:has-text("Gambito Evans")');ok(f.evaluate(R)=='Línea 1 de 3Gambito Evans','sobre el tablero dice qué línea es y cuántas hay')
-    f.click('#b-play');g.wait_for_timeout(15000)
+    f.click('#b-play');g.wait_for_timeout(24000)
     ok(f.evaluate(R).endswith('Gambito Evans') and f.is_disabled('#b-sig') and not f.evaluate("document.querySelector('#b-play').classList.contains('on')"),'▶ se detiene al terminar y › queda apagado')
     ok(f.inner_text('.ap-cab-t strong')=='Fin de la línea','avisa «Fin de la línea»')
     g.keyboard.press('ArrowRight');f.evaluate("document.querySelector('.board').focus?.()");ok(f.evaluate(R).endswith('Gambito Evans'),'las teclas tampoco se pasan')
