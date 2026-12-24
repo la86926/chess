@@ -67,6 +67,12 @@ with sync_playwright() as p:
     f.fill('#pt-busca','italian');ok(f.locator('.pt-item').count()==1,'el buscador encuentra');f.fill('#pt-busca','zzz');ok('Ninguna' in f.inner_text('#pt-rejilla'),'y avisa si no hay')
     g.reload();g.wait_for_timeout(1800);f=marco();f.evaluate("document.querySelector('.tab[data-v=f]').click()");ok(f.locator('.pt-item').count()==1,'sigue tras recargar')
     f.evaluate("document.querySelector('.tab[data-v=e]').click()");ok(f.locator('.pt-item').count()==30,'Estudiadas: 30')
+    # las piezas dentro del texto miden como una letra, en la lista y en la lección
+    GRANDES="[...document.querySelectorAll('.fig svg')].filter(e=>{const r=e.getBoundingClientRect(),h=parseFloat(getComputedStyle(e.closest('.fig').parentNode).fontSize);return r.width&&(r.height>h*1.8||r.height<h*.6)}).length"
+    for v in 'wbef':
+        f.evaluate(f"document.querySelector('.tab[data-v={v}]').click()");n=f.locator('.pt-carta .fig svg').count();alto=f.evaluate("Math.max(...[...document.querySelectorAll('.pt-carta')].map(e=>e.offsetHeight))")
+        ok(f.evaluate(GRANDES)==0 and alto<190,f'pestaña {v}: {n} piezas en el texto con buen tamaño, tarjeta más alta {alto}px')
+    f.evaluate("apAbrir('italiana')");f.evaluate("apIr(5)");ok(f.locator('.ap-san .fig svg').count()==1 and f.evaluate(GRANDES)==0,'y en la explicación también');f.click('#pt-atras')
     # tamaños: nada se sale y los controles se ven
     for w,h in [(320,568),(390,844),(844,390),(768,1024),(1280,800),(1920,1080)]:
         g.set_viewport_size({'width':w,'height':h})
