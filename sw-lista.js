@@ -1,5 +1,5 @@
 /* Generado por tools/lista-offline.py: no editar a mano */
-self.SW_VERSION="2.0.25";
+self.SW_VERSION="2.0.26";
 self.SW_LISTA={
 "Capture.mp3": "60c4c60669",
 "Error.mp3": "d12284042b",
@@ -20,7 +20,7 @@ self.SW_LISTA={
 "c17/actualizar.js?v=2": "95a7d9d5c8",
 "c17/apple-touch-icon.png": "e2458811bf",
 "c17/caballo.svg": "30dc9fcc06",
-"c17/cambios.js": "053979fa2f",
+"c17/cambios.js": "2266dd8d30",
 "c17/fav-16.png": "61e904ebb1",
 "c17/fav-32.png": "df02fda605",
 "c17/fav-48.png": "cdb9a5835b",
@@ -64,7 +64,7 @@ self.SW_LISTA={
 "c17/shell.css?v=16": "10326e288d",
 "c17/shell.js?v=16": "81408732ef",
 "c17/tokens.css?v=9": "44cff858fd",
-"index.html": "46cac8ce9d",
+"index.html": "9c42b328aa",
 "index1.html?v=c17-57": "aa8d8868fa",
 "index2.html?v=c17-57": "744a465fe6",
 "index3.html?v=c17-57": "4c27e547ea",

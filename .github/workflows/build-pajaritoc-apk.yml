@@ -51,7 +51,7 @@ jobs:
         run: |
           python3 tools/lista-offline.py --comprobar
           node tools/partidas/validar.cjs
-          pip install --quiet chess && python3 tools/aperturas/validar.py
+          PIP_BREAK_SYSTEM_PACKAGES=1 pip install --quiet chess && python3 tools/aperturas/validar.py
           mkdir -p android-app/app/src/main/assets
           mkdir -p android-app/app/src/main/res/drawable
           cp index.html index1.html index2.html index3.html index4.html index5.html android-app/app/src/main/assets/

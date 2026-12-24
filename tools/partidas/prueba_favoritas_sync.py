@@ -1,10 +1,11 @@
-# Favoritas de Partidas entre dos dispositivos con el mismo ID (Firestore simulado).
+# Favoritas de Partidas o de Aperturas entre dos dispositivos con el mismo ID (Firestore simulado). Uso: … [aperturas]
 # Requiere: python3 -m http.server 8765 en la raíz.
 import json, subprocess, sys, time, pathlib
 from playwright.sync_api import sync_playwright
 Q=pathlib.Path(__file__).parent.parent/'aprende'/'prueba-sync'
 srv=subprocess.Popen([sys.executable,str(Q/'servidor_mock.py')]);time.sleep(.6)
 MOCK={'firebase-app.js':'mock-app.js','firebase-auth.js':'mock-auth.js','firebase-firestore.js':'mock-firestore.js'}
+N,CLAVE=('5','aa_aperturas_favoritas_v1') if 'aperturas' in sys.argv else ('4','aa_partidas_favoritas_v1')
 ID='MisFavoritas01';mal=[]
 def ok(c,m):
     print(('  ✓ ' if c else '  ✗ ')+m)
@@ -27,8 +28,8 @@ def disp(b):
 def entrar(p,modo):
     p.click('#menu-button');p.click('.app-choice[data-app="id"]');time.sleep(.3);p.fill('#mi-id-input',ID);p.click('.mi-id-form [data-modo="%s"]'%modo)
 def partidas(p):
-    p.click('#menu-button');p.click('.app-choice[data-app="4"]');p.wait_for_timeout(1500);return [f for f in p.frames if 'index4' in f.url][0]
-def favs(p): return p.evaluate("Object.entries((JSON.parse(localStorage.getItem('aa_partidas_favoritas_v1')||'{}').items)||{}).filter(e=>e[1].s).map(e=>e[0]).sort()")
+    p.click('#menu-button');p.click('.app-choice[data-app="%s"]'%N);p.wait_for_timeout(1500);return [f for f in p.frames if 'index'+N in f.url][0]
+def favs(p): return p.evaluate("Object.entries((JSON.parse(localStorage.getItem('%s')||'{}').items)||{}).filter(e=>e[1].s).map(e=>e[0]).sort()"%CLAVE)
 try:
   with sync_playwright() as w:
     b=w.chromium.launch();A=disp(b);entrar(A,'crear');ok(esperar(lambda:A.evaluate('PCSync.estado')=='ok'),'A crea su ID')

@@ -20,4 +20,4 @@ La compilación se detiene si las versiones o esa lista no coinciden. El APK, `C
 - Sincronización: `pc-fusion.js` (PC1 y PC2, dato por dato) y `aa-datos.js` (Aprende, Partidas y Aperturas).
 - Sin internet: `sw.js` (no se usa en la app Android).
 - Copia para probar sin publicar: `python3 tools/copia-de-prueba.py CARPETA DIRECCION`.
-- Pruebas: `tools/aprende/`, `tools/partidas/`.
+- Pruebas: `tools/aprende/`, `tools/partidas/`, `tools/aperturas/`.
