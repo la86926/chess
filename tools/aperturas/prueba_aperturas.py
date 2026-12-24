@@ -32,6 +32,10 @@ with sync_playwright() as p:
           if(!t||/undefined|null|NaN/.test(t))malos.push(a.id+': '+t);
           if(pasos%25===0)await new Promise(r=>setTimeout(r,0));
         }
+        for(let i=0;i<a.l.length;i++){apAbrir(a.id,'l',i);let s=0;
+          while(!document.getElementById('b-sig').disabled&&s++<60){document.getElementById('b-sig').click();pasos++;}
+          if(state.game.history().join(' ')!==a.l[i][1])malos.push(a.id+' línea '+i);
+          if(!document.querySelector('.ap-fin button'))malos.push(a.id+' línea '+i+' sin final');}
         const e=JSON.parse(localStorage.getItem('aa_aperturas_v1')||'{}').items||{};
         if(!e[a.id]||!e[a.id].s)malos.push(a.id+' no quedó estudiada');
       }
@@ -53,7 +57,17 @@ with sync_playwright() as p:
     # líneas
     f.evaluate("apAbrir('italiana','l')");ok(f.locator('.ap-lineas button').count()==3,'apartado Líneas');f.click('.ap-lineas button >> nth=0')
     f.evaluate("apIr(1)");ok(f.evaluate("state.game.history().slice(-1)[0]")=='b4','el Gambito Evans parte de donde se aparta')
+    TIRA="document.querySelector('.ap-tira [aria-pressed=true]').textContent"
+    ok(f.evaluate(TIRA)=='1Gambito Evans' and f.locator('.ap-tira button').count()==3,'la tira dice en qué línea estás y cuáles hay')
+    ok('Línea 1 de 3' in f.inner_text('#ap-dicho'),'y la explicación también: Línea 1 de 3')
+    f.evaluate("document.querySelector('#b-play').click()");g.wait_for_timeout(14500)
+    ok(f.evaluate(TIRA).endswith('Gambito Evans') and f.is_disabled('#b-sig') and not f.evaluate("document.querySelector('#b-play').classList.contains('on')"),'▶ se detiene al terminar la línea, sin saltar a otra')
+    ok(f.inner_text('.ap-fin button')=='Siguiente línea: Giuoco Piano clásico','al final ofrece la siguiente por su nombre');f.click('.ap-fin button')
+    ok(f.evaluate(TIRA)=='2Giuoco Piano clásico','y al tocarla se abre')
+    f.click('[data-ir=proxima]');ok(f.evaluate(TIRA)=='3Defensa Húngara' and f.inner_text('#ap-nombre')=='Apertura Italiana','«Siguiente» cambia de línea, no de apertura')
+    ok(f.is_disabled('[data-ir=proxima]'),'en la última línea no salta a otra apertura');f.click('.ap-tira button >> nth=0');ok(f.evaluate(TIRA).endswith('Gambito Evans'),'la tira cambia de línea con un toque')
     ok(g.evaluate("PC_ANDROID_BACK()") is True and f.locator('.ap-lineas').count()==1,'Atrás de Android vuelve a la lista de líneas')
+    f.evaluate("apAbrir('italiana')");ok(f.inner_text('[data-ir=proxima] b')=='Española','fuera de Líneas, «Siguiente» dice qué apertura viene')
     # motor y variante propia
     f.evaluate("apAbrir('italiana')");f.evaluate("apIr(5)");f.evaluate("document.querySelector('#b-motor').click()");g.wait_for_timeout(3500)
     ok(any(ch.isdigit() for ch in f.inner_text('#eng-eval')),'Stockfish evalúa: '+f.inner_text('#eng-eval'))
@@ -76,7 +90,7 @@ with sync_playwright() as p:
     # tamaños: nada se sale y los controles se ven
     for w,h in [(320,568),(390,844),(844,390),(768,1024),(1280,800),(1920,1080)]:
         g.set_viewport_size({'width':w,'height':h})
-        for q in ["apAbrir('india-de-dama')","apAbrir('gambito-de-dama','l')"]:
+        for q in ["apAbrir('india-de-dama')","apAbrir('gambito-de-dama','l')","apAbrir('caro-kann','l',1)"]:
             f.evaluate(q);g.wait_for_timeout(250)
             s=f.evaluate("document.documentElement.scrollWidth-innerWidth");t=f.evaluate("(()=>{const r=document.querySelector('#board').getBoundingClientRect();return Math.abs(r.width-r.height)})()")
             if s>0 or t>1: ok(False,f'{w}×{h}: se sale {s}px, tablero {t}')
