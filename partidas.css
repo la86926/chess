@@ -22,10 +22,14 @@ html[data-modo="oscuro"] .pt-filtro button[aria-pressed="true"]{background:var(-
 .pt-carta b{font-size:1.02rem;font-weight:650;letter-spacing:-.015em;line-height:1.25;margin-bottom:.15rem;color:var(--c-tinta)}
 .pt-lado{display:flex;align-items:center;gap:.4rem;font-size:.9rem;color:var(--c-tinta2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pt-lado.gana{color:var(--c-tinta);font-weight:620}
-.pt-lado i,.pt-jug>i{flex:0 0 auto;width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.2px rgba(28,27,34,.55)}
-.pt-lado i.b,.pt-jug>i.b{background:#1C1B22}
-html[data-modo="oscuro"] .pt-lado i,html[data-modo="oscuro"] .pt-jug>i{box-shadow:0 0 0 1.2px rgba(255,255,255,.55)}
+.pt-lado i,.pt-ap i,.pt-ficha dt i,.pt-jug>i{flex:0 0 auto;width:11px;height:11px;border-radius:50%;background:#fff;box-shadow:0 0 0 1.2px rgba(28,27,34,.55)}
+.pt-lado i.b,.pt-ap i.b,.pt-ficha dt i.b,.pt-jug>i.b{background:#1C1B22}
+html[data-modo="oscuro"] .pt-lado i,html[data-modo="oscuro"] .pt-ap i,html[data-modo="oscuro"] .pt-ficha dt i,html[data-modo="oscuro"] .pt-jug>i{box-shadow:0 0 0 1.2px rgba(255,255,255,.55)}
 .pt-carta small{margin-top:.2rem;font-size:.79rem;line-height:1.35;color:var(--c-tinta3)}
+.pt-ap{display:flex;gap:.4rem;margin-top:.12rem}
+.pt-ap i{width:8px;height:8px;margin:.32em 1.500px 0}
+.pt-ficha dt i{display:inline-block;margin-right:.45rem}
+.pt-oculto{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .pt-carta-ico{display:flex;flex-direction:column;align-items:center;gap:.5rem;color:var(--c-tinta3)}
 .pt-carta-ico svg{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .pt-carta-ico .hecho{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:color-mix(in srgb,var(--c-bien) 16%,transparent);color:var(--c-bien)}
@@ -195,4 +199,5 @@ html[data-modo="oscuro"] .pt-ir{background:color-mix(in srgb,var(--c-pt) 20%,tra
 @media(prefers-reduced-motion:reduce){.pt-carta,.pt-ctrl button,.pt-poner i{transition:none}}
 /* en computadora, tablero, nombres y controles caben juntos en la pantalla */
 @media(min-width:881px){.pt-partida .boardcol{max-width:max(400px,min(620px,calc(100dvh - 235px)))}}
+@media(max-width:480px){#pt-orden{width:100%}#pt-orden button{flex:1 1 auto;padding:0 .3rem}}
 @media(max-width:374px){.pt-ir{font-size:.84rem;padding:0 .5rem 0 .3rem}.pt-ir:last-child{padding:0 .3rem 0 .5rem}.pt-sf{font-size:.88rem;gap:.3rem;padding:0 .3rem}.pt-enlace{font-size:.82rem;gap:.3rem;padding:0 .35rem}.pt-enlace svg{width:19px;height:19px}[data-seccion="pt"] .tabs{gap:0;padding:2px}[data-seccion="pt"] .tabs .tab{padding-left:.1rem;padding-right:.1rem;font-size:.68rem;letter-spacing:-.03em}}

@@ -68,7 +68,7 @@ try{soundOn=localStorage.getItem('aa_partidas_sonido')!=='0';}catch(e){}
   function tarjeta(p){
     const v=vista(p.id);
     return '<div class="pt-item"><button class="pt-carta" type="button" data-id="'+p.id+'">'+sello(p)
-      +'<span class="pt-carta-txt"><b>'+esc(p.n)+'</b>'+lado(p,'w')+lado(p,'b')+'<small>'+esc(p.l)+(p.a?' · '+esc(p.a):'')+'</small></span>'
+      +'<span class="pt-carta-txt"><b>'+esc(p.n)+'</b>'+lado(p,'w')+lado(p,'b')+'<small>'+esc(p.l)+'<span class="pt-ap"><i class="w"></i>'+esc(p.a.split(',')[0])+'</span><span class="pt-ap"><i class="b"></i>'+esc(p.d.split(',')[0])+'</span></small></span>'
       +'<span class="pt-carta-ico">'+(p.v?svg(IC.video):'')+(v?'<i class="hecho" title="Vista">'+svg(IC.bien)+'</i>':'')+'</span></button><button class="pt-fav" type="button" data-id="'+p.id+'">'+svg(IC.cora)+'</button></div>';
   }
   function deJugador(n){return TODAS.filter(p=>p.w===n||p.b===n);}
@@ -97,16 +97,18 @@ try{soundOn=localStorage.getItem('aa_partidas_sonido')!=='0';}catch(e){}
   }
   let orden='anio';
   const llano=t=>String(t).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
-  const familia=p=>(p.a||'Otras').split(',')[0].replace(/ \(.*/,'');
+  /* «Defensa Siciliana, variante Najdorf» → «Defensa Siciliana» */
+  const familia=t=>/^Respuesta/.test(t)?'Sin nombre propio':t.split(',')[0].replace(/ \(.*/,'');
   function pintarCuentaFav(){const n=TODAS.filter(p=>favorita(p.id)).length;$('pt-cuenta').textContent=n===1?'1 partida':n+' partidas';}
   function pintarFavoritas(b){
     $('pt-quitar').hidden=$('pt-filtro').hidden=true;pintarCuentaFav();
     $('pt-orden').querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.o===orden)));
     const q=llano(b.length?$('pt-busca').value:'').split(/\s+/).filter(Boolean);
-    const l=b.filter(p=>{const t=llano([p.n,p.w,p.b,p.a||'',p.l,p.e,p.y].join(' '));return q.every(x=>t.includes(x));});
+    const l=b.filter(p=>{const t=llano([p.n,p.w,p.b,p.a,p.d,p.l,p.e,p.y].join(' '));return q.every(x=>t.includes(x));});
     let h='';
-    if(orden==='apertura'){
-      const g={};l.forEach(p=>(g[familia(p)]=g[familia(p)]||[]).push(p));
+    if(orden!=='anio'){
+      const campo=orden==='defensa'?'d':'a';
+      const g={};l.forEach(p=>{const k=familia(p[campo]);(g[k]=g[k]||[]).push(p);});
       const f=Object.keys(g).sort((x,y)=>x.localeCompare(y,'es'));
       h=f.map(k=>'<h2 class="pt-grupo">'+esc(k)+'</h2>'+g[k].map(tarjeta).join('')).join('');
       listaDe=f.flatMap(k=>g[k].map(p=>p.id));
@@ -147,9 +149,9 @@ try{soundOn=localStorage.getItem('aa_partidas_sonido')!=='0';}catch(e){}
     $('pt-sello').innerHTML=sello(p,true);
     $('pt-nombre').textContent=p.n;$('pt-idea').textContent=p.i;
     const d=[['Torneo',p.e],['Lugar',p.l+', '+p.y]];
-    if(p.a)d.push(['Apertura',p.a]);
+    d.push(['Apertura',p.a,'w'],['Defensa',p.d,'b']);
     if(p.g)d.push(['Campeón tras el duelo',p.g]);
-    $('pt-datos').innerHTML=d.map(x=>'<div><dt>'+x[0]+'</dt><dd>'+esc(x[1])+'</dd></div>').join('');
+    $('pt-datos').innerHTML=d.map(x=>'<div><dt>'+(x[2]?'<i class="'+x[2]+'"></i>':'')+x[0]+(x[2]?'<span class="pt-oculto"> de las '+(x[2]==='w'?'blancas':'negras')+'</span>':'')+'</dt><dd>'+esc(x[1])+'</dd></div>').join('');
     pintarVideo(p);pintarVisto();
     $('b-clave').hidden=!p.c;$('b-clave').parentNode.classList.toggle('sin-clave',!p.c);
     const l=vecinas();boton('[data-ir=previa]',l[0],'Partida anterior');boton('[data-ir=proxima]',l[1],'Partida siguiente');

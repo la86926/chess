@@ -1,9 +1,8 @@
 {
-  "v": "2.0.23",
+  "v": "2.0.24",
   "novedades": [
-    "Partidas: pasa a la partida anterior o siguiente junto a Stockfish",
-    "Botones más visibles para buscar más videos y ver la partida en YouTube",
-    "Pantalla más limpia: sin la lista de jugadas",
-    "El botón Stockfish de Partidas ya se ve completo"
+    "Cada partida muestra la apertura de las blancas y la defensa de las negras",
+    "Favoritas también se ordenan por defensa",
+    "Nombres revisados con un catálogo de aperturas"
   ]
 }

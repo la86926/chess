@@ -8,7 +8,7 @@ P.forEach((p,n)=>{
   if(ids[p.id])no(p,'repetida');ids[p.id]=1;
   if(p.v){if(vid[p.v])no(p,'video repetido');vid[p.v]=1;if(!/^[\w-]{11}$/.test(p.v))no(p,'video');}
   if(n&&P[n-1].y>p.y)no(p,'fuera de orden');
-  for(const k of ['w','b','l','e','n','a','i','m'])if(!p[k])no(p,'falta '+k);
+  for(const k of ['w','b','l','e','n','a','d','i','m'])if(!p[k])no(p,'falta '+k);
   if(p.t==='c'&&!p.g)no(p,'falta el campeón');if(p.i&&p.i.length>90)no(p,'idea larga');
   if(!'wb'.includes(p.r))no(p,'resultado');
   const g=new Chess(),s=p.m.split(' ');if('c' in p&&!(p.c>0&&p.c<=s.length&&(p.c%2?'w':'b')===p.r))no(p,'la jugada brillante debe ser del ganador');

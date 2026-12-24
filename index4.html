@@ -1,8 +1,8 @@
 <!DOCTYPE html>
 <html lang="es" data-piel data-seccion="pt">
 <head>
-<link rel="preload" href="partidas-datos.js?v=2" as="script">
-<link rel="preload" href="partidas.js?v=5" as="script">
+<link rel="preload" href="partidas-datos.js?v=3" as="script">
+<link rel="preload" href="partidas.js?v=6" as="script">
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta name="theme-color" content="#0F1411">
@@ -17,7 +17,7 @@
 <link rel="stylesheet" href="c17/fuentes.css?v=3">
 <link rel="stylesheet" href="c17/tokens.css?v=8">
 <link rel="stylesheet" href="c17/piel.css?v=15">
-<link rel="stylesheet" href="partidas.css?v=5">
+<link rel="stylesheet" href="partidas.css?v=6">
 <script src="c17/piel.js?v=9" defer></script>
 <script src="c17/fondos.js?v=5"></script>
 </head>
@@ -52,9 +52,9 @@
       <button type="button" data-f="ver" aria-pressed="true">Por ver</button><button type="button" data-f="todas" aria-pressed="false">Todas</button>
     </div>
     <div class="pt-filtro" id="pt-orden" role="group" aria-label="Ordenar favoritas" hidden>
-      <button type="button" data-o="anio" aria-pressed="true">Por año</button><button type="button" data-o="apertura" aria-pressed="false">Por apertura</button>
+      <button type="button" data-o="anio" aria-pressed="true">Por año</button><button type="button" data-o="apertura" aria-pressed="false">Por apertura</button><button type="button" data-o="defensa" aria-pressed="false">Por defensa</button>
     </div>
-    <label class="pt-buscar" id="pt-buscar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.800" cy="10.800" r="6.300"/><path d="M15.500 15.500L20 20"/></svg><input id="pt-busca" type="search" placeholder="Jugador, apertura o año" aria-label="Buscar en favoritas" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></label>
+    <label class="pt-buscar" id="pt-buscar" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.800" cy="10.800" r="6.300"/><path d="M15.500 15.500L20 20"/></svg><input id="pt-busca" type="search" placeholder="Jugador, apertura, defensa o año" aria-label="Buscar en favoritas" autocomplete="off" autocorrect="off" spellcheck="false" enterkeyhint="search"></label>
   </div>
   <div class="pt-rejilla" id="pt-rejilla"></div>
 </main>
@@ -118,8 +118,8 @@
 <script src="pc-tablero.js?v=4"></script>
 <script src="pc-motor.js?v=1"></script>
 <script src="aa-datos.js?v=20261224-favoritas"></script>
-<script src="partidas-datos.js?v=2"></script>
-<script src="partidas.js?v=5"></script>
+<script src="partidas-datos.js?v=3"></script>
+<script src="partidas.js?v=6"></script>
 <script src="pc-sistema.js?v=2"></script>
 <script>partidasListas();</script>
 </body>
