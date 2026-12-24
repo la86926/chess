@@ -16,26 +16,31 @@ with sync_playwright() as p:
     g.goto('http://localhost:8765/index.html?metodo=5&apertura=caro-kann');g.wait_for_timeout(2500);f=marco()
     ok(f.inner_text('#pt-total')=='Defensa Caro-Kann','enlace directo a una defensa')
     ok(f.evaluate("state.orient")=='b','la defensa se ve del lado de las negras')
-    ok(f.locator('.ap-mano').count()==1,'la mano enseña el botón ▶ la primera vez')
-    f.click('#b-play');g.wait_for_timeout(4200)
+    ok(f.locator('.ap-fila .ap-mano').count()==1,'la mano enseña a tocar un apartado')
+    ok(f.is_visible('#ap-indice') and not f.is_visible('.board') and f.locator('.ap-fila').count()==11,'primero se ve el índice de apartados, sin tablero')
+    f.click('.ap-fila >> nth=0');ok(f.is_visible('.board') and not f.is_visible('#ap-indice'),'al tocar uno se abre el tablero, sin el índice')
+    ok(f.locator('#b-play .ap-mano').count()==1,'y la mano enseña ▶')
+    f.click('#b-play');g.wait_for_timeout(3500)
     ok(f.locator('.ap-mano').count()==0,'la mano se va al tocar')
     ok(f.evaluate("state.game.history().length")>=1 and f.evaluate("document.querySelector('#b-play').classList.contains('on')"),'▶ avanza solo')
     f.click('#b-play');ok(not f.evaluate("document.querySelector('#b-play').classList.contains('on')"),'▶ se detiene')
+    f.click('#ap-ver');ok(f.is_visible('#ap-indice') and not f.is_visible('.board'),'«Apartados» vuelve al índice')
     # recorrido completo de las 30, paso a paso
     r=f.evaluate("""async()=>{
       const malos=[];let pasos=0;soundOn=false;
       for(const a of APERTURAS){
-        apAbrir(a.id);let seguro=0;
-        while(!document.getElementById('b-sig').disabled&&seguro++<400){
-          document.getElementById('b-sig').click();pasos++;
-          const t=document.getElementById('ap-dicho').textContent.trim();
-          if(!t||/undefined|null|NaN/.test(t))malos.push(a.id+': '+t);
-          if(pasos%25===0)await new Promise(r=>setTimeout(r,0));
+        const sig=document.getElementById('b-sig');
+        for(const p of ['m','o','f','c','x','k'].concat(a.l.map((l,i)=>['l',i]))){
+          apAbrir(a.id,p[0],p[1]);const rot=()=>document.getElementById('ap-rotulo').textContent,r0=rot();let s=0;
+          while(!sig.disabled&&s++<60){sig.click();pasos++;
+            const t=document.getElementById('ap-dicho').textContent.trim();
+            if(!t||/undefined|null|NaN/.test(t))malos.push(a.id+': '+t);
+            if(rot()!==r0)malos.push(a.id+' '+p+' cambió de apartado');}
+          sig.click();if(rot()!==r0)malos.push(a.id+' '+p+' se pasó');
+          if(!/^Fin/.test((document.querySelector('.ap-cab-t strong')||{}).textContent))malos.push(a.id+' '+p+' no avisa el final');
+          if(p[0]==='l'&&state.game.history().join(' ')!==a.l[p[1]][1])malos.push(a.id+' línea '+p[1]);
+          await new Promise(r=>setTimeout(r,0));
         }
-        for(let i=0;i<a.l.length;i++){apAbrir(a.id,'l',i);let s=0;
-          while(!document.getElementById('b-sig').disabled&&s++<60){document.getElementById('b-sig').click();pasos++;}
-          if(state.game.history().join(' ')!==a.l[i][1])malos.push(a.id+' línea '+i);
-          if(!document.querySelector('.ap-fin button'))malos.push(a.id+' línea '+i+' sin final');}
         const e=JSON.parse(localStorage.getItem('aa_aperturas_v1')||'{}').items||{};
         if(!e[a.id]||!e[a.id].s)malos.push(a.id+' no quedó estudiada');
       }
@@ -47,36 +52,32 @@ with sync_playwright() as p:
         const q=(a[c][i][1]||'').split(/\\s+/).filter(Boolean).length,h=document.querySelectorAll('.ap-dibujo g,.ap-casilla').length;n+=h;if(h!==q)m.push(a.id+c+i+' '+h+'/'+q);if(a.id>'d')break;}if(a.id>'d')break;}
       return {m,n};}""")
     ok(not r['m'],f"cada señal se dibuja ({r['n']}) {r['m'][:5]}")
-    # volver atrás entre capítulos
-    f.evaluate("apAbrir('italiana','o')");f.click('#b-ant');g.wait_for_timeout(200)
-    ok(f.get_attribute('.ap-caps [aria-pressed=true]','data-c')=='m' and f.evaluate("state.game.history().length")==12,'«anterior» vuelve al final del capítulo previo')
     # jugada brillante y mate
     f.evaluate("apAbrir('italiana','k')");f.click('#b-sig');g.wait_for_timeout(700)
     ok(f.locator('.pt-escena').count()==1,'«!!» enciende la animación brillante');g.wait_for_timeout(2300);ok(f.locator('.pt-clave').count()==1,'queda el sello «!!»')
     f.evaluate("apIr(5)");ok(f.evaluate("state.game.in_checkmate()") and f.locator('.mate-badge').count()==1,'el truco termina en mate')
-    # líneas
-    f.evaluate("apAbrir('italiana','l')");ok(f.locator('.ap-lineas button').count()==3,'apartado Líneas');f.click('.ap-lineas button >> nth=0')
-    f.evaluate("apIr(1)");ok(f.evaluate("state.game.history().slice(-1)[0]")=='b4','el Gambito Evans parte de donde se aparta')
-    TIRA="document.querySelector('.ap-tira [aria-pressed=true]').textContent"
-    ok(f.evaluate(TIRA)=='1Gambito Evans' and f.locator('.ap-tira button').count()==3,'la tira dice en qué línea estás y cuáles hay')
-    ok('Línea 1 de 3' in f.inner_text('#ap-dicho'),'y la explicación también: Línea 1 de 3')
-    f.evaluate("document.querySelector('#b-play').click()");g.wait_for_timeout(14500)
-    ok(f.evaluate(TIRA).endswith('Gambito Evans') and f.is_disabled('#b-sig') and not f.evaluate("document.querySelector('#b-play').classList.contains('on')"),'▶ se detiene al terminar la línea, sin saltar a otra')
-    ok(f.inner_text('.ap-fin button')=='Siguiente línea: Giuoco Piano clásico','al final ofrece la siguiente por su nombre');f.click('.ap-fin button')
-    ok(f.evaluate(TIRA)=='2Giuoco Piano clásico','y al tocarla se abre')
-    f.click('[data-ir=proxima]');ok(f.evaluate(TIRA)=='3Defensa Húngara' and f.inner_text('#ap-nombre')=='Apertura Italiana','«Siguiente» cambia de línea, no de apertura')
-    ok(f.is_disabled('[data-ir=proxima]'),'en la última línea no salta a otra apertura');f.click('.ap-tira button >> nth=0');ok(f.evaluate(TIRA).endswith('Gambito Evans'),'la tira cambia de línea con un toque')
-    ok(g.evaluate("PC_ANDROID_BACK()") is True and f.locator('.ap-lineas').count()==1,'Atrás de Android vuelve a la lista de líneas')
-    f.evaluate("apAbrir('italiana')");ok(f.inner_text('[data-ir=proxima] b')=='Española','fuera de Líneas, «Siguiente» dice qué apertura viene')
+    # apartados y líneas: nada cambia solo
+    R="document.getElementById('ap-rotulo').textContent"
+    f.evaluate("apAbrir('italiana')");ok([x.inner_text() for x in f.locator('#ap-indice h3').all()]==['La base','Error y truco','Otras líneas'],'el índice tiene tres grupos')
+    f.click('.ap-fila:has-text("Gambito Evans")');ok(f.evaluate(R)=='Línea 1 de 3Gambito Evans','sobre el tablero dice qué línea es y cuántas hay')
+    f.click('#b-play');g.wait_for_timeout(15000)
+    ok(f.evaluate(R).endswith('Gambito Evans') and f.is_disabled('#b-sig') and not f.evaluate("document.querySelector('#b-play').classList.contains('on')"),'▶ se detiene al terminar y › queda apagado')
+    ok(f.inner_text('.ap-cab-t strong')=='Fin de la línea','avisa «Fin de la línea»')
+    g.keyboard.press('ArrowRight');f.evaluate("document.querySelector('.board').focus?.()");ok(f.evaluate(R).endswith('Gambito Evans'),'las teclas tampoco se pasan')
+    f.click('[data-f=otra]');ok(f.is_disabled('#b-ant') and not f.is_disabled('#b-sig'),'«Repetir» vuelve al inicio de la misma línea')
+    f.evaluate("apIr(document.querySelectorAll('#ap-pasos i').length-1)");f.click('[data-f=sigue]');ok(f.evaluate(R)=='Línea 2 de 3Giuoco Piano clásico','la siguiente se abre solo al tocarla')
+    ok(g.evaluate("PC_ANDROID_BACK()") is True and f.is_visible('#ap-indice'),'Atrás de Android vuelve al índice')
+    ok(f.locator('.ap-fila:has-text("Gambito Evans") .hecho').count()==1,'y lo terminado lleva un visto')
+    f.click('[data-ir=proxima]');ok(f.inner_text('#ap-hero h2')=='Apertura Española','abajo del índice se pasa a otra apertura')
     # motor y variante propia
-    f.evaluate("apAbrir('italiana')");f.evaluate("apIr(5)");f.evaluate("document.querySelector('#b-motor').click()");g.wait_for_timeout(3500)
+    f.evaluate("apAbrir('italiana','m')");f.evaluate("apIr(5)");f.evaluate("document.querySelector('#b-motor').click()");g.wait_for_timeout(3500)
     ok(any(ch.isdigit() for ch in f.inner_text('#eng-eval')),'Stockfish evalúa: '+f.inner_text('#eng-eval'))
     f.evaluate("tryMove('f8','e7')");ok('Tu variante' in f.inner_text('#pt-var'),'se puede probar otra jugada');f.click('#b-volver')
-    ok(f.evaluate("state.game.history().length")==5,'«Volver a la lección»')
+    ok(f.evaluate("state.game.history().length")==5,'«Volver al apartado»')
     f.evaluate("tryMove('f8','c5')");ok(f.locator('#pt-var small').count()==0 and f.evaluate("state.game.history().length")==6,'la jugada de la lección avanza la lección')
     f.evaluate("document.querySelector('#b-motor').click()")
     # favoritas
-    f.click('#pt-guardar');ok(f.inner_text('#pt-guardar span')=='Guardada','se guarda en favoritas')
+    f.click('#ap-ver');f.click('#pt-guardar');ok(f.inner_text('#pt-guardar span')=='Guardada','se guarda en favoritas')
     f.click('#pt-atras');f.evaluate("document.querySelector('.tab[data-v=f]').click()");ok(f.locator('.pt-item').count()==1,'aparece en Favoritas')
     f.fill('#pt-busca','italian');ok(f.locator('.pt-item').count()==1,'el buscador encuentra');f.fill('#pt-busca','zzz');ok('Ninguna' in f.inner_text('#pt-rejilla'),'y avisa si no hay')
     g.reload();g.wait_for_timeout(1800);f=marco();f.evaluate("document.querySelector('.tab[data-v=f]').click()");ok(f.locator('.pt-item').count()==1,'sigue tras recargar')
@@ -86,11 +87,11 @@ with sync_playwright() as p:
     for v in 'wbef':
         f.evaluate(f"document.querySelector('.tab[data-v={v}]').click()");n=f.locator('.pt-carta .fig svg').count();alto=f.evaluate("Math.max(...[...document.querySelectorAll('.pt-carta')].map(e=>e.offsetHeight))")
         ok(f.evaluate(GRANDES)==0 and alto<190,f'pestaña {v}: {n} piezas en el texto con buen tamaño, tarjeta más alta {alto}px')
-    f.evaluate("apAbrir('italiana')");f.evaluate("apIr(5)");ok(f.locator('.ap-san .fig svg').count()==1 and f.evaluate(GRANDES)==0,'y en la explicación también');f.click('#pt-atras')
+    f.evaluate("apAbrir('italiana','m')");f.evaluate("apIr(5)");ok(f.locator('.ap-san .fig svg').count()==1 and f.evaluate(GRANDES)==0,'y en la explicación también');f.click('#pt-atras');f.click('#pt-atras')
     # tamaños: nada se sale y los controles se ven
     for w,h in [(320,568),(390,844),(844,390),(768,1024),(1280,800),(1920,1080)]:
         g.set_viewport_size({'width':w,'height':h})
-        for q in ["apAbrir('india-de-dama')","apAbrir('gambito-de-dama','l')","apAbrir('caro-kann','l',1)"]:
+        for q in ["apAbrir('india-de-dama','l',1)","apAbrir('caro-kann')"]:
             f.evaluate(q);g.wait_for_timeout(250)
             s=f.evaluate("document.documentElement.scrollWidth-innerWidth");t=f.evaluate("(()=>{const r=document.querySelector('#board').getBoundingClientRect();return Math.abs(r.width-r.height)})()")
             if s>0 or t>1: ok(False,f'{w}×{h}: se sale {s}px, tablero {t}')
