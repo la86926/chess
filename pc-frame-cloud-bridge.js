@@ -14,17 +14,6 @@
     try{var raw=localStorage.getItem(key);return raw?JSON.parse(raw):null;}catch(e){return null;}
   }
 
-  function cargarTableroFlotanteExplicacion(){
-    if(isL2)return; /* PC2 ya lleva su tablero en la explicación */
-    try{
-      if(document.getElementById('pc-floating-explain-board-script'))return;
-      var script=document.createElement('script');
-      script.id='pc-floating-explain-board-script';
-      script.src=new URL('pc-floating-explain-board.js',location.href).href+'?v=20260904-2';
-      document.head.appendChild(script);
-    }catch(e){}
-  }
-
   function corregirBotonFlechas(){
     try{
       var boton=document.getElementById('b-anotar');
@@ -150,7 +139,6 @@
       if(typeof aplicarBanner==='function') aplicarBanner(bannerOculto);
     }catch(e){}
     corregirBotonFlechas();
-    cargarTableroFlotanteExplicacion();
   }
 
   function dispatchStorage(keys){
@@ -208,7 +196,7 @@
     pageState:pageState
   });
 
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){corregirBotonFlechas();cargarTableroFlotanteExplicacion();},{once:true});
-  else {corregirBotonFlechas();cargarTableroFlotanteExplicacion();}
-  window.addEventListener('load',function(){corregirBotonFlechas();cargarTableroFlotanteExplicacion();},{once:true});
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){corregirBotonFlechas();},{once:true});
+  else {corregirBotonFlechas();}
+  window.addEventListener('load',function(){corregirBotonFlechas();},{once:true});
 })();

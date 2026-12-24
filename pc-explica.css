@@ -1,4 +1,4 @@
-/* Chess de L · Explicación de PC2 (pc2-explica.js) */
+/* Chess de L · Explicación de PC1 y PC2 (pc-explica.js) */
 #explain-modal .workspace-shell{width:min(1040px,100%)}
 #explain-modal .workspace-topbar{align-items:center;padding:.75rem 1.1rem .8rem;border-bottom:0!important}
 #explain-modal .workspace-topbar h2{font-size:clamp(1.22rem,5.300vw,1.75rem)!important;letter-spacing:-.03em!important;line-height:1.12!important;min-height:1.12em;text-wrap:balance}

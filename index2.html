@@ -59,7 +59,7 @@
 .pc-io-help{margin:.7rem 0 0;color:var(--muted2);font-size:.73rem;line-height:1.45}
 </style>
 
-<link rel="stylesheet" href="pc2-explica.css?v=1">
+<link rel="stylesheet" href="pc-explica.css?v=1">
 <link rel="stylesheet" href="c17/fuentes.css?v=3">
 <link rel="stylesheet" href="c17/tokens.css?v=9">
 <link rel="stylesheet" href="c17/piel.css?v=16">
@@ -1188,10 +1188,10 @@ $('error-list').onclick=e=>{const b=e.target.closest('[data-error-n]');if(b)irDe
 $('b-goal-minus').onclick=()=>{trainingGoal=Math.max(5,trainingGoal-5);localStorage.setItem('wp2_daily_goal',trainingGoal);renderPlanEntrenamiento();};
 $('b-goal-plus').onclick=()=>{trainingGoal=Math.min(50,trainingGoal+5);localStorage.setItem('wp2_daily_goal',trainingGoal);renderPlanEntrenamiento();};
 
-/* Explicación: ver pc2-explica.js */
+/* Explicación: ver pc-explica.js */
 let explainHistoryActive=false;
 function abrirExplicacion(){
-  PC2_EXPLICA.abrir(curr());
+  PC_EXPLICA.abrir(curr());
   abrirWorkspace('explain-modal');
   if(!explainHistoryActive){
     history.pushState(Object.assign({},history.state||{},{wp2ExplainOpen:true}),'',location.href);
@@ -1201,7 +1201,7 @@ function abrirExplicacion(){
 function cerrarExplicacion(desdeAtras=false){
   const modal=$('explain-modal');
   if(!modal||!modal.classList.contains('open'))return;
-  cerrarWorkspace('explain-modal');PC2_EXPLICA.cerrar();
+  cerrarWorkspace('explain-modal');PC_EXPLICA.cerrar();
   if(explainHistoryActive){
     explainHistoryActive=false;
     if(!desdeAtras)history.back();
@@ -1421,7 +1421,8 @@ $('b-engine').onclick=()=>{
 };
 </script>
 
-<script src="pc2-explica.js?v=1"></script>
+<script>window.PC_EXPLICA_TEXTOS="pc2-explica-datos.js?v=2";</script>
+<script src="pc-explica.js?v=1"></script>
 <script src="pc-sistema.js?v=2"></script>
 
 <script src="pc-compartir.js?v=3"></script>

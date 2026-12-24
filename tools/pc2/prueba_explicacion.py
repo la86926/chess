@@ -14,9 +14,9 @@ with sync_playwright() as p:
       const f=[],esperado=(us,fen)=>{const h=new Chess(fen);us.forEach(u=>h.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'}));return h;};
       const visto=()=>[...document.querySelectorAll('.xp-pc:not(.fuera)')].map(e=>e.style.left+e.style.top).sort().join();
       const toca=n=>{let h=[];n.board().forEach((r,y)=>r.forEach((q,x)=>{if(q)h.push([x,y]);}));return h;};
-      const D=PC2_EXPLICA_DATOS,ev=(s)=>document.querySelector(s);
+      const D=PC_EXPLICA_DATOS,ev=(s)=>document.querySelector(s);
       for(const p of PC_EJERCICIOS){
-        const d=D[p.n];PC2_EXPLICA.abrir(p);
+        const d=D[p.n];PC_EXPLICA.abrir(p);
         for(const v of d.a?['posicion','jugada','otra']:['posicion','jugada']){
           ev('#xp-tabs [data-v='+v+']').click();
           const us=v==='posicion'?[]:v==='jugada'?(d.l||p.u):d.a[0];
@@ -30,14 +30,14 @@ with sync_playwright() as p:
       }
       return f;}""")
     r=[x for x in r if 'sin casillas' not in x] ; ok(not r,'las 1000: tablero, jugadas y texto correctos '+str(r[:8]))
-    g.evaluate("PC2_EXPLICA.abrir(PC_EJERCICIOS[6])");g.click('#xp-tabs [data-v=jugada]');g.wait_for_timeout(500)
+    g.evaluate("PC_EXPLICA.abrir(PC_EJERCICIOS[6])");g.click('#xp-tabs [data-v=jugada]');g.wait_for_timeout(500)
     y=lambda:g.evaluate("[document.getElementById('xp-sig').getBoundingClientRect().top,document.getElementById('xp-ant').getBoundingClientRect().top]")
     a=y();[g.click('#xp-sig') for _ in range(8)];ok(a==y(),'los botones no se mueven al avanzar')
     g.click('#xp-tabs [data-v=posicion]');ok(g.is_disabled('#xp-sig'),'en «Posición» las flechas quedan apagadas')
     g.click('#xp-texto b[data-t]');ok(g.evaluate("!!document.querySelector('.xp-pulso')"),'tocar una casilla del texto la ilumina')
     ok(g.evaluate("document.querySelector('#explain-modal .workspace-shell').scrollWidth<=document.querySelector('#explain-modal .workspace-shell').clientWidth+1"),'sin desbordes a lo ancho')
     ok(g.is_visible('#xp-video'),'botón de video donde hay video')
-    g.evaluate("PC2_EXPLICA.abrir(PC_EJERCICIOS[0])");ok(not g.is_visible('#xp-video'),'y oculto donde no hay')
+    g.evaluate("PC_EXPLICA.abrir(PC_EJERCICIOS[0])");ok(not g.is_visible('#xp-video'),'y oculto donde no hay')
     g.keyboard.press('ArrowRight');ok(g.evaluate("curr().n")==5,'las flechas del teclado no cambian de ejercicio')
     g.go_back();g.wait_for_timeout(300);ok(not g.is_visible('#explain-modal'),'Atrás cierra la explicación')
     ok(not er,'sin errores '+str(er[:3]))

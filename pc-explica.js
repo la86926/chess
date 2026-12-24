@@ -1,10 +1,11 @@
-/* Chess de L · Explicación de PC2: un tablero que se mueve y tres apartados.
+/* Chess de L · Explicación de PC1 y PC2: un tablero que se mueve y tres apartados.
      posicion  lo que hay que ver antes de jugar
      jugada    la solución, movida en el tablero, y cómo sigue
-     otra      la jugada que tienta y por qué es peor
-   Los textos están en pc2-explica-datos.js y se comprueban con tools/pc2/validar.py.
+     otra      PC2: la jugada que tienta y por qué es peor; PC1: la otra defensa del rival y cómo se responde
+   Los textos están en pc1-explica-datos.js y pc2-explica-datos.js; se comprueban con tools/pc1/validar.py y tools/pc2/validar.py.
+   Cada página dice cuál usa en window.PC_EXPLICA_TEXTOS.
    En los textos, una casilla (d5) se ilumina en el tablero y una jugada de pieza (Cd5) dibuja su flecha. */
-window.PC2_EXPLICA=(function(){
+window.PC_EXPLICA=(function(){
   'use strict';
   const $=id=>document.getElementById(id),CALMA=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
   const ES={K:'R',Q:'D',R:'T',B:'A',N:'C'},EN={R:'K',D:'Q',T:'R',A:'B',C:'N'};
@@ -17,8 +18,8 @@ window.PC2_EXPLICA=(function(){
   function cargar(cuando){
     if(datos){cuando();return;}
     espera.push(cuando);if(espera.length>1)return;
-    const s=document.createElement('script');s.src='pc2-explica-datos.js?v=1';
-    s.onload=()=>{datos=window.PC2_EXPLICA_DATOS||{};espera.splice(0).forEach(f=>f());};
+    const s=document.createElement('script');s.src=window.PC_EXPLICA_TEXTOS;
+    s.onload=()=>{datos=window.PC_EXPLICA_DATOS||{};espera.splice(0).forEach(f=>f());};
     s.onerror=()=>{s.remove();espera=[];$('xp-texto').innerHTML='<p>No se pudo cargar la explicación. Revisa tu conexión y vuelve a abrirla.</p>';};
     document.head.appendChild(s);
   }
@@ -101,6 +102,7 @@ window.PC2_EXPLICA=(function(){
   function texto(){
     if(vista==='posicion')return d.p;
     if(vista==='otra')return d.a[1];
+    if(d.k)return d.k[Math.max(0,paso-1)]||'';   /* PC1: una frase por jugada */
     return paso<2?d.j:(d.s||d.j);
   }
   function pintar(anima){
@@ -123,9 +125,9 @@ window.PC2_EXPLICA=(function(){
   }
   function ver(v){
     if(v==='otra'&&!d.a)v='posicion';
-    vista=v;paso=0;linea=v==='jugada'?jugadas(d.l||p.u):v==='otra'?jugadas(d.a[0]):[];
+    vista=v;paso=v==='otra'&&d.a[2]?1:0;linea=v==='jugada'?jugadas(d.l||p.u):v==='otra'?jugadas(d.a[0]):[];
     pintar(false);
-    if(v!=='posicion')reloj=setTimeout(()=>ir(1,true),CALMA.matches?0:420);
+    if(v!=='posicion')reloj=setTimeout(()=>ir(paso+1,true),CALMA.matches?0:420);
   }
   function ir(n,suena){
     n=Math.max(0,Math.min(linea.length,n));if(n===paso)return;
@@ -142,7 +144,7 @@ window.PC2_EXPLICA=(function(){
       $('explain-title').textContent=d.t;$('explain-subtitle').textContent=d.g||'';
       $('xp-video').hidden=!d.y;
       const o=document.querySelector('#xp-tabs [data-v="otra"]');o.hidden=!d.a;
-      if(d.a){const m=jugadas(d.a[0])[0];o.textContent='¿Y si '+(m?san(m.m.san):'…')+'?';}
+      if(d.a){const m=jugadas(d.a[0])[d.a[2]||0];o.textContent='¿Y si '+(m?san(m.m.san):'…')+'?';}
       ver('posicion');
     });
   }

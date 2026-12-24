@@ -6,7 +6,7 @@
 <link rel="preload" href="pc-diseno.css?v=1" as="style">
 <link rel="preload" href="pc-ajedrez.js?v=1" as="script">
 <link rel="preload" href="pc-tablero.js?v=4" as="script">
-<link rel="preload" href="pc-tactica.js?v=4" as="script">
+<link rel="preload" href="pc-tactica.js?v=5" as="script">
 <link rel="preload" href="pc-sistema.js?v=2" as="script">
 <!-- la piel se pide desde el principio, en paralelo con la página -->
 <link rel="preload" href="c17/tokens.css?v=9" as="style">
@@ -32,6 +32,7 @@
 <link rel="stylesheet" href="pc-tactica.css?v=1">
 <link rel="stylesheet" href="pc-diseno.css?v=1">
 
+<link rel="stylesheet" href="pc-explica.css?v=1">
 <link rel="stylesheet" href="c17/fuentes.css?v=3">
 <link rel="stylesheet" href="c17/tokens.css?v=9">
 <link rel="stylesheet" href="c17/piel.css?v=16">
@@ -389,60 +390,27 @@
   </section>
 </div>
 
-<div id="explain-modal" class="workspace-bg explanation-bg" aria-hidden="true" data-theme-mode="system" data-resolved-theme="light">
+<div id="explain-modal" class="workspace-bg explanation-bg" aria-hidden="true">
   <article class="workspace-shell explanation-shell" role="dialog" aria-modal="true" aria-labelledby="explain-title">
     <header class="workspace-topbar explanation-topbar">
       <div>
-        <span class="workspace-eyebrow" id="explain-kicker">ANÁLISIS TÁCTICO</span>
-        <h2 id="explain-title">Por qué funciona la combinación</h2>
-        <p id="explain-subtitle">Lectura local de la posición y de la línea principal.</p>
+        <span class="workspace-eyebrow" id="explain-kicker"></span>
+        <h2 id="explain-title"></h2>
+        <p id="explain-subtitle"></p>
       </div>
       <div class="explanation-topbar-actions">
-        <div class="pc-modo pc-modo-mini" role="group" aria-label="Apariencia"><button type="button" data-modo="claro" aria-pressed="false" title="Claro" aria-label="Apariencia: Claro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.1"/><path d="M12 3.2v2.1M12 18.7v2.1M3.2 12h2.1M18.7 12h2.1M5.9 5.9l1.5 1.5M16.6 16.6l1.5 1.5M18.1 5.9l-1.5 1.5M7.4 16.6l-1.5 1.5"/></svg></button><button type="button" data-modo="oscuro" aria-pressed="false" title="Oscuro" aria-label="Apariencia: Oscuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 13.1A8.3 8.3 0 1 1 11 3.2a6.6 6.6 0 0 0 9.8 9.9z"/></svg></button><button type="button" data-modo="sistema" aria-pressed="false" title="Como el sistema" aria-label="Apariencia: Como el sistema"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="4.8" width="17.6" height="11.6" rx="1.7"/><path d="M8.6 19.6h6.8"/></svg></button></div>
-        <div class="explain-theme-switch" id="explain-theme-switch" role="group" aria-label="Apariencia de la explicación">
-          <button type="button" data-explain-theme="light">Claro</button>
-          <button type="button" data-explain-theme="dark">Oscuro</button>
-          <button type="button" data-explain-theme="system">Sistema</button>
-        </div>
+        <button id="xp-video" type="button" aria-label="Ver la partida en video" title="Video" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.8" y="5.500" width="18.4" height="13" rx="4"/><path d="M10.4 9.300v5.400l4.600-2.700z" fill="currentColor"/></svg></button>
         <button class="workspace-close" id="b-explain-close" type="button" aria-label="Cerrar explicación">✕</button>
       </div>
     </header>
-
-    <main class="explanation-content">
-      <section class="explanation-hero">
-        <div class="move-orb"><span>Jugada clave</span><strong id="explain-move">—</strong></div>
-        <div class="explanation-lead">
-          <div class="explain-chips" id="explain-chips"></div>
-          <h3 id="explain-objective">Idea principal</h3>
-          <p id="explain-summary">La explicación aparecerá aquí.</p>
-        </div>
-      </section>
-
-      <section class="explain-section snapshot-section">
-        <div class="snapshot-board-wrap">
-          <div class="explain-board" id="explain-board" role="img" aria-label="Posición inicial del ejercicio"></div>
-        </div>
-        <div class="snapshot-copy">
-          <span class="workspace-eyebrow">POSICIÓN ORIGINAL</span>
-          <h3>El tablero antes de realizar la jugada</h3>
-          <div class="snapshot-meta" id="explain-board-meta"></div>
-          <p class="snapshot-fen" id="explain-fen"></p>
-        </div>
-      </section>
-
-      <section class="explain-grid" id="explain-grid"></section>
-
-      <section class="explain-section">
-        <div class="section-heading compact"><div><span class="workspace-eyebrow">SECUENCIA</span><h3>Línea del ejercicio</h3></div></div>
-        <div class="line-flow" id="explain-line"></div>
-      </section>
-
-      <section class="explain-section source-section">
-        <div class="section-heading compact"><div><span class="workspace-eyebrow">MATERIAL ORIGINAL</span><h3>Variantes incluidas en el ejercicio</h3></div></div>
-        <p id="explain-source"></p>
-      </section>
-
-      <p class="local-note">Esta explicación se construye dentro del navegador mediante reglas de ajedrez, el FEN y la línea principal. No envía información a Internet ni utiliza inteligencia artificial.</p>
+    <main class="xp">
+      <div id="xp-cine" hidden></div>
+      <div class="xp-tablero"><div class="explain-board" id="explain-board" role="img" aria-label="Tablero de la explicación"></div></div>
+      <div class="xp-panel">
+        <div id="xp-tabs" role="tablist" aria-label="Apartados"><button type="button" role="tab" data-v="posicion">Posición</button><button type="button" role="tab" data-v="jugada">Jugada</button><button type="button" role="tab" data-v="otra"></button></div>
+        <div class="xp-mando"><button type="button" id="xp-ant" aria-label="Jugada anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div id="xp-linea"></div><button type="button" id="xp-sig" aria-label="Jugada siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+        <div id="xp-texto" aria-live="polite"></div>
+      </div>
     </main>
   </article>
 </div>
@@ -458,7 +426,9 @@
 <script src="pc-tablero.js?v=4"></script>
 <script src="pc-motor.js?v=1"></script>
 <script src="pc1-ejercicios.js?v=4"></script>
-<script src="pc-tactica.js?v=4"></script>
+<script>window.PC_EXPLICA_TEXTOS="pc1-explica-datos.js?v=1";</script>
+<script src="pc-tactica.js?v=5"></script>
+<script src="pc-explica.js?v=1"></script>
 
 <script src="pc-sistema.js?v=2"></script>
 
@@ -470,7 +440,6 @@ window.pcComentariosListos=function(){
   try{
     var p=curr();
     if(p&&$('ref-vs').textContent===p.w+' vs '+p.b)$('ref-full').textContent=(p.full||'').trim()||'(sin texto de explicación)';
-    var m=$('explain-modal');if(m&&m.classList.contains('open'))exRender();
   }catch(e){}
 };
 (function(){

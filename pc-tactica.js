@@ -1167,13 +1167,14 @@ function exCerrarWorkspace(id){const fondo=$(id);if(!fondo)return;fondo.classLis
 let exThemeMode=localStorage.getItem(PC_CLAVE+'explain_theme')||'system';
 const exMedia=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
 function exAplicarTema(mode=exThemeMode){exThemeMode=['light','dark','system'].includes(mode)?mode:'system';const resolved=exThemeMode==='system'?(exMedia&&exMedia.matches?'dark':'light'):exThemeMode;const modal=$('explain-modal');if(!modal)return;modal.dataset.themeMode=exThemeMode;modal.dataset.resolvedTheme=resolved;modal.querySelectorAll('[data-explain-theme]').forEach(b=>{const active=b.dataset.explainTheme===exThemeMode;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active?'true':'false');});}
-$('explain-theme-switch').onclick=e=>{const b=e.target.closest('[data-explain-theme]');if(!b)return;exThemeMode=b.dataset.explainTheme;localStorage.setItem(PC_CLAVE+'explain_theme',exThemeMode);exAplicarTema();};
+if($('explain-theme-switch'))$('explain-theme-switch').onclick=e=>{const b=e.target.closest('[data-explain-theme]');if(!b)return;exThemeMode=b.dataset.explainTheme;localStorage.setItem(PC_CLAVE+'explain_theme',exThemeMode);exAplicarTema();};
 if(exMedia){const f=()=>{if(exThemeMode==='system')exAplicarTema();};if(exMedia.addEventListener)exMedia.addEventListener('change',f);else if(exMedia.addListener)exMedia.addListener(f);}
 exAplicarTema();
 
 let exHistoryActive=false;
-function exAbrirExplicacion(){exRender();exAplicarTema();exAbrirWorkspace('explain-modal');if(!exHistoryActive){history.pushState(Object.assign({},history.state||{},{wpExplainOpen:true}),'',location.href);exHistoryActive=true;}}
-function exCerrarExplicacion(desdeAtras=false){const modal=$('explain-modal');if(!modal||!modal.classList.contains('open'))return;exCerrarWorkspace('explain-modal');if(exHistoryActive){exHistoryActive=false;if(!desdeAtras)history.back();}}
+/* PC1 usa el visor común (pc-explica.js); Aprende, el resumen de aquí arriba */
+function exAbrirExplicacion(){if(window.PC_EXPLICA)PC_EXPLICA.abrir(curr());else exRender();exAplicarTema();exAbrirWorkspace('explain-modal');if(!exHistoryActive){history.pushState(Object.assign({},history.state||{},{wpExplainOpen:true}),'',location.href);exHistoryActive=true;}}
+function exCerrarExplicacion(desdeAtras=false){const modal=$('explain-modal');if(!modal||!modal.classList.contains('open'))return;exCerrarWorkspace('explain-modal');if(window.PC_EXPLICA)PC_EXPLICA.cerrar();if(exHistoryActive){exHistoryActive=false;if(!desdeAtras)history.back();}}
 $('b-explain').onclick=exAbrirExplicacion;
 $('b-explain-close').onclick=()=>exCerrarExplicacion(false);
 $('explain-modal').addEventListener('click',e=>{if(e.target.id==='explain-modal')exCerrarExplicacion(false);});

@@ -347,6 +347,6 @@ def main():
         if f: h.update(f)
         S[n]=h
     t=json.dumps(S,ensure_ascii=False,separators=(',',':')).replace('\\','\\\\').replace("'","\\'")
-    open(os.path.join(RAIZ,'pc2-explica-datos.js'),'w',encoding='utf8').write("/* Explicaciones de PC2 (ver pc2-explica.js). Lo genera tools/pc2/generar.py: los textos se escriben en tools/pc2/textos/.\n   t título · p posición · j jugada · s cómo sigue · a [jugadas, texto] de la otra jugada · v ventaja de cada una en centipeones\n   l línea alargada con Stockfish · g partida · y videos */\nwindow.PC2_EXPLICA_DATOS=JSON.parse('"+t+"');\n")
+    open(os.path.join(RAIZ,'pc2-explica-datos.js'),'w',encoding='utf8').write("/* Explicaciones de PC2 (ver pc2-explica.js). Lo genera tools/pc2/generar.py: los textos se escriben en tools/pc2/textos/.\n   t título · p posición · j jugada · s cómo sigue · a [jugadas, texto] de la otra jugada · v ventaja de cada una en centipeones\n   l línea alargada con Stockfish · g partida · y videos */\nwindow.PC_EXPLICA_DATOS=JSON.parse('"+t+"');\n")
     print(len(S),'explicaciones;',len([n for n in S if n in M]),'a mano; faltan',falta[:20],len(falta))
 if __name__=='__main__': main()
