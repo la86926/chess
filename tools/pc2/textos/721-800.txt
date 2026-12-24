@@ -78,7 +78,7 @@ j La echas y abres la columna e. Tu alfil va a d4 y tu dama a e1.
 p Las negras quieren tomar en e4 y sacar c8. El caballo de a5 está lejos.
 j El caballo mira a h5 y f5. Si toman, tu alfil retoma en e4 y ataca h7.
 #747 Cambiar el alfil de b2
-p El caballo de e5 ataca d7 y g6. Tu alfil de g7 y el de b2 están frente a frente.
+p El caballo de e5 ataca d7 y g6. Tu alfil de g7 y el de b2 están en la misma diagonal.
 j Destapas el cambio. Sin él, tus casillas negras quedan seguras y f5 firme.
 #748 Impedir e6
 p La dama de h5 está lejos de su rey. El caballo de a6 y el peón de b7 están expuestos.
@@ -100,7 +100,7 @@ j Lo mueves. Tus peones de c4 y d4 avanzan y sus piezas de d8 y e8 no tienen sit
 p Tu caballo de d5 está atacado por c4. Su rey de c1 y su dama están en la columna c.
 j La torre va a esa columna. Si toman, retomas y su dama no puede quedarse.
 #754 Un alfil en la casilla que nadie echa
-p El alfil de h4 clava a f6. La casilla c3 no la puede atacar ningún peón blanco.
+p El alfil de h4 presiona f6 y e7. La casilla c3 no la puede atacar ningún peón blanco.
 j Tu alfil pasa por b4 a c3. Ataca a d2 y a e1 y divide sus piezas.
 #755 Dejar b2 para salir ganando
 p Las negras quieren Af5 contra c2 y e4. Su torre de e8 mira a tu rey.

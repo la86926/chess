@@ -278,7 +278,7 @@ j Lo frenas. Si toman, abres la columna f para tu torre.
 p Las negras quieren g5 y f4. Tu alfil de e3 mira a c5 y h6.
 j Los paras. Si van a f6, tu alfil toma en h6.
 #971 No tomar en b5
-p Las damas se miran y las negras amenazan Cxe4. Tu alfil de c3 mira a g7.
+p La dama de b5 está cerca de tu rey y las negras amenazan Cxe4. Tu alfil de c3 mira a g7.
 j La tuya defiende e4 y ofrece el cambio. Con él, tus alfiles quedan mejor que el caballo.
 #972 Ofrecer el peón de e4
 p La dama de f5 está adelantada. Tu peón de d6 encierra a c8.

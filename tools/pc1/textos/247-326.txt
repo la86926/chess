@@ -3,7 +3,7 @@ p Tu dama de e6 llega a e1 y tu alfil de c5 mira a f2. El caballo de d1 es quien
 j Tomas en f2. Si el caballo retoma, De1+ clava todo y tu alfil come con ataque de mate.
 f Tu peón de f4 y tu dama encierran al rey.
 #248 El alfil cambia todo en la columna f
-p Tu torre de f8 y la de f1 se miran. El alfil de g4 está suelto y la dama de d1 lo cuida.
+p Tu torre de f8 mira a la de f1, tapada solo por el peón de f2. El alfil de g4 está suelto y la dama de d1 lo cuida.
 j Tomas en g3. Si el peón retoma, cambias torres y comes en g4.
 f Has ganado un peón.
 #249 La torre quita el alfil y deja a un caballo mandar
@@ -179,8 +179,8 @@ j Tu dama se salva con jaque. Al tapar la suya, tu torre rompe g7.
 p Tu dama de g6 y tu alfil de d2 miran a h6. Las torres se enfrentan en e1 y e8.
 j Te metes en e6. Si el alfil toma, tu peón retoma y abre la diagonal de d3 a h7.
 f Amenazas Axh6 y no hay manera de pararlo.
-#297 El peón de f2 está clavado
-p Tu alfil de c5 clava a f2 contra el rey. Tu dama de h6 y tu alfil de c8 miran a h3.
+#297 El peón de f2 quedará clavado
+p Tu alfil de c5 mira a f2 y g1. Tu dama de h6 y tu alfil de c8 miran a h3.
 j Tomas. Si el peón retoma, tu dama come con jaque y luego en g3.
 f El caballo de d3 también cae.
 #298 Una carrera de peones

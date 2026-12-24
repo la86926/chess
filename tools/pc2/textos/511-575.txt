@@ -14,7 +14,7 @@ j Bloqueas con el peón. Luego a5 y a4 echan a sus caballos y tu ataque llega an
 p El caballo de a5 está lejos y tu centro es sólido. El alfil de g7 es el que defiende al rey.
 j El peón va a h5 para abrir la columna. Tu alfil irá a h6 a cambiar a ese defensor.
 #516 Un peón por la diagonal larga
-p Las negras quieren tomar en d4 e igualar. El alfil de b7 y el tuyo de g2 están frente a frente.
+p Las negras quieren tomar en d4 e igualar. El alfil de b7 y el tuyo de g2 están en la misma diagonal, con tu caballo de f3 en medio.
 j Cierras su camino. Si toman, Ch4 destapa a tu alfil y f5 será para tu caballo.
 #517 Frenar f3 con espacio
 p Las blancas quieren f3 para controlar e4. Tu alfil de d6 y tu dama de e8 miran a su flanco de rey.
@@ -65,7 +65,7 @@ j Tu rey se pone a salvo. Si avanzan h4, el caballo tiene salida y tu f4 echará
 p Las negras quieren tomar en d4 y atacar c4. La dama de e7 está frente a tu torre de e1.
 j Atacas d6. Si toman en c5, tú recuperas en e5 y f4 echa a la dama.
 #533 Defender e7 con el rey
-p El alfil de g5 clava a tu caballo de f6 y las blancas amenazan tomar y seguir contra tu dama.
+p El alfil de g5 presiona a tu caballo de f6 y las blancas amenazan tomar en h7.
 j El rey sale de h7 y defiende al alfil. Aunque cojan ese peón, tus torres dominan las columnas c y e.
 #534 Atacar el peón de e4
 p El peón de e4 depende de f5. Tu caballo de g5 y tu alfil de g2 lo miran, y el rey negro sigue en e8.

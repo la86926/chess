@@ -23,7 +23,7 @@ j Vuelve para ir a c6. Desde allí ataca a5 y d4 y defiende todo.
 p Tu dama de d2 y tu alfil miran a g5 y h6. Su rey de e8 está detrás de su dama.
 j Rompes. Si van a g4, tu e6 abre su rey y tú enrocas largo.
 #809 El caballo contra d6
-p El alfil de d6 y la dama de c7 miran a h2. El alfil de g4 clava a f3.
+p El alfil de d6 y la dama de c7 miran a h2. El alfil de g4 presiona f3.
 j Lo echas y vuelves por g3 al otro flanco. Tu e4 ya está preparado.
 #810 Quitar el alfil de casillas negras
 p Tu caballo de b5 está atacado por a6. Su rey sigue en e8.
@@ -50,7 +50,7 @@ j Abres la diagonal del alfil. Si toman, das jaque en g5 y su dama cae.
 s Su caballo va a f6 y tú lo clavas. Tu dama entra en h5 y e8 y su rey no escapa.
 #817 Fijar g7 y h6
 p Tu caballo de d4 domina y va a f5. Su caballo de e7 lo defiende.
-j El peón le quita g6 y clava los suyos. Tu b4 cierra el otro lado.
+j El peón le quita g6 y fija los suyos. Tu b4 cierra el otro lado.
 #818 Entregar la torre por el caballo
 p El caballo de d5 ataca a tu dama. Tu torre de d8 y tu alfil miran a d2 y b2.
 j Lo eliminas. Si retoman, tu caballo sale atacando y su rey sigue en e1.
@@ -82,7 +82,7 @@ j Tu alfil se cambia por el de c2. Tu caballo da jaque en e4 y su rey corre.
 p Tu dama de g5 y tu torre miran a su rey. El caballo de e3 cuida f5.
 j La torre apoya h5. Si toman, tu torre entra en la columna h.
 #828 Romper el soporte de sus piezas
-p Las damas se miran en h4 y e7. Tu alfil de a2 y el de c3 cruzan el tablero.
+p Las damas de h4 y e7 solo están separadas por el caballo de f6. Tu alfil de a2 y el de c3 cruzan el tablero.
 j Atacas e4. Tu torre de f1 cae sobre f6 y su enroque se rompe.
 #829 Echar el centro con f5
 p Tu caballo de c5 mira a d3 y e4. Las blancas defienden d4 y c4.

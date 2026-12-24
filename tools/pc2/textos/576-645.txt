@@ -83,7 +83,7 @@ p El alfil de f3 acaba de comer y ataca al de e2. Puedes tomar con el peón o co
 j Tomas con el peón: tu alfil de c3 sigue mirando a g7 y tu torre irá a g1.
 #603 Entregar el caballo por la dama
 p El caballo de d5 está atacado y el alfil de a5 también lo está por tu dama.
-j El peón lo ataca. Si toman en d5, tu dama come en a5 y las damas quedan enfrentadas.
+j El peón lo ataca. Si toman en d5, tu dama come en a5 y luego vuelve al centro.
 #604 Llevar el caballo a d6
 p Las negras quieren Ac6 contra e4. El rey de e7 y sus piezas dejan d6 sin defensa segura.
 j Atacas f6. Cuando se vaya, tus caballos entran en d6 y e4.

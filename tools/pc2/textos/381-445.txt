@@ -11,7 +11,7 @@ j El alfil clava al caballo contra la dama. El avance b4 lo atacará y ya no ten
 p Las blancas quieren cambiar alfiles en g7. Su dama de d2 y su rey de e1 están en diagonales abiertas.
 j El alfil ataca a la dama y se salva del cambio. Tu caballo irá a e5 y controlará c4.
 #385 Echar al alfil de h4
-p El alfil de h4 clava a tu caballo de f6 y las blancas quieren f4 para echar al otro. Tu rey aún está en e8.
+p El alfil de h4 presiona a tu caballo de f6 y las blancas quieren f4 para echar al otro. Tu rey aún está en e8.
 j Lo expulsas antes de que llegue f4. Tu caballo irá a h5 y f4, donde también atacará al rey de g1.
 #386 Avanzar g4 sin miedo
 p El caballo de f6 es la única defensa de su enroque. Tu alfil de d4 lo ataca y tus peones de e4 y f4 dominan.

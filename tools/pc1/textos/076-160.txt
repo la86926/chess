@@ -123,7 +123,7 @@ p Tu dama de b7 y tu torre de d7 están detrás del peón de d5. El alfil de e7 
 j Avanzas. Si la torre come, Db6 la clava contra su rey; si es la dama, comes en d4.
 f La torre de d4 está clavada y no tiene suficientes defensas.
 #113 Una torre que espera su turno
-p Las torres se miran en la columna c. El rey de g8 está a un salto de f6.
+p Las torres se miran en la columna c, con tu caballo de c7 en medio. El rey de g8 está a un salto de f6.
 j Tomas en d5. Si cambian en c2, tu caballo da jaque en f6 y después retomas.
 f Has ganado un peón y su alfil de e8 queda a tu alcance.
 #114 El centro cae después de e6
@@ -156,7 +156,7 @@ f Tu peón ataca además a la dama y a la torre de f1.
 p Tu peón de h3 le quita g2 al rey. Tu dama y tus torres están en la columna e.
 j Das jaque en f1. El rey tiene que tomar y tu dama entra en e1 con mate.
 #123 El alfil de b7 está clavado a su tarea
-p Las damas se miran a distancia: la tuya de f3 apunta a b7 y a8. El alfil de b7 es la única defensa del rey de c8.
+p Tu dama de f3 apunta a b7 y a8. El alfil de b7 es la única defensa del rey de c8.
 j Ofreces el tuyo. Si toma en a6, se va de la diagonal y Da8 es mate.
 #124 El alfil y el rey en la sexta fila
 p El peón de a6 y el rey de d6 están en la misma fila. Tu torre de b1 está frente al alfil de b5.
