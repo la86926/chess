@@ -64,11 +64,22 @@ with sync_playwright() as p:
     ok(f.evaluate(R).endswith('Gambito Evans') and f.is_disabled('#b-sig') and not f.evaluate("document.querySelector('#b-play').classList.contains('on')"),'▶ se detiene al terminar y › queda apagado')
     ok(f.inner_text('.ap-cab-t strong')=='Fin de la línea','avisa «Fin de la línea»')
     g.keyboard.press('ArrowRight');f.evaluate("document.querySelector('.board').focus?.()");ok(f.evaluate(R).endswith('Gambito Evans'),'las teclas tampoco se pasan')
-    f.click('[data-f=otra]');ok(f.is_disabled('#b-ant') and not f.is_disabled('#b-sig'),'«Repetir» vuelve al inicio de la misma línea')
-    f.evaluate("apIr(document.querySelectorAll('#ap-pasos i').length-1)");f.click('[data-f=sigue]');ok(f.evaluate(R)=='Línea 2 de 3Giuoco Piano clásico','la siguiente se abre solo al tocarla')
+    ok(f.locator('.ap-texto button').count()==0,'al acabar no aparece ningún botón que lleve a otro apartado')
+    f.click('#b-play');g.wait_for_timeout(200);ok(f.evaluate("state.game.history().length")<11 and f.evaluate(R).endswith('Gambito Evans'),'▶ al final repite la misma línea');f.click('#b-play')
     ok(g.evaluate("PC_ANDROID_BACK()") is True and f.is_visible('#ap-indice'),'Atrás de Android vuelve al índice')
     ok(f.locator('.ap-fila:has-text("Gambito Evans") .hecho').count()==1,'y lo terminado lleva un visto')
     f.click('[data-ir=proxima]');ok(f.inner_text('#ap-hero h2')=='Apertura Española','abajo del índice se pasa a otra apertura')
+    # tocar › muchas veces seguidas en el mismo punto de la pantalla nunca cambia de apartado
+    malos=[]
+    for w,h in [(320,568),(393,714),(430,780)]:
+        g.set_viewport_size({'width':w,'height':h})
+        for a,q in [('italiana',"'m'"),('italiana',"'o'"),('espanola',"'k'"),('caro-kann',"'x'"),('caro-kann',"'l',1"),('siciliana',"'c'")]:
+            f.evaluate(f"apAbrir('{a}',{q})");g.wait_for_timeout(60);f.evaluate("document.querySelector('#b-sig').scrollIntoView({block:'end'})")
+            r0=f.evaluate(R);b0=f.locator('#b-sig').bounding_box();x,y=b0['x']+b0['width']/2,b0['y']+b0['height']/2
+            for _ in range(26): g.mouse.click(x,y)
+            b1=f.locator('#b-sig').bounding_box()
+            if f.evaluate(R)!=r0 or not f.is_disabled('#b-sig') or abs(b1['y']-b0['y'])>.6: malos.append((w,a,q,b1['y']-b0['y']))
+    ok(not malos,f'26 toques seguidos en › se quedan en el apartado y el botón no se mueve {malos}');g.set_viewport_size({'width':390,'height':844})
     # motor y variante propia
     f.evaluate("apAbrir('italiana','m')");f.evaluate("apIr(5)");f.evaluate("document.querySelector('#b-motor').click()");g.wait_for_timeout(3500)
     ok(any(ch.isdigit() for ch in f.inner_text('#eng-eval')),'Stockfish evalúa: '+f.inner_text('#eng-eval'))
