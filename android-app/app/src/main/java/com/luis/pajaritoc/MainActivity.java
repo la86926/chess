@@ -17,6 +17,8 @@ import androidx.webkit.WebViewAssetLoader;
 public class MainActivity extends Activity {
     private static final int FILE_CHOOSER_REQUEST = 1001;
 
+    private static final String INICIO = "https://appassets.androidplatform.net/assets/index.html";
+
     private WebView webView;
     private ValueCallback<Uri[]> filePathCallback;
 
@@ -40,8 +42,11 @@ public class MainActivity extends Activity {
         // el tamaño de letra del sistema no reescala el diseño (se ve igual que en el iPhone y la web)
         settings.setTextZoom(100);
 
+        Actualizador actualizador = new Actualizador(this);
+        webView.addJavascriptInterface(actualizador, "ChessAndroid");
+
         WebViewAssetLoader assetLoader = new WebViewAssetLoader.Builder()
-                .addPathHandler("/assets/", new WebViewAssetLoader.AssetsPathHandler(this))
+                .addPathHandler("/assets/", actualizador.archivos())
                 .build();
 
         webView.setWebViewClient(new WebViewClient() {
@@ -84,10 +89,21 @@ public class MainActivity extends Activity {
         });
 
         if (savedInstanceState == null) {
-            webView.loadUrl("https://appassets.androidplatform.net/assets/index.html");
+            webView.loadUrl(INICIO);
         } else {
             webView.restoreState(savedInstanceState);
         }
+    }
+
+    void ejecutar(String js) {
+        if (!isDestroyed()) webView.evaluateJavascript(js, null);
+    }
+
+    /* Tras una actualización: se abre de nuevo con los archivos recién descargados */
+    void recargar() {
+        if (isDestroyed()) return;
+        webView.clearCache(true);
+        webView.loadUrl(INICIO);
     }
 
     @Override

@@ -16,6 +16,7 @@ on:
       - 'mascotas/**'
       - 'c17/**'
       - '*.webmanifest'
+      - 'version.json'
       - 'android-app/**'
       - '.github/workflows/build-pajaritoc-apk.yml'
   workflow_dispatch:
@@ -28,34 +29,6 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-
-      - name: Disable one-click unique moves
-        run: |
-          python - <<'PY'
-          from pathlib import Path
-          changed = []
-          old = 'var PC_JUGADA_UNICA = true;'
-          new = 'var PC_JUGADA_UNICA = false;'
-          for name in ('index1.html', 'index2.html', 'index3.html'):
-              p = Path(name)
-              text = p.read_text(encoding='utf-8')
-              if old in text:
-                  p.write_text(text.replace(old, new), encoding='utf-8')
-                  changed.append(name)
-          print('Changed:', ', '.join(changed) if changed else 'none')
-          PY
-
-      - name: Commit interaction change
-        run: |
-          if git diff --quiet -- index1.html index2.html index3.html; then
-            echo "No source change needed"
-          else
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add index1.html index2.html index3.html
-            git commit -m "Use two-click interaction for unique moves"
-            git push
-          fi
 
       - uses: actions/setup-java@v4
         with:
@@ -81,11 +54,27 @@ jobs:
           cp -f *.mp3 android-app/app/src/main/assets/ || true
           cp -f *.js android-app/app/src/main/assets/ || true
           cp -f *.css android-app/app/src/main/assets/ || true
+          cp version.json android-app/app/src/main/assets/
           cp -f *.webmanifest android-app/app/src/main/assets/ || true
           cp -f *.wasm android-app/app/src/main/assets/ || true
           cp -R mascotas android-app/app/src/main/assets/
           cp -R c17 android-app/app/src/main/assets/
           cp torre.png android-app/app/src/main/res/drawable/torre.png
+
+      # Paquete con el que la app instalada se actualiza sin reinstalarse
+      - name: Prepare in-app update package
+        run: |
+          (cd android-app/app/src/main/assets && zip -q -r -9 "$GITHUB_WORKSPACE/ChessDeL-web.zip" .)
+          python3 - <<'PY'
+          import hashlib, json, pathlib
+          z = pathlib.Path('ChessDeL-web.zip').read_bytes()
+          d = json.loads(pathlib.Path('version.json').read_text(encoding='utf-8'))
+          v = d['v']
+          assert f"window.C17_VERSION='{v}'" in pathlib.Path('index.html').read_text(encoding='utf-8'), 'index.html tiene otra versión'
+          assert f"v:'{v}'" in pathlib.Path('c17/cambios.js').read_text(encoding='utf-8'), 'falta la versión en c17/cambios.js'
+          d.update(bytes=len(z), sha256=hashlib.sha256(z).hexdigest())
+          pathlib.Path('app-version.json').write_text(json.dumps(d, ensure_ascii=False), encoding='utf-8')
+          PY
 
       - name: Verify cloud sync assets
         run: |
@@ -135,7 +124,7 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
           gh release delete apk-latest --yes --cleanup-tag || true
-          gh release create apk-latest ChessDeL.apk \
+          gh release create apk-latest ChessDeL.apk ChessDeL-web.zip app-version.json \
             --title "Chess de L — APK" \
             --notes "APK listo para instalar en Android. Se actualiza solo con cada cambio." \
             --latest

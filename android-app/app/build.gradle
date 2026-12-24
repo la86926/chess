@@ -2,6 +2,10 @@ plugins {
     id 'com.android.application'
 }
 
+// La versión sale de version.json, la misma de la web: 2.0.19 → 20019
+def v = new groovy.json.JsonSlurper().parse(file("$rootDir/../version.json")).v
+def n = v.tokenize('.').collect { it as int }
+
 android {
     namespace 'com.luis.pajaritoc'
     compileSdk 35
@@ -10,8 +14,8 @@ android {
         applicationId 'com.luis.chessdel'
         minSdk 21
         targetSdk 35
-        versionCode 6
-        versionName '6'
+        versionCode n[0] * 10000 + n[1] * 100 + n[2]
+        versionName v
     }
 
     def ks = System.getenv('ANDROID_KEYSTORE_FILE')
@@ -27,6 +31,11 @@ android {
                 enableV2Signing true
             }
         }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
     }
 
     buildTypes {
