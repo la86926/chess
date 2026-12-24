@@ -143,7 +143,7 @@ p El caballo de f3 y el peón de d4 dominan el centro. Tu alfil de c8 aún no sa
 j Le abres b7, donde ataca f3 y g2. Tu caballo irá a e7 y f5.
 #768 Tomar con el peón
 p El caballo de e5 mira a c6, d7 y g6. Lo tomas con el peón o con el caballo.
-j Con el peón, tu torre de d8 domina la columna y e4 encerrará a b2.
+j Con el peón, tu torre de d8 ataca al alfil de d3 y tu dama va a g5 contra g2.
 #769 Entregar un peón contra su rey
 p El rey de b8 está detrás de a7 y b7. El caballo de c3 puede ir a d5.
 j Atacas c6. Si toman, tu caballo entra en d5 y después cae f6.

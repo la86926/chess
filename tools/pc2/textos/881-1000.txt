@@ -284,7 +284,7 @@ j La tuya defiende e4 y ofrece el cambio. Con él, tus alfiles quedan mejor que 
 p La dama de f5 está adelantada. Tu peón de d6 encierra a c8.
 j Lo entregas. Si come, tu alfil sale por e3 y tu caballo la echa desde g5.
 #973 Atacar d5 y la torre de c8
-p El peón de d5 sostiene a su caballo de f5. Tu torre de d3 mira por la columna.
+p El peón de d5 sostiene todo su centro y su caballo de f5 está firme. Tu torre de d3 mira por la columna.
 j Lo atacas. Si toman en c4, tu torre entra en d5 y el centro es tuyo.
 #974 Entregar un peón y enrocar
 p La dama de b4 mira a tu campo. Tu caballo de g6 quiere e5.

@@ -41,7 +41,7 @@ j Atacas c5. Si dejan tomar, tu torre entra por la columna b hasta b7.
 p Las blancas quieren b4. Su alfil de e3 defiende d4 y c5, y su rey está en e1.
 j Fijas b3 y b2. Si toman todo, tu alfil llega a h6 y su rey no encuentra sitio.
 #525 El peón f no espera
-p La dama de b4 ataca b7 y a7. Su alfil de g2 defiende a su rey.
+p La dama de b4 ataca b7. Su alfil de g2 defiende a su rey.
 j Atacas al alfil de e3 y sigues a f3. Aunque pierdas la torre de f8, su rey pierde a su único defensor.
 #526 Disputar la columna abierta
 p La torre de d2 y la de a1 van a doblarse. Tu rey no ha enrocado, y sin damas no hace falta.

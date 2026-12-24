@@ -25,7 +25,7 @@ j Lo enfrentas en g5. Si se cambian, tu torre de d1 domina la columna y tu cabal
 p El rey de d7 está en el centro y las blancas quieren presionar por la columna h. Tu dama puede dar un rodeo.
 j Va por g8 a h7 y presiona c2. También libera la última fila para tus torres.
 #454 Cambiar las damas para tocar los peones
-p La dama de d2 defiende b3 y c3. Tu caballo de c5 y tu alfil de g7 los atacan.
+p La dama de d2 cuida c3 y el alfil de e3 molesta a tu caballo de c5, que ataca b3.
 j Tu dama los fija y ofrece el cambio. Después, a4 romperá b3 y tu caballo tendrá blancos.
 #455 El peón pasado empieza a correr
 p Las negras quieren c4 para librarse de su debilidad. Tu peón de a2 no tiene rivales en su columna.
@@ -125,7 +125,7 @@ j El alfil pasa a clavarlos. Tu otro alfil irá a h6 para cambiar al de g7.
 p Las blancas quieren f4 para romper e5. Su rey de h1 está en la columna que puedes abrir.
 j El peón se acerca y fija g2 y h2. Si juegan f4, tu h3 abrirá la gran diagonal.
 #487 Ofrecer damas para dañar los peones
-p La dama de e3 es la que defiende b2 y c4. Tu alfil de g7 mira a b2.
+p La dama de e3 mira a tu lado del tablero, a a7 y h6. Tu alfil de g7 apunta a c3 y b2.
 j Tu dama la enfrenta. Si cambian, tu peón a retoma y tu torre de a8 ataca a2.
 #488 Cambiar damas con ventaja de espacio
 p Las negras quieren b5 y Ab7. Tu ataque no necesita damas si ellas no tienen espacio.

@@ -172,7 +172,7 @@ j Lo guardas en g1. Tu c4 y c5 llegarán con el alfil detrás.
 p El alfil de h5 mira a f3 y e2. Tu torre de e3 y tu dama tienen la columna.
 j Lo echas y tu caballo va por h4 a f5. Desde ahí ataca g7 y d6.
 #703 Atacar a5 en vez de cambiar
-p El alfil de c5 quiere cambiarse en e3 y doblarte los peones. Las piezas de d7 y c5 cuidan a5.
+p El alfil de c5 quiere cambiarse en e3 y doblarte los peones. A a5 solo la cuida la torre de a8.
 j Lo guardas atacando a5. Si van a b4, cambias y tu torre domina la columna a.
 #704 El caballo contra dos piezas
 p Las blancas quieren Tc8. Tu rey está en e8 y tu torre en h8 aún no juega.
