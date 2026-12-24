@@ -257,7 +257,7 @@ function injectBridge(frame){
     if(!/index[12]\.html$/i.test(ruta))return;
     const script=docu.createElement('script');
     script.id='pc-cloud-frame-bridge';
-    script.src=new URL('pc-frame-cloud-bridge.js',location.href).href+'?v=8';
+    script.src=new URL('pc-frame-cloud-bridge.js',location.href).href+'?v=9';
     docu.head.appendChild(script);
   }catch(e){}
 }

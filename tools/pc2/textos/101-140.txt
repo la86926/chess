@@ -1,0 +1,194 @@
+#101 Defender e7 sin ceder nada
+p El caballo de d5 ataca e7, y las blancas amenazan Cxe7+. Tus dos caballos están en f6 y d7, y cambiar en d5 les abriría la columna c.
+j La torre protege e7 y prepara e6, que echará al caballo de d5. Tu caballo de f6 sigue presionando e4 y d5.
+s Las blancas ganan espacio con a4 y tú golpeas c4 con b5 antes de que cierren ese flanco. El caballo de d7 quiere llegar a b6 o e5.
+a 17…Cxd5 18.cxd5 Axd4 19.Axd4 | Cambiar parece resolverlo todo, pero entregas el alfil de g7: el blanco de d4 domina la gran diagonal hacia tu rey.
+#102 Golpear d4 cuanto antes
+p Las blancas tienen un gran centro en d4 y e4 y quieren cambiar tu alfil de g7 con Ah6. Tu caballo de a5 mira a c4 y b3.
+j Ataca d4, el peón que sostiene todo ese centro. Tu caballo de a5 y tus torres necesitan la columna c abierta.
+s Se cambian los alfiles y los peones, y tu torre llega a c8. El caballo tiene c4 como meta, con ganancia de tiempo contra la dama.
+#103 Dar la vuelta por g2
+p Tu caballo de d3 está atacado por el peón de e4. Los peones de e4 y f5 encierran al alfil de g2, y la casilla que más te conviene es e3.
+j El caballo retrocede para mejorar: por g2 llegará a e3 y presionará f5 y d5. El alfil, a su vez, saldrá por f1.
+s Las negras traen su caballo hacia c7 y e8. Tú completas la maniobra: Af1 deja libre g2, y el caballo sigue su camino a e3.
+a 23.Cb2 Cc7 | Irse al otro lado salva la pieza, pero desde b2 el caballo no molesta a f5 ni llega a e3.
+#104 Ofrecer el cambio de alfiles
+p El alfil de d3 apunta a h7 y tu alfil de c8 todavía no ha salido. La posición es simétrica: quien active antes sus piezas llevará la iniciativa.
+j El alfil sale y se enfrenta directamente al de d3. Si las blancas cambian, tu caballo recupera en f5 ya desarrollado.
+s Se cambian los cuatro alfiles y tu dama queda en d6. El caballo sale por d7 hacia f6, y no te queda ninguna pieza sin trabajo.
+#105 Perseguir al alfil de f5
+p El alfil de f5 está fuera de su cadena de peones y tu caballo de e5 controla g6. Las negras tienen un solo caballo, y nadie echa al tuyo.
+j El peón ataca al alfil y gana un tiempo. Cuando se vaya a g6, h4 amenazará con atraparlo.
+s Con h5 las negras lo salvan, pero g5 echa al caballo de f6. Cambias en g6: quedan peones doblados y la dama los ataca desde c2.
+a 9.Ad3 Axd3 10.Cxd3 | Ofrecer el cambio le quita el problema a las negras: desaparece justo el alfil que no tenía casillas.
+#106 El peón b contra el centro blanco
+p El peón de c4 impide b5 y d5, y la dama de d4 está expuesta en el centro. Tu caballo de c5 y tu alfil de e7 esperan que se abran líneas.
+j Golpea c4. Si las blancas cambian, el peón a recupera y la columna a se abre contra a2.
+s Las blancas refuerzan e4 con Cf2 y cambian en b5. Tus torres toman las columnas b y c, y la dama de b4 ya no encuentra una casilla cómoda.
+#107 Echar al alfil y ocupar b3
+p Las blancas quieren c4 para dar vida a su alfil de b2 y apoyar d5. Tu caballo de a5 mira a b3 y c4.
+j El peón ataca al alfil de d3 y, sobre todo, bloquea c3: el alfil de b2 se queda encerrado detrás de su propio peón.
+s El alfil va a c2 y tu caballo entra en b3 atacando a la torre de a1. Con a5 lo aseguras, y desde ahí seguirá molestando durante toda la partida.
+a 14…b5 15.Td1 c4 16.Ac2 | Prepararlo con b5 también sirve, pero la torre de a1 se va antes a d1 y tu caballo ya no gana un tiempo en b3.
+#108 Abrir la diagonal del alfil de f3
+p Tu peón de e4 tapa al alfil de f3, y b7 está al final de esa diagonal. Las negras quieren Cxa2 para ganar un peón.
+j El peón avanza y el alfil ataca b7. Además encierras al alfil de g7, que choca contra e5.
+s La torre defiende b7 y entonces el peón se entrega en e6 para romper su estructura. Tu alfil llega a f4 y ataca a la torre de b8.
+a 17.Tc1 Cc2 18.e5 Tab8 | Disputar la columna permite Cc2: el caballo se escapa hacia tu alfil de e3 y la presión sobre b7 llega tarde.
+#109 El avance que abre la diagonal
+p Las negras quieren cxd4 para igualar. Tu caballo de c4 puede saltar a b6, y tu torre de d1 está detrás del peón d.
+j El peón pasa a d5 y ataca e6. La torre lo empuja desde d1 y el alfil de b7 pierde su diagonal.
+s Si cambian en d5, recuperas con el peón e: se abre la columna e y tu alfil de g2 ve más tablero. El peón de d5 queda pasado.
+a 19.dxc5 Dc7 | Tomar en c5 parece ganar un peón, pero Dc7 ataca al caballo de c4 y lo recupera con todas sus piezas activas.
+#110 Simplificar para poder jugar e5
+p Las blancas quieren Dg3 para atacar a tu rey. Tu dama de c7 y tu torre de e8 están listas, pero el caballo de d4 frena tu ruptura e5.
+j Cambias al caballo que controla el centro y el alfil queda expuesto en d4. La respuesta e5 llegará con ganancia de tiempo.
+s El peón va a e5 y ataca al alfil de d4. Tras el cambio, tu alfil retrocede a d8 y prepara b6 y la gran diagonal hacia g1.
+a 12…e5 13.Cxc6 bxc6 14.Dg3 | Empujar primero permite que cambien ellas en c6: tus peones se debilitan y la dama llega igual a g3.
+#111 Cerrar el paso a la ruptura c5
+p Las negras necesitan c5 para liberar al alfil de b7. Tu caballo de e5 y tu alfil de g2 ya presionan c6.
+j Ocupas tú la casilla. El alfil de b7 se queda encerrado detrás de c6, y las torres de c8 y d8 no tienen qué atacar.
+s Las negras cambian en e5 o d7 para aliviarse. Tú aseguras el peón con b4 y llevas la torre a c1: el espacio es tuyo.
+a 17.Cd3 c5 18.dxc5 Axg2 | Retirar el caballo deja pasar c5: se cambian los alfiles y las negras ya respiran.
+#112 Obligar al centro a definirse
+p Tu alfil de d4 apunta a f6 y g7, tu dama está en g3 y el peón de g6 es el punto de contacto. Las negras amenazan Cxe4.
+j El peón ataca e6 y g6 a la vez. Si las negras responden e5, dejan d5 sin peones que lo defiendan.
+s El alfil retrocede a e3 y tu caballo ya tiene d5 como destino. La columna f y Ag5 suman presión sobre el caballo de f6.
+#113 Frenar la ruptura c5
+p Las negras quieren c5: es la jugada que da vida al alfil de b7 y ataca tu centro. Tu alfil de c1 todavía no juega.
+j El peón controla c5 y la ruptura desaparece. El peón de c6 queda atrasado, tapando a su propio alfil de b7.
+s Con a5 las negras atacan b4 y tú lo sostienes con Tb1. Cuando enroques, el avance e4 abrirá el centro a tu favor.
+a 10.0-0 c5 11.De2 Ad6 | Enrocar es lo habitual, pero deja pasar c5: el alfil de b7 despierta y la partida queda igualada.
+#114 El peón h contra el rey de g8
+p Tu alfil de d5 clava a f7 contra el rey, y tu dama de b2 mira a f6, g7 y h8. Ningún peón negro defiende ya esas casillas.
+j El peón va a h5 a romper g6, que es lo único que tapa a ese rey. Las negras no pueden ignorarlo.
+s Con h5 las negras frenan el peón, pero dejan g5 débil. Tu dama entra en f6 y presiona f7 y g6 junto con la torre de f3 y el alfil.
+a 24.Dd4 Tbe8 25.g3 | Centralizar la dama es bueno, pero las negras doblan torres en la columna e y tu rey tiene que defenderse primero.
+#115 Asegurar al caballo de e5
+p Las blancas amenazan f4: el caballo de e5 no tiene buena retirada, porque tus propias piezas ocupan d7 y f6.
+j El peón frena f4 y le guarda g6 al caballo. Tu alfil de g7 y tu caballo de e5 se quedan con las casillas negras.
+s Si preparan f4 con g3, tu caballo se retira a g6 a tiempo. Ya puedes enrocar y, cuando cambien en g5, la columna h será tuya.
+a 13…Db6 14.a5 | Atacar b2 ignora el problema: a5 echa a la dama con ganancia y f4 sigue en el aire.
+#116 Quitarle c5 al caballo
+p Es la estructura del Erizo: las negras se encogen detrás de a6, b6, d6 y e6 y esperan romper con b5 o d5. Su caballo de d7 quiere Cc5, contra tu alfil de d3 y el peón de e4.
+j El peón controla c5 y el caballo de d7 se queda sin su mejor casilla. No amenaza nada: le quita al rival lo que iba a hacer.
+s Con Cb3 y a3 consolidas el espacio ganado. Las rupturas b5 y d5 siguen vigiladas por c4 y e4, y las negras tienen que seguir esperando.
+a 15.Ab1 g6 16.b3 Tac8 | Retirar el alfil lo pone a salvo, pero Cc5 sigue disponible y las negras completan su esquema sin que nadie las moleste.
+#117 El borde que ataca el centro del rival
+p El peón de b4 ataca a tu caballo de c3. Tu alfil de d4 apunta a f6 y g7, y b6 ha quedado sin peón que lo defienda.
+j El caballo se va al borde porque desde ahí ve b6 y deja b4 atacado por tu dama de d2. Un caballo en el borde también puede mandar.
+s Entra en b6, ataca a la torre de a8 y luego se instala en c4, donde nadie lo echa. El peón de b4 sigue necesitando defensa.
+a 14.Ce2 Da5 15.Rb1 e5 16.Ae3 d5 | Volver al centro parece más sano, pero Da5 defiende b4 y ataca a2: las negras rompen con e5 y d5.
+#118 Cambiar el alfil malo por el bueno
+p Tu alfil de g7 está encerrado por tus peones de d6 y e5. El de e3 es el que protege al rey de c1 y a las casillas negras.
+j El alfil se pone frente al de e3 y ofrece el cambio. Está apoyado por la torre de h8, así que a las blancas les cuesta evitarlo.
+s Si empujan f4 para taparlo, tu caballo salta a g4 y de ahí a f2: ataca a las dos torres a la vez.
+a 16…hxg3 17.hxg3 Txh1 18.Axh1 | Abrir la columna h demasiado pronto la entrega: se cambia tu torre activa y el alfil de g7 sigue encerrado.
+#119 Golpear en el centro con las piezas listas
+p Las blancas quieren Ag5 para presionarte. Tu dama de c8 y tu alfil de b7 están bien puestos, pero el peón de c7 los frena.
+j Atacas d4 y abres la columna para la dama. El caballo de b4 tiene ya a mano c2, d3 y a2.
+s Tras el cambio en c5, tu alfil recupera atacando f2. Las damas pueden cambiarse: tus torres heredan la columna c.
+a 13…Cbd5 14.Cb3 Cxf4 15.Dxf4 | Volver al centro parece natural, pero Cb3 impide c5, la única ruptura que te libera.
+#120 Mantener el caballo para vigilar b5
+p Las negras amenazan Cxc4, y su plan es b5. Tu peón de a4 lo frena, pero necesita ayuda.
+j El caballo se aparta del cambio y suma otro control sobre b5. El caballo de e5, en cambio, se queda sin compañero de baile y podrá ser echado con f4.
+s Las negras insisten: preparan b5 con Ad7 y lo consiguen a cambio de piezas. Tú acabas con un peón de más y el caballo de vuelta en a3, y su dama entra en b3 para compensar.
+a 14.b3 Ch5 15.Dd2 b5 | Defender el caballo en c4 deja pasar b5: tu peón de a4 no basta por sí solo y las negras abren el flanco.
+#121 Romper el enroque antes de que igualen
+p Las negras quieren cxd4 para igualar. El alfil de e7 tiene que recuperar en f6, pero también sostiene c5.
+j El cambio lo pone ante un dilema: si toma el alfil, cae c5; si toma el peón, se abre el rey de g8.
+s Toman con el peón y a3 echa al caballo de b4. Tu dama entra en h6, justo donde el peón g ya no llega.
+a 14.a3 Cbd5 | Echar primero al caballo lo ayuda: vuelve a d5, defiende f6 y el cambio deja de hacer daño.
+#122 Ofrecer cambios para llegar al peón débil
+p Las negras tienen peones doblados en f6 y f7, pero sus alfiles de c5 y d5 lo compensan. Tu caballo de f3 está en la mira del de d5.
+j El caballo se retira a d3 pasando por e1 y destapa el cambio de alfiles. Sin ellos, los peones doblados pesan más.
+s Se cambian alfiles y torres, y tu caballo llega a d3. Desde ahí controla c5, b4 y e5, y la torre ocupa la columna c.
+#123 Llegar a e4 antes que el peón
+p Las blancas quieren e4 para cerrar la columna de tu torre de e8. Tu caballo de f6 tapa además al alfil de g7.
+j El caballo ocupa la casilla del peón blanco, ataca al caballo de c3 y destapa la gran diagonal. Una jugada, tres problemas para ellas.
+s Tras el cambio en e4, tu torre queda activa en la cuarta fila y e4 ya no llega. Tu alfil de g7 presiona b2 sin obstáculos.
+a 12…h6 13.e4 g5 14.Dc2 | Dejar pasar e4 encierra a tu torre y le da a las blancas todo el centro.
+#124 El caballo hacia c4
+p El rey blanco está en c1 y tu torre de c8 lo mira desde lejos. Tu caballo de c6 tapa la columna.
+j El caballo destapa la columna c y apunta a c4 y b3. Desde c4 atacaría a la dama de d2 y al alfil de e3 a la vez.
+s Las blancas lo cambian en a5 y tu dama llega allí de un salto. Con b4 echas al caballo de c3, y luego enrocas: el ataque ya es tuyo.
+a 13…0-0 14.Df2 | Enrocar primero da un turno para apartar a la dama de d2: el salto a c4 ya no gana nada.
+#125 El alfil que estorba en d3
+p Las blancas tienen dos peones en la columna d, y su alfil de g2 defiende d5. Tu alfil de f5 aún no ataca nada importante.
+j El alfil entra en d3 y ataca al caballo de e2, que es quien sostiene d4. Desde ahí tiene otro golpe a mano: c4, contra la dama de b3.
+s Las blancas devuelven el peón con d6 y capturan en b7. Tu torre gana la columna b, y el peón de d4 queda aislado y a tiro del alfil de g7.
+a 12…Tc8 13.Te1 Ad3 14.Dd1 | La misma idea una jugada después: la torre ya está en e1, sostiene al caballo de e2 y tu alfil no gana nada.
+#126 No dejar que el rey enroque
+p El rey negro sigue en e8 y su alfil de d4 está lejos de h6. Las negras quieren enrocar en la próxima jugada.
+j El alfil controla f8, y el rey ya no puede enrocar corto. Se queda en el centro con la columna f abierta para tu torre.
+s Si avanzan f5 para dar aire, tu dama llega a e2 y mira a e6. Después c3 echará al alfil de d4.
+a 14.c3 Ag7 15.Ae3 0-0 | Echar al alfil lo manda justo a g7, y con él en casa las negras enrocan sin problemas.
+#127 Activar el alfil por la otra diagonal
+p La dama de h3 ataca e6 y las blancas amenazan Dxe6+. Tu alfil de e7 no hace nada, y a4 y c3 son los puntos débiles blancos.
+j El alfil deja libre la fila 7 y la columna e: tu torre de e8 defiende e6. Y él encuentra un camino nuevo hacia a5 o b6.
+s Llega a a5 y presiona al caballo de c3, que sostiene e4. Junto con tu dama de c6 y tu torre de c8, tres piezas apuntan al mismo sitio.
+a 21…Af8 22.Af4 | También defiende e6, pero el alfil se queda sin futuro en f8 y Af4 presiona a tu caballo de e5.
+#128 Romper con f5 antes de Cc4
+p Las blancas quieren Cc4, que atacaría b6 y d6. Tu torre de f8 está detrás del peón f, frente a la dama de f2.
+j Atacas e4 y abres la columna f contra la dama. Las blancas no tienen tiempo de llevar el caballo a c4.
+s Si toman en f5, respondes d5 y tus peones del centro avanzan juntos. Tus alfiles de b7 y e7 cruzan el tablero.
+a 16…Tab8 17.Cc4 | Defender b6 por adelantado deja entrar al caballo en c4 y ya nunca tendrás una buena ruptura.
+#129 Tomar hacia el centro
+p El caballo de d3 ataca a tu alfil de c1 y a b2: hay que capturarlo. Puedes hacerlo con la dama o con el peón.
+j El peón abre la columna c para tus torres y sostiene e4. Tu dama se queda en e2, sin exponerse.
+s Tras el cambio en f4, tu alfil se activa y la columna f también se abre. El peón de d3 controla c4 y e4: las negras no logran d5.
+a 12.Dxd3 Dc7 13.f5 h6 | Tomar con la dama deja la columna c para las negras: su dama de c7 ya presiona c2.
+#130 Obligar a debilitar el enroque
+p Las torres negras están en c8 y d8 detrás del caballo de d7. Tu alfil de d3 puede atacar esa diagonal desde f5.
+j El alfil presiona al caballo de d7 y a la torre de c8. Las negras tienen que jugar g6, y f6 y h6 quedan débiles.
+s El alfil se guarda en h3 y sigue mirando a c8. Tu caballo entra en e5 y, tras los cambios, el peón rompe en e6 contra f7.
+a 14.h3 Db8 15.Ca4 Ce4 | Una jugada de espera permite Ce4: el caballo negro se instala en el centro y la presión desaparece.
+#131 Atacar e4 en lugar de cambiar
+p El caballo de b6 ataca al tuyo de d7. Las blancas quieren c4 para dominar d5 y encerrar a tu alfil de c6.
+j Atacas e4, el peón que sostiene a las blancas, y abres la columna f para tu torre. Tu alfil de c6 lo presiona por detrás.
+s Las blancas cambian en d7 y en e4, y entonces llega d5: echas a la dama y tus peones de d5 y e6 ocupan el centro.
+a 15…Cxb6 16.Axb6 Dd7 17.c4 | Cambiar en b6 regala esa casilla al alfil de e3, y c4 ya no lo puedes impedir.
+#132 Salvar el alfil que defiende d5
+p El alfil de e4 ataca a tu caballo de f3 y presiona d5. Tu alfil de g2 está tapado por ese caballo.
+j El alfil sale a una diagonal nueva y ataca d7. El de e4 se queda sin pareja de cambio: tiene que tomar en f3 o irse.
+s Las negras cambian en f3 y tu dama recupera en el centro. Quedas con la pareja de alfiles, y d7 no puede avanzar sin problemas.
+#133 Abrir la columna b
+p El rey blanco sigue en e1 y le falta desarrollar el flanco de rey. Tu alfil de g7 apunta a b2 y tu alfil de d7 apoya b5.
+j Ofreces el peón para abrir la columna b. Si toman al paso, tu dama llega a b6 y ataca b2.
+s Tu dama y luego tus torres presionan b2. El alfil de d7 pasa a b5 y ofrece el cambio del defensor del rey, que seguirá en el centro.
+a 13…Tb8 14.Ae2 b5 15.axb6 | Prepararlo con la torre pierde un turno: el alfil blanco sale a e2, el rey enroca y ya no hay a quién atacar.
+#134 El caballo camino de e6
+p El peón de c5 y el que vendrá a b4 quitan espacio a tu caballo de d7. La casilla d4 está libre, y tu alfil de g7 y tu peón de e5 la apoyan.
+j El caballo destapa al alfil de c8 y va hacia e6. Desde ahí tendrá d4 y ya estará atacando c5.
+s Las blancas ganan espacio con b4 y tú sigues tu maniobra. Con a5 golpearás b4 cuando el caballo ya esté en e6.
+a 13…h6 14.b4 | Impedir Ag5 gasta un turno: b4 asegura c5 y tu caballo de d7 sigue sin casilla.
+#135 Un clavo junto al rey
+p El rey de g7 está a un paso de h6, y tu dama de d2 apoya esa casilla. Tu peón de d5 es pasado y espera ayuda.
+j El jaque manda al rey a una esquina. El peón de h6 se queda allí toda la partida: cualquier dama que llegue a g7 dará mate.
+s El rey va a g8 y tú vuelves al centro: Cc3 cubre e4 y d5. Las negras jugarán con miedo a la última fila y a la gran diagonal.
+a 23.Cg3 f6 24.h6+ Rf7 | Si esperas, f6 abre una puerta: el rey sale por f7 y el peón de h6 ya no encierra a nadie.
+#136 Llevar el caballo a b5
+p Las negras tienen los peones de b6, d6 y e6 en defensa, y su plan es axb4 o romper con d5. Tus torres dobladas en la columna c apoyan el avance.
+j Desde d4 el caballo mira a b5 y a e6. En b5 atacará a la torre de c7 y al peón de d6 a la vez.
+s Se instala en b5 y la torre huye a d7. El otro caballo pasa a c3 para sostenerlo: si lo cambian, retomas con otra pieza en la misma casilla.
+a 32.Ce3 Cef6 33.Cd2 h5 | Mejorar el otro caballo deja que las negras activen los suyos y ganen espacio con h5.
+#137 Atrapar al alfil de g6
+p El alfil de g6 solo tiene la salida h5, y tu peón de g4 la controla. Las negras quieren Cxe5 para aliviarse.
+j Amenaza h5, que atrapa al alfil. Tienen que gastar un turno en abrirle h7, y tu ataque avanza solo.
+s Con h6 le dan salida, pero ahora tomas en g6 y sus peones quedan doblados. El rey de e8 ha perdido la protección de f7.
+a 11.Cxg6 hxg6 | Tomar enseguida abre la columna h para la torre de h8: justo la línea que querías para la tuya.
+#138 Contestar al ataque en el centro
+p Las blancas avanzan con g5 contra tu caballo de f6. Su rey de h1 está en la misma diagonal que tu alfil de b7.
+j Un ataque en el flanco se responde en el centro. Si toman en d5, se abre la diagonal del alfil hacia su rey.
+s Con e5 cierran, y tu caballo va a d7 y después se entrega en e5. Tus peones del centro avanzan, la torre toma en d5 y su rey queda sin peones.
+a 14…Cb4 15.g5 Cd7 16.Dg2 | Saltar con el caballo deja que lleguen primero: g5 te echa y la dama ya está en g2.
+#139 Evitar el cambio y mirar a f4
+p Las negras quieren cambiar en e5 para librarse de su mejor problema: la casilla que dejó débil el peón de f5.
+j El caballo se guarda y controla e5, c5, b4 y f4 desde d3. Tu otro caballo irá a f3, y entre los dos dominarán e5.
+s Las negras ocupan e4 y tú lo atacas con Dc2 y Cf3. Cuando ese caballo se cambie, e5 volverá a ser tuya.
+a 9.Cxd7 Axd7 10.Cf3 | Cambiar ayuda al alfil de c8, que era su peor pieza: sale por d7 y e8 hacia h5.
+#140 Quitarle al alfil su diagonal
+p Tu centro de d4 y e4 está atacado por el alfil de g7. El caballo de a5 quiere entrar en c4, contra tu alfil de e3.
+j El peón deja a tu alfil la casilla d4: desde ahí se enfrenta al de g7. Y limita al caballo, que ya no tiene c6.
+s Tu alfil llega a d4 y las negras rompen con e5. Tras los cambios, tu caballo pasa a f4 y ataca a la dama de e6 y al peón de g6.
+a 20.Cf4 Cc4 21.Af2 Cb2 | Activar el caballo primero permite Cc4: tu alfil tiene que retroceder y tu centro queda quieto.

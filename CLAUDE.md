@@ -18,6 +18,7 @@ La compilación se detiene si las versiones o esa lista no coinciden. El APK, `C
 - `pc-tablero.js` y `pc-motor.js` (arranque de Stockfish) los usan las cinco secciones. `pt-comun.js` (y `partidas.css`) es común a Partidas y Aperturas: tablero, «!!», Stockfish con variantes, video y lo guardado.
 - Partidas (`index4.html`): `partidas.js`, `partidas-datos.js`; validar con `node tools/partidas/validar.cjs`. Lo visto se guarda en `aa_partidas_v1` y lo favorito en `aa_partidas_favoritas_v1`.
 - Aperturas (`index5.html`): `aperturas.js`, `aperturas.css`, `aperturas-datos.js` (el formato se explica arriba del archivo); validar con `python3 tools/aperturas/validar.py`. Claves `aa_aperturas_v1` y `aa_aperturas_favoritas_v1`.
+- Explicación de PC2: `pc2-explica.js`, `pc2-explica.css`, `pc2-explica-datos.js` (no se edita: lo arma `tools/pc2/generar.py`). Los textos escritos uno por uno van en `tools/pc2/textos/`; donde faltan, el generador los saca del análisis de Stockfish. Después: `python3 tools/pc2/validar.py` y `tools/pc2/prueba_explicacion.py`.
 - Sincronización: `pc-fusion.js` (PC1 y PC2, dato por dato) y `aa-datos.js` (Aprende, Partidas y Aperturas).
 - Menú con el dedo (deslizar): `c17/gestos.js`; prueba `tools/prueba_gesto_menu.py`.
 - Sin internet: `sw.js` (no se usa en la app Android).

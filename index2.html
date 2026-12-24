@@ -59,6 +59,7 @@
 .pc-io-help{margin:.7rem 0 0;color:var(--muted2);font-size:.73rem;line-height:1.45}
 </style>
 
+<link rel="stylesheet" href="pc2-explica.css?v=1">
 <link rel="stylesheet" href="c17/fuentes.css?v=3">
 <link rel="stylesheet" href="c17/tokens.css?v=9">
 <link rel="stylesheet" href="c17/piel.css?v=16">
@@ -401,60 +402,27 @@
   </section>
 </div>
 
-<div id="explain-modal" class="workspace-bg explanation-bg" aria-hidden="true" data-theme-mode="system" data-resolved-theme="light">
+<div id="explain-modal" class="workspace-bg explanation-bg" aria-hidden="true">
   <article class="workspace-shell explanation-shell" role="dialog" aria-modal="true" aria-labelledby="explain-title">
     <header class="workspace-topbar explanation-topbar">
       <div>
-        <span class="workspace-eyebrow" id="explain-kicker">ANÁLISIS POSICIONAL</span>
-        <h2 id="explain-title">Por qué funciona la jugada</h2>
-        <p id="explain-subtitle">Lectura local de la posición y de la línea principal.</p>
+        <span class="workspace-eyebrow" id="explain-kicker"></span>
+        <h2 id="explain-title"></h2>
+        <p id="explain-subtitle"></p>
       </div>
       <div class="explanation-topbar-actions">
-        <div class="pc-modo pc-modo-mini" role="group" aria-label="Apariencia"><button type="button" data-modo="claro" aria-pressed="false" title="Claro" aria-label="Apariencia: Claro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4.1"/><path d="M12 3.2v2.1M12 18.7v2.1M3.2 12h2.1M18.7 12h2.1M5.9 5.9l1.5 1.5M16.6 16.6l1.5 1.5M18.1 5.9l-1.5 1.5M7.4 16.6l-1.5 1.5"/></svg></button><button type="button" data-modo="oscuro" aria-pressed="false" title="Oscuro" aria-label="Apariencia: Oscuro"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 13.1A8.3 8.3 0 1 1 11 3.2a6.6 6.6 0 0 0 9.8 9.9z"/></svg></button><button type="button" data-modo="sistema" aria-pressed="false" title="Como el sistema" aria-label="Apariencia: Como el sistema"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.2" y="4.8" width="17.6" height="11.6" rx="1.7"/><path d="M8.6 19.6h6.8"/></svg></button></div>
-        <div class="explain-theme-switch" id="explain-theme-switch" role="group" aria-label="Apariencia de la explicación">
-          <button type="button" data-explain-theme="light">Claro</button>
-          <button type="button" data-explain-theme="dark">Oscuro</button>
-          <button type="button" data-explain-theme="system">Sistema</button>
-        </div>
+        <button id="xp-video" type="button" aria-label="Ver la partida en video" title="Video" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.8" y="5.500" width="18.4" height="13" rx="4"/><path d="M10.4 9.300v5.400l4.600-2.700z" fill="currentColor"/></svg></button>
         <button class="workspace-close" id="b-explain-close" type="button" aria-label="Cerrar explicación">✕</button>
       </div>
     </header>
-
-    <main class="explanation-content">
-      <section class="explanation-hero">
-        <div class="move-orb"><span>Jugada clave</span><strong id="explain-move">—</strong></div>
-        <div class="explanation-lead">
-          <div class="explain-chips" id="explain-chips"></div>
-          <h3 id="explain-objective">Idea principal</h3>
-          <p id="explain-summary">La explicación aparecerá aquí.</p>
-        </div>
-      </section>
-
-      <section class="explain-section snapshot-section">
-        <div class="snapshot-board-wrap">
-          <div class="explain-board" id="explain-board" role="img" aria-label="Posición inicial del ejercicio"></div>
-        </div>
-        <div class="snapshot-copy">
-          <span class="workspace-eyebrow">POSICIÓN ORIGINAL</span>
-          <h3>El tablero antes de realizar la jugada</h3>
-          <div class="snapshot-meta" id="explain-board-meta"></div>
-          <p class="snapshot-fen" id="explain-fen"></p>
-        </div>
-      </section>
-
-      <section class="explain-grid" id="explain-grid"></section>
-
-      <section class="explain-section">
-        <div class="section-heading compact"><div><span class="workspace-eyebrow">SECUENCIA</span><h3>Línea del ejercicio</h3></div></div>
-        <div class="line-flow" id="explain-line"></div>
-      </section>
-
-      <section class="explain-section source-section">
-        <div class="section-heading compact"><div><span class="workspace-eyebrow">MATERIAL ORIGINAL</span><h3>Variantes incluidas en el ejercicio</h3></div></div>
-        <p id="explain-source"></p>
-      </section>
-
-      <p class="local-note">Esta explicación se construye dentro del navegador mediante reglas de ajedrez, el FEN y la línea principal. No envía información a Internet ni utiliza inteligencia artificial.</p>
+    <main class="xp">
+      <div id="xp-cine" hidden></div>
+      <div class="xp-tablero"><div class="explain-board" id="explain-board" role="img" aria-label="Tablero de la explicación"></div></div>
+      <div class="xp-panel">
+        <div id="xp-tabs" role="tablist" aria-label="Apartados"><button type="button" role="tab" data-v="posicion">Posición</button><button type="button" role="tab" data-v="jugada">Jugada</button><button type="button" role="tab" data-v="otra"></button></div>
+        <div class="xp-mando"><button type="button" id="xp-ant" aria-label="Jugada anterior"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div id="xp-linea"></div><button type="button" id="xp-sig" aria-label="Jugada siguiente"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+        <div id="xp-texto" aria-live="polite"></div>
+      </div>
     </main>
   </article>
 </div>
@@ -1220,258 +1188,10 @@ $('error-list').onclick=e=>{const b=e.target.closest('[data-error-n]');if(b)irDe
 $('b-goal-minus').onclick=()=>{trainingGoal=Math.max(5,trainingGoal-5);localStorage.setItem('wp2_daily_goal',trainingGoal);renderPlanEntrenamiento();};
 $('b-goal-plus').onclick=()=>{trainingGoal=Math.min(50,trainingGoal+5);localStorage.setItem('wp2_daily_goal',trainingGoal);renderPlanEntrenamiento();};
 
-const NOMBRE_PIEZA={p:'peón',n:'caballo',b:'alfil',r:'torre',q:'dama',k:'rey'};
-/* Nombre de la pieza con su artículo: «el alfil», «la torre»; «un alfil», «una torre» */
-function conArticulo(t){return (t==='r'||t==='q'?'la ':'el ')+NOMBRE_PIEZA[t];}
-function conUn(t){return (t==='r'||t==='q'?'una ':'un ')+NOMBRE_PIEZA[t];}
-const VALOR_PIEZA={p:1,n:3,b:3,r:5,q:9,k:0};
-const DIR_CABALLO=[[1,2],[2,1],[2,-1],[1,-2],[-1,-2],[-2,-1],[-2,1],[-1,2]];
-const DIR_REY=[[1,1],[1,0],[1,-1],[0,1],[0,-1],[-1,1],[-1,0],[-1,-1]];
-const DIR_ALFIL=[[1,1],[1,-1],[-1,1],[-1,-1]];
-const DIR_TORRE=[[1,0],[-1,0],[0,1],[0,-1]];
-function sanEspanol(s){const M={K:'R',Q:'D',R:'T',B:'A',N:'C'};return String(s||'').replace(/^[KQRBN]/,c=>M[c]).replace(/=([QRBN])/,(t,c)=>'='+M[c]);}
-function ladoNombre(c){return c==='w'?'las blancas':'las negras';}
-function ladoTitulo(c){return c==='w'?'Blancas':'Negras';}
-function archivoN(sq){return FILES.indexOf(sq[0]);}
-function filaN(sq){return Number(sq[1]);}
-function sqXY(x,y){return x>=0&&x<8&&y>=1&&y<=8?FILES[x]+y:null;}
-function esCentro(sq){return ['c4','d4','e4','f4','c5','d5','e5','f5'].includes(sq);}
-function esCentroFuerte(sq){return ['d4','e4','d5','e5'].includes(sq);}
-function esBorde(sq){return sq[0]==='a'||sq[0]==='h'||sq[1]==='1'||sq[1]==='8';}
-function nombreFlanco(sq){const f=archivoN(sq);return f<=2?'flanco de dama':f>=5?'flanco de rey':'centro';}
-function piezasDe(game){const r=[];const b=game.board();for(let y=0;y<8;y++)for(let x=0;x<8;x++){const p=b[y][x];if(p)r.push({type:p.type,color:p.color,sq:FILES[x]+(8-y)});}return r;}
-function material(game,color){return piezasDe(game).filter(p=>p.color===color).reduce((a,p)=>a+VALOR_PIEZA[p.type],0);}
-function balanceMaterial(game,color){const e=color==='w'?'b':'w';return material(game,color)-material(game,e);}
-function peonesEnArchivo(game,file,color){return piezasDe(game).filter(p=>p.type==='p'&&p.sq[0]===file&&(!color||p.color===color)).length;}
-function apoyoPeon(game,sq,color){
-  const f=archivoN(sq),r=filaN(sq),origen=r+(color==='w'?-1:1);
-  return [f-1,f+1].some(x=>x>=0&&x<8&&game.get(FILES[x]+origen)?.type==='p'&&game.get(FILES[x]+origen)?.color===color);
-}
-function atacadoPorPeon(game,sq,colorAtacante){
-  const f=archivoN(sq),r=filaN(sq),origen=r+(colorAtacante==='w'?-1:1);
-  return [f-1,f+1].some(x=>x>=0&&x<8&&game.get(FILES[x]+origen)?.type==='p'&&game.get(FILES[x]+origen)?.color===colorAtacante);
-}
-function esPeonPasado(game,sq,color){
-  const f=archivoN(sq),r=filaN(sq),enemigo=color==='w'?'b':'w';
-  return !piezasDe(game).some(p=>p.type==='p'&&p.color===enemigo&&Math.abs(archivoN(p.sq)-f)<=1&&(color==='w'?filaN(p.sq)>r:filaN(p.sq)<r));
-}
-function esPeonAislado(game,sq,color){
-  const f=archivoN(sq);return !piezasDe(game).some(p=>p.type==='p'&&p.color===color&&Math.abs(archivoN(p.sq)-f)===1);
-}
-function controlesPieza(game,sq){
-  const pc=game.get(sq);if(!pc)return [];
-  const x=archivoN(sq),y=filaN(sq),out=[];
-  const add=(nx,ny)=>{const d=sqXY(nx,ny);if(d)out.push(d);};
-  if(pc.type==='p'){
-    const dy=pc.color==='w'?1:-1;add(x-1,y+dy);add(x+1,y+dy);return out;
-  }
-  if(pc.type==='n'){DIR_CABALLO.forEach(([dx,dy])=>add(x+dx,y+dy));return out;}
-  if(pc.type==='k'){DIR_REY.forEach(([dx,dy])=>add(x+dx,y+dy));return out;}
-  const dirs=pc.type==='b'?DIR_ALFIL:pc.type==='r'?DIR_TORRE:DIR_ALFIL.concat(DIR_TORRE);
-  for(const [dx,dy] of dirs){
-    let nx=x+dx,ny=y+dy;
-    while(true){const d=sqXY(nx,ny);if(!d)break;out.push(d);if(game.get(d))break;nx+=dx;ny+=dy;}
-  }
-  return out;
-}
-function movilidadPieza(game,sq){
-  const pc=game.get(sq);if(!pc)return [];
-  return controlesPieza(game,sq).filter(d=>!game.get(d)||game.get(d).color!==pc.color);
-}
-function objetivosRivales(game,sq){
-  const pc=game.get(sq);if(!pc)return [];
-  return controlesPieza(game,sq).filter(d=>game.get(d)&&game.get(d).color!==pc.color);
-}
-function defensoresDeCasilla(game,sq,color){
-  return piezasDe(game).filter(p=>p.color===color&&p.sq!==sq&&controlesPieza(game,p.sq).includes(sq));
-}
-function listaCasillas(arr,max=6){
-  const a=[...new Set(arr)].slice(0,max);if(!a.length)return 'ninguna casilla nueva';
-  return a.length===1?a[0]:a.slice(0,-1).join(', ')+' y '+a[a.length-1];
-}
-function listaPiezasObjetivo(game,squares,max=4){
-  const a=squares.map(s=>{const p=game.get(s);return p?(conArticulo(p.type)+' de '+s):null;}).filter(Boolean).slice(0,max);
-  return a.length?a.join(', '):'ninguna pieza rival inmediata';
-}
-function estadoColumna(game,file,color){
-  const own=peonesEnArchivo(game,file,color),all=peonesEnArchivo(game,file);
-  return all===0?'abierta':own===0?'semiabierta para '+ladoNombre(color):'con peones';
-}
-function lineasLiberadas(before,after,color,excludeSq){
-  const facts=[];
-  for(const p of piezasDe(after).filter(q=>q.color===color&&['b','r','q'].includes(q.type)&&q.sq!==excludeSq)){
-    const old=before.get(p.sq)?controlesPieza(before,p.sq):[];
-    const now=controlesPieza(after,p.sq);
-    const gained=now.filter(s=>!old.includes(s));
-    if(gained.length)facts.push({piece:conArticulo(p.type),sq:p.sq,gained});
-  }
-  return facts;
-}
-function limpiarTextoFuente(texto){
-  return String(texto||'').replace(/[�]/g,'').replace(/\s+/g,' ').trim()||'(sin variantes adicionales en el ejercicio)';
-}
-function reconstruirLinea(p){
-  const game=new Chess(p.fen),moves=[];
-  for(const u of (p.u||[])){
-    const m=game.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'});if(!m)break;moves.push(m);
-  }
-  return {game,moves};
-}
-function resumenRespuesta(p,lineMoves){
-  if(lineMoves.length<2)return 'El ejercicio solo fija la jugada '+sanEspanol(lineMoves[0]?.san||p.ln?.[0]||'')+'; no registra una respuesta obligatoria del rival.';
-  const reply=lineMoves[1],next=lineMoves[2];
-  let t='La línea principal responde con '+sanEspanol(reply.san)+', moviendo '+conArticulo(reply.piece)+' de '+reply.from+' a '+reply.to+'.';
-  if(reply.captured)t+=' Esa respuesta captura '+conUn(reply.captured)+'.';
-  if(reply.san.includes('+')||reply.san.includes('#'))t+=' Además obliga a atender al rey.';
-  if(next)t+=' El plan continúa con '+sanEspanol(next.san)+', por lo que la primera jugada debe valorarse junto con esa continuación y no de forma aislada.';
-  return t;
-}
-function resultadoLinea(p,color,lineData){
-  const inicial=new Chess(p.fen),final=lineData.game,moves=lineData.moves;
-  const antes=balanceMaterial(inicial,color),despues=balanceMaterial(final,color),capturas=moves.filter(m=>m.captured);
-  const partes=[];
-  if(final.in_checkmate())partes.push('La variante termina en jaque mate.');
-  else if(final.in_check())partes.push('La variante termina con el rey del bando que mueve bajo jaque.');
-  if(capturas.length){
-    const txt=capturas.map(m=>sanEspanol(m.san)+' elimina '+conUn(m.captured)).slice(0,4).join('; ');
-    partes.push('Cambios concretos: '+txt+'.');
-  }
-  if(despues>antes)partes.push('El balance material de '+ladoNombre(color)+' mejora en '+(despues-antes)+' punto'+(despues-antes===1?'':'s')+'.');
-  else if(despues<antes)partes.push('La línea entrega '+(antes-despues)+' punto'+(antes-despues===1?'':'s')+' de material a cambio de actividad, estructura o iniciativa.');
-  else partes.push('El balance material permanece igual; el beneficio principal es la colocación de piezas, el espacio o la estructura.');
-  if(moves.length)partes.push('La posición registrada queda después de '+sanEspanol(moves[moves.length-1].san)+'.');
-  return partes.join(' ');
-}
-function hechosDePrimeraJugada(p,before,after,move,color){
-  const enemy=color==='w'?'b':'w',from=move.from,to=move.to,pc=conArticulo(move.piece);
-  const oldCtrl=controlesPieza(before,from),newCtrl=controlesPieza(after,to),gained=newCtrl.filter(s=>!oldCtrl.includes(s));
-  const oldMob=movilidadPieza(before,from).length,newMob=movilidadPieza(after,to).length;
-  const targets=objetivosRivales(after,to),newTargets=targets.filter(s=>!objetivosRivales(before,from).includes(s));
-  const defenders=defensoresDeCasilla(after,to,color),pawnThreat=atacadoPorPeon(after,to,enemy);
-  const released=lineasLiberadas(before,after,color,to);
-  const immediate=[];
-  immediate.push(inicialMayuscula(pc)+' pasa de '+from+' a '+to+' y desde allí dispone de '+newMob+' casillas útiles frente a '+oldMob+' antes de moverse.');
-  if(gained.length)immediate.push('Añade control sobre '+listaCasillas(gained)+'.');
-  if(newTargets.length)immediate.push('Ataca de forma nueva '+listaPiezasObjetivo(after,newTargets)+'.');
-  else if(targets.length)immediate.push('Mantiene presión directa sobre '+listaPiezasObjetivo(after,targets)+'.');
-  if(defenders.length)immediate.push('La casilla '+to+' queda respaldada por '+defenders.slice(0,3).map(d=>conArticulo(d.type)+' de '+d.sq).join(', ')+'.');
-  if(pawnThreat)immediate.push('Un peón rival puede disputar '+to+', por lo que la línea comprueba si la pieza puede permanecer allí o si el salto es temporal.');
-
-  const structural=[];
-  if(move.piece==='p'){
-    const controls=controlesPieza(after,to);
-    structural.push('El peón en '+to+' controla '+listaCasillas(controls,2)+' en el '+nombreFlanco(to)+'.');
-    if(esPeonPasado(after,to,color))structural.push('Después de la jugada es un peón pasado: no quedan peones enemigos por delante en su columna ni en las adyacentes.');
-    if(apoyoPeon(after,to,color))structural.push('Forma parte de una cadena porque otro peón propio lo sostiene.');
-    if(esPeonAislado(after,to,color))structural.push('Queda aislado, de modo que su avance debe justificarse por espacio, ruptura o apertura de líneas.');
-    const doubled=peonesEnArchivo(after,to[0],color)>1;if(doubled)structural.push('La columna '+to[0]+' queda con peones doblados; la compensación debe venir de líneas abiertas o tiempos ganados.');
-    structural.push('La columna '+to[0]+' queda '+estadoColumna(after,to[0],color)+'.');
-  }else{
-    structural.push('La pieza actúa en el '+nombreFlanco(to)+(esCentro(to)?' y participa directamente en el centro.':'.'));
-    if(esCentroFuerte(to))structural.push(to+' es una casilla central fuerte desde la que la pieza puede intervenir en ambos flancos.');
-    if(esBorde(from)&&!esBorde(to))structural.push('Abandona el borde del tablero y aumenta su radio de acción.');
-    if(move.piece==='r'||move.piece==='q')structural.push('La columna '+to[0]+' está '+estadoColumna(after,to[0],color)+'.');
-  }
-  if(released.length){
-    const r=released[0];structural.push('Al vaciar '+from+', '+r.piece+' de '+r.sq+' gana acceso a '+listaCasillas(r.gained)+'.');
-  }
-  return {immediate,structural,newCtrl,gained,targets,oldMob,newMob};
-}
-function analizarEjercicioPosicional(p){
-  const u=p&&p.u&&p.u[0];
-  if(!p||!u)return {move:'—',objective:'Lectura de la posición',summary:'Este ejercicio no contiene una primera jugada registrada.',cards:[],chips:[],line:[],source:limpiarTextoFuente(p&&p.full)};
-  const from=u.slice(0,2),to=u.slice(2,4),promotion=u[4]||'q';
-  const before=new Chess(p.fen),after=new Chess(p.fen),moving=after.get(from),color=moving?moving.color:p.o,enemy=color==='w'?'b':'w';
-  const move=after.move({from,to,promotion});
-  if(!move)return {move:(p.ln&&p.ln[0])||from+'–'+to,objective:'Jugada principal',summary:'La jugada registrada no pudo reconstruirse como legal desde el FEN. Se conserva la posición y la variante original para revisión.',cards:[],chips:[],line:p.ln||[],source:limpiarTextoFuente(p.full)};
-  const lineData=reconstruirLinea(p),facts=hechosDePrimeraJugada(p,before,after,move,color);
-  const mate=lineData.game.in_checkmate(),check=move.san.includes('+')||move.san.includes('#'),capture=!!move.captured;
-  const passed=move.piece==='p'&&esPeonPasado(after,to,color),outpost=move.piece==='n'&&esCentroFuerte(to)&&!atacadoPorPeon(after,to,enemy);
-  const openFile=(move.piece==='r'||move.piece==='q')&&estadoColumna(after,to[0],color)!=='con peones';
-  const advancedRank=color==='w'?filaN(to):9-filaN(to);
-  let objective='Mejora concreta de la coordinación';
-  if(mate)objective='Convertir la ventaja en una secuencia forzada de mate';
-  else if(passed)objective='Crear o hacer avanzar un peón pasado en '+to;
-  else if(move.piece==='p'&&capture)objective='Cambiar la estructura mediante '+sanEspanol(move.san);
-  else if(move.piece==='p'&&(esCentro(to)||advancedRank>=4))objective='Ganar espacio y preparar una ruptura con '+sanEspanol(move.san);
-  else if(outpost)objective='Instalar el caballo en el puesto avanzado '+to;
-  else if(move.piece==='n')objective='Reubicar el caballo de '+from+' a '+to+' para ampliar su influencia';
-  else if(move.piece==='b')objective='Abrir o explotar la diagonal del alfil desde '+to;
-  else if(move.piece==='r'&&openFile)objective='Activar la torre en la columna '+to[0];
-  else if(move.piece==='r')objective='Mejorar la actividad de la torre en '+to;
-  else if(move.piece==='q')objective='Coordinar la dama desde '+to+' sin perder flexibilidad';
-  else if(move.piece==='k'&&move.san.startsWith('O-O'))objective='Asegurar el rey y conectar las torres';
-  else if(move.piece==='k')objective='Activar el rey hacia '+to;
-  else if(capture)objective='Eliminar en '+to+' una pieza que sostiene la posición rival';
-  else if(check)objective='Ganar un tiempo mediante jaque y mejorar la colocación';
-
-  const exact=[];
-  exact.push(inicialMayuscula(ladoNombre(color))+' juegan '+sanEspanol(move.san)+': '+conArticulo(move.piece)+' abandona '+from+' y ocupa '+to+'.');
-  if(facts.gained.length)exact.push('La diferencia verificable es que ahora controla '+listaCasillas(facts.gained)+'.');
-  if(facts.targets.length)exact.push('Desde '+to+' presiona '+listaPiezasObjetivo(after,facts.targets)+'.');
-  if(move.piece==='p')exact.push('El avance cambia las casillas '+listaCasillas(controlesPieza(after,to),2)+' y la estructura del '+nombreFlanco(to)+'.');
-  if(check)exact.push('La jugada se realiza con jaque, por lo que el rival no puede ignorarla.');
-  const summary=exact.join(' ');
-
-  const cards=[
-    {icon:'◎',title:'Efecto inmediato de '+sanEspanol(move.san),facts:facts.immediate},
-    {icon:'⌁',title:'Estructura, líneas y casillas',facts:facts.structural},
-    {icon:'↩',title:'Respuesta principal del rival',facts:[resumenRespuesta(p,lineData.moves)]},
-    {icon:'◇',title:'Qué consigue la variante',facts:[resultadoLinea(p,color,lineData)]}
-  ];
-  const chips=[LV[p.lv]||p.lv,ladoTitulo(color),sanEspanol(move.san),nombreFlanco(to)];
-  if(passed)chips.push('peón pasado');if(outpost)chips.push('puesto avanzado');if(openFile)chips.push('columna útil');if(check)chips.push('con jaque');if(capture)chips.push('captura');
-  return {move:sanEspanol(move.san),objective,summary,cards,chips:[...new Set(chips.filter(Boolean))],line:(p.ln||lineData.moves.map(m=>m.san)).map(sanEspanol),source:limpiarTextoFuente(p.full)};
-}
-function renderTableroExplicacion(p){
-  const el=$('explain-board');if(!el)return;
-  const game=new Chess(p.fen),board=game.board(),orient=p.o||'w';
-  const ranks=orient==='w'?[0,1,2,3,4,5,6,7]:[7,6,5,4,3,2,1,0];
-  const files=orient==='w'?[0,1,2,3,4,5,6,7]:[7,6,5,4,3,2,1,0];
-  let html='';
-  for(const r of ranks)for(const f of files){
-    const sq=FILES[f]+(8-r),pc=board[r][f],light=(r+f)%2===0;
-    const edgeBottom=orient==='w'?r===7:r===0,edgeLeft=orient==='w'?f===0:f===7;
-    html+='<div class="ex-sq '+(light?'l':'d')+'" data-sq="'+sq+'">';
-    if(pc)html+='<span class="ex-pc">'+PIECES[(pc.color==='w'?'w':'b')+pc.type.toUpperCase()]+'</span>';
-    if(edgeBottom)html+='<span class="ex-coord f">'+FILES[f]+'</span>';
-    if(edgeLeft)html+='<span class="ex-coord r">'+(8-r)+'</span>';
-    html+='</div>';
-  }
-  el.innerHTML=html;
-  el.setAttribute('aria-label','Posición inicial del ejercicio '+p.n+', juegan '+(p.o==='w'?'blancas':'negras'));
-  $('explain-board-meta').innerHTML='<span>Juegan '+(p.o==='w'?'blancas':'negras')+'</span><span>Orientación '+(orient==='w'?'blancas':'negras')+'</span><span>Ejercicio '+p.n+'</span>';
-  $('explain-fen').textContent='FEN: '+p.fen;
-}
-function renderExplicacion(){
-  const p=curr();if(!p)return;const x=analizarEjercicioPosicional(p);
-  $('explain-kicker').textContent='EJERCICIO '+p.n+' · '+(LV[p.lv]||p.lv);
-  $('explain-subtitle').textContent=p.ev||'';
-  $('explain-move').textContent=x.move;$('explain-objective').textContent=x.objective;$('explain-summary').textContent=x.summary;
-  $('explain-chips').innerHTML=x.chips.map(c=>'<span class="explain-chip">'+c+'</span>').join('');
-  $('explain-grid').innerHTML=x.cards.map(c=>'<article class="explain-card"><span class="card-icon">'+c.icon+'</span><h4>'+c.title+'</h4><ul class="explain-fact-list">'+c.facts.map(f=>'<li>'+f+'</li>').join('')+'</ul></article>').join('');
-  $('explain-line').innerHTML=x.line.length?x.line.map((m,i)=>'<span class="line-token '+(i===0?'key':'')+'">'+(i%2===0?Math.floor(i/2)+1+'. ':'')+m+'</span>').join(''):'<span class="error-empty">Sin línea registrada.</span>';
-  $('explain-source').textContent=x.source;
-  renderTableroExplicacion(p);
-}
-
-let explainThemeMode=localStorage.getItem('wp2_explain_theme')||'system';
-const explainMedia=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
-function aplicarTemaExplicacion(mode=explainThemeMode){
-  explainThemeMode=['light','dark','system'].includes(mode)?mode:'system';
-  const resolved=explainThemeMode==='system'?(explainMedia&&explainMedia.matches?'dark':'light'):explainThemeMode;
-  const modal=$('explain-modal');if(!modal)return;
-  modal.dataset.themeMode=explainThemeMode;modal.dataset.resolvedTheme=resolved;
-  modal.querySelectorAll('[data-explain-theme]').forEach(b=>{const active=b.dataset.explainTheme===explainThemeMode;b.classList.toggle('active',active);b.setAttribute('aria-pressed',active?'true':'false');});
-}
-$('explain-theme-switch').onclick=e=>{const b=e.target.closest('[data-explain-theme]');if(!b)return;explainThemeMode=b.dataset.explainTheme;localStorage.setItem('wp2_explain_theme',explainThemeMode);aplicarTemaExplicacion();};
-if(explainMedia){const onSystemChange=()=>{if(explainThemeMode==='system')aplicarTemaExplicacion();};if(explainMedia.addEventListener)explainMedia.addEventListener('change',onSystemChange);else if(explainMedia.addListener)explainMedia.addListener(onSystemChange);}
-aplicarTemaExplicacion();
-
+/* Explicación: ver pc2-explica.js */
 let explainHistoryActive=false;
 function abrirExplicacion(){
-  renderExplicacion();
-  aplicarTemaExplicacion();
+  PC2_EXPLICA.abrir(curr());
   abrirWorkspace('explain-modal');
   if(!explainHistoryActive){
     history.pushState(Object.assign({},history.state||{},{wp2ExplainOpen:true}),'',location.href);
@@ -1481,7 +1201,7 @@ function abrirExplicacion(){
 function cerrarExplicacion(desdeAtras=false){
   const modal=$('explain-modal');
   if(!modal||!modal.classList.contains('open'))return;
-  cerrarWorkspace('explain-modal');
+  cerrarWorkspace('explain-modal');PC2_EXPLICA.cerrar();
   if(explainHistoryActive){
     explainHistoryActive=false;
     if(!desdeAtras)history.back();
@@ -1701,6 +1421,7 @@ $('b-engine').onclick=()=>{
 };
 </script>
 
+<script src="pc2-explica.js?v=1"></script>
 <script src="pc-sistema.js?v=2"></script>
 
 <script src="pc-compartir.js?v=3"></script>
@@ -1711,7 +1432,6 @@ window.pcComentariosListos=function(){
   try{
     var p=curr();
     if(p&&$('ref-vs').textContent==='Ejercicio '+p.n)$('ref-full').textContent=(p.full||'').trim()||'(sin texto de explicación)';
-    var m=$('explain-modal');if(m&&m.classList.contains('open'))renderExplicacion();
   }catch(e){}
 };
 (function(){

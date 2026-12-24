@@ -14,44 +14,8 @@
     try{var raw=localStorage.getItem(key);return raw?JSON.parse(raw):null;}catch(e){return null;}
   }
 
-  function cargarOverridesVideosL2(){
-    if(!isL2)return;
-    try{
-      if(document.getElementById('pc-l2-exact-video-overrides'))return;
-      var script=document.createElement('script');
-      script.id='pc-l2-exact-video-overrides';
-      script.src=new URL('l2-exact-video-overrides.js',location.href).href+'?v=20260905-r5';
-      document.head.appendChild(script);
-    }catch(e){}
-  }
-
-  function cargarVideosModeloL2(){
-    if(!isL2)return;
-    try{
-      var existente=document.getElementById('pc-l2-model-videos');
-      if(existente){cargarOverridesVideosL2();return;}
-      var script=document.createElement('script');
-      script.id='pc-l2-model-videos';
-      script.src=new URL('l2-model-videos.js',location.href).href+'?v=20260905-r2';
-      script.onload=cargarOverridesVideosL2;
-      document.head.appendChild(script);
-    }catch(e){}
-  }
-
-  function cargarExplicacionesL2(){
-    if(!isL2)return;
-    try{
-      var existente=document.getElementById('pc-l2-rich-explanations');
-      if(existente){cargarVideosModeloL2();return;}
-      var script=document.createElement('script');
-      script.id='pc-l2-rich-explanations';
-      script.src=new URL('l2-rich-explanations.js',location.href).href+'?v=20261223-r7';
-      script.onload=cargarVideosModeloL2;
-      document.head.appendChild(script);
-    }catch(e){}
-  }
-
   function cargarTableroFlotanteExplicacion(){
+    if(isL2)return; /* PC2 ya lleva su tablero en la explicación */
     try{
       if(document.getElementById('pc-floating-explain-board-script'))return;
       var script=document.createElement('script');
@@ -155,7 +119,7 @@
     try{ if(typeof renderGrafica==='function') renderGrafica(); }catch(e){}
 
     if(isL2){
-      cargarExplicacionesL2();
+      
       try{
         var g=parseInt(localStorage.getItem('wp2_daily_goal'),10);
         trainingGoal=(g>=5&&g<=50)?g:10;
@@ -244,7 +208,7 @@
     pageState:pageState
   });
 
-  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){corregirBotonFlechas();cargarExplicacionesL2();cargarTableroFlotanteExplicacion();},{once:true});
-  else {corregirBotonFlechas();cargarExplicacionesL2();cargarTableroFlotanteExplicacion();}
-  window.addEventListener('load',function(){corregirBotonFlechas();cargarExplicacionesL2();cargarTableroFlotanteExplicacion();},{once:true});
+  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',function(){corregirBotonFlechas();cargarTableroFlotanteExplicacion();},{once:true});
+  else {corregirBotonFlechas();cargarTableroFlotanteExplicacion();}
+  window.addEventListener('load',function(){corregirBotonFlechas();cargarTableroFlotanteExplicacion();},{once:true});
 })();
