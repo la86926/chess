@@ -20,6 +20,8 @@ with sync_playwright() as p:
     f.evaluate("apAbrir('carlsbad','w')");f.click('#b-fin');ok(f.evaluate("document.getElementById('b-sig').disabled&&document.getElementById('b-fin').disabled&&!!state.game.get('e5')"),'«al final» lleva a la última posición')
     ok(not f.evaluate("((JSON.parse(localStorage.getItem('aa_estructuras_vistos')||'{}')).carlsbad||[]).includes('w')"),'y saltar no lo marca como terminado');f.click('#b-ini');ok(f.evaluate("document.getElementById('b-ini').disabled"),'«al principio» vuelve')
     m=f.evaluate("['b-ini','b-sig','b-ant'].map(i=>document.getElementById(i).offsetWidth)");ok(m[1]>=1.9*m[0] and m[2]>=1.9*m[0],f'‹ y › miden el doble {m}')
+    c=f.evaluate("['b-play','b-ini','b-fin','b-flip','b-sound'].map(i=>{const e=document.getElementById(i);return [e.offsetWidth,e.offsetHeight]})");ok(all(x==y for x,y in c),f'los botones de icono son cuadrados {c}')
+    o=f.evaluate("[...document.querySelectorAll('.pt-fila button')].filter(e=>e.offsetWidth).sort((a,b)=>a.getBoundingClientRect().x-b.getBoundingClientRect().x).map(e=>e.id)");ok(o==['b-motor','b-flip','b-sound','ap-ver'],f'orden de la fila: Stockfish, girar, silencio y Apartados {o}')
     r=f.evaluate("""async()=>{
       const malos=[];let pasos=0;soundOn=false;const L=t=>t.split('\\n').map(r=>r.split('|')[0].trim().replace(/[!?]+$/,''));
       for(const a of ESTRUCTURAS){
