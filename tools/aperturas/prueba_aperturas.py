@@ -66,7 +66,7 @@ with sync_playwright() as p:
     ok(f.inner_text('.ap-cab-t strong')=='Fin de la línea','avisa «Fin de la línea»')
     g.keyboard.press('ArrowRight');f.evaluate("document.querySelector('.board').focus?.()");ok(f.evaluate(R).endswith('Gambito Evans'),'las teclas tampoco se pasan')
     ok(f.locator('.ap-texto button').count()==0,'al acabar no aparece ningún botón que lleve a otro apartado')
-    f.click('#b-play');g.wait_for_timeout(200);ok(f.evaluate("state.game.history().length")<11 and f.evaluate(R).endswith('Gambito Evans'),'▶ al final repite la misma línea');f.click('#b-play')
+    f.click('#b-play');g.wait_for_timeout(200);ok(f.is_disabled('#b-ini') and f.evaluate("document.getElementById('b-play').className")=='play' and f.evaluate(R).endswith('Gambito Evans'),'Repetir deja la misma línea al principio, sin reproducir')
     ok(g.evaluate("PC_ANDROID_BACK()") is True and f.is_visible('#ap-indice'),'Atrás de Android vuelve al índice')
     ok(f.locator('.ap-fila:has-text("Gambito Evans") .hecho').count()==1,'y lo terminado lleva un visto')
     f.click('[data-ir=proxima]');ok(f.inner_text('#ap-hero h2')=='Apertura Española','abajo del índice se pasa a otra apertura')

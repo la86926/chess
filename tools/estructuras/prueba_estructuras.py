@@ -23,7 +23,7 @@ with sync_playwright() as p:
         apAbrir(a.id,p[0],p[1]);const v=state.orient;n[v]++;
         let q={f:'w',w:'w',c:'b',b:'b'}[p[0]]||a.y;
         if(p[0]==='l')q=(a.l[p[1]][3]||{}).y||a.y;
-        if(p[0]==='x'){while(!document.getElementById('b-sig').disabled&&!/s-(mala|grave|duda)/.test(document.getElementById('ap-dicho').innerHTML))document.getElementById('b-sig').click();q=state.game.turn();}
+        if(p[0]==='x'){while(!document.getElementById('b-sig').disabled&&!document.querySelector('.ap-signo:is(.mala,.grave,.duda)'))document.getElementById('b-sig').click();q=state.game.turn();}
         if(v!==q||document.querySelector('#board .sq').dataset.sq!==(q==='w'?'a8':'h1'))m.push(a.id+' '+p+' '+v);
       }
       for(const a of ESTRUCTURAS)for(const c of 'fc')for(let i=0;i<a[c].length;i++){
@@ -38,8 +38,10 @@ with sync_playwright() as p:
     E="(()=>{const b=document.getElementById('b-play');return [b.getAttribute('aria-label'),b.offsetWidth,b.offsetHeight,getComputedStyle(b.querySelector('.i-rep')).display,getComputedStyle(b.querySelector('.i-play')).display]})()"
     ok(f.evaluate(E)==['Reproducir',50,50,'none','block'],'al principio el botón dice Reproducir')
     f.click('#b-fin');ok(f.evaluate(E)==['Repetir',50,50,'grid','none'],'al terminar se convierte en Repetir y sigue cuadrado')
-    f.click('#b-play');ok(f.evaluate("document.getElementById('b-ini').disabled") and f.evaluate(E)[0]=='Pausar','Repetir empieza desde el principio');f.click('#b-play')
+    f.click('#b-play');g.wait_for_timeout(2500);ok(f.evaluate("document.getElementById('b-ini').disabled") and f.evaluate(E)==['Reproducir',50,50,'none','block'],'Repetir vuelve al principio, no reproduce y el botón queda en ▶')
+    f.click('#b-play');ok(f.evaluate(E)[0]=='Pausar','▶ reproduce');f.click('#b-play');ok(f.evaluate(E)[0]=='Reproducir','y se pausa')
     ok(f.evaluate("(()=>{for(const a of ESTRUCTURAS)for(const c of ['m','w','b','x']){apAbrir(a.id,c);for(let i=0;i<40&&!document.getElementById('b-sig').disabled;i++){document.getElementById('b-sig').click();if(/ (va|avanza|toma en|avanza a) /.test(' '+[...document.querySelectorAll('#ap-dicho p:not(.pt-oculto)')].map(e=>e.textContent).join('')+' ')&&/^(El|La) \\S+ (va a|avanza a|toma en) [a-h][1-8]/.test(document.querySelector('#ap-dicho p').textContent))return a.id+c+i;}}return ''})()")=='','ninguna jugada repite con palabras lo que ya se ve');f.evaluate("apAbrir('carlsbad','w')")
+    f.evaluate("apAbrir('francesa','w');apIr(5)");ok(f.inner_text('#ap-dicho .ap-cab-t')=='' and f.evaluate("document.querySelector('#ap-dicho p').className")=='pt-oculto','sin comentario, el recuadro queda en blanco');f.evaluate("apAbrir('carlsbad','w')")
     m=f.evaluate("['b-ini','b-sig','b-ant'].map(i=>document.getElementById(i).offsetWidth)");ok(m[1]>=1.9*m[0] and m[2]>=1.9*m[0],f'‹ y › miden el doble {m}')
     c=f.evaluate("['b-play','b-ini','b-fin','b-flip','b-sound'].map(i=>{const e=document.getElementById(i);return [e.offsetWidth,e.offsetHeight]})");ok(all(x==y for x,y in c),f'los botones de icono son cuadrados {c}')
     o=f.evaluate("[...document.querySelectorAll('.pt-fila button')].filter(e=>e.offsetWidth).sort((a,b)=>a.getBoundingClientRect().x-b.getBoundingClientRect().x).map(e=>e.id)");ok(o==['b-motor','b-flip','b-sound','ap-ver'],f'orden de la fila: Stockfish, girar, silencio y Apartados {o}')

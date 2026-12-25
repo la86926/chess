@@ -30,6 +30,7 @@ with sync_playwright() as p:
     f.click('.pt-carta[data-id="paulsen-morphy-1857"]');f.click('#pt-visto');f.click('#pt-atras');f.click('[data-f=ver]');ok(f.locator('.pt-carta').count()==1,'desmarcar la devuelve a «Por ver»')
     f.click('.pt-carta');f.click('#b-play');g.wait_for_timeout(2700);n=f.evaluate('state.game.history().length');ok(2<=n<=4,'reproduce sola (%d jugadas)'%n)
     f.click('#b-play');g.wait_for_timeout(1300);ok(f.evaluate('state.game.history().length')==n,'pausa')
+    f.click('#b-fin');ok(f.get_attribute('#b-play','aria-label')=='Repetir','al final dice Repetir');f.click('#b-play');g.wait_for_timeout(2300);ok(f.is_disabled('#b-ini') and f.get_attribute('#b-play','aria-label')=='Reproducir','Repetir vuelve al principio sin reproducir');[f.click('#b-sig') for _ in range(n)]
     f.click('#b-ant');ok(f.evaluate('state.game.history().length')==n-1,'retrocede una');f.click('#b-sig');ok(f.evaluate('state.game.history().length')==n,'avanza una')
     f.click('#b-clave');g.wait_for_timeout(1300);ok(f.locator('.pt-escena').count()==1,'la jugada brillante se anima')
     g.wait_for_timeout(2300);ok(f.evaluate("state.game.history().length")==34 and f.locator('.pt-clave').count()==1 and f.locator('.pt-escena').count()==0 and f.evaluate("getComputedStyle(cellOf('f3').querySelector('.pc')).visibility")=='visible','queda el sello !! y la pieza en su sitio')

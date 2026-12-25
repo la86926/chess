@@ -180,7 +180,7 @@
   function tocar(){
     if(reloj){parar();return;}
     if(V.rama())ir(ptr,true);
-    if(ptr>=abierta.s.length)ir(0,true);
+    if(ptr>=abierta.s.length){ir(0,true);return;} /* Repetir: vuelve al principio y espera a ▶ */
     /* se detiene más en la jugada brillante */
     (function sigue(){reloj=setTimeout(()=>{ir(ptr+1);if(reloj)sigue();},ptr===abierta.c?5200:ptr?1900:700);})();
     pintarPlay();

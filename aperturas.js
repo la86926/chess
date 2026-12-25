@@ -256,9 +256,8 @@
     const n=p.h.length,san=p.h[n-1],idea='ofc'.includes(ap.c),esJugada=k>0&&!p.nota&&!idea,final=k===lista.length-1,s=SIGNO[p.s];
     $('ap-texto').className='ap-texto c-'+ap.c;
     const cab=esJugada?'<b class="ap-san">'+PT.numero(p.F,n)+figurina(san)+'</b>'+(s?'<em class="s-'+s[0]+'">'+s[1]+'</em>':''):'<b>'+(idea?'Idea '+(k+1):p.nota?'Recuerda':'Inicio')+'</b>';
-    const sola=!p.t;let i=0; /* sin explicación solo se ve la jugada, en grande; lo que ya muestra el tablero se dice al lector de pantalla */
-    $('ap-dicho').classList.toggle('sola',sola);
-    $('ap-dicho').innerHTML='<div class="ap-cab-t">'+cab+(final?'<strong>'+svg(IC.bien)+ap.fin+'</strong>':'<small>'+(k+1)+' de '+lista.length+'</small>')+'</div>'+(sola?'<p class="pt-oculto">'+esc(decir(san))+'</p>':'<p>'+esc(p.t).split(' ').map(w=>'<span style="--i:'+(i++)+'">'+w+'</span>').join(' ')+'</p>');
+    const sola=!p.t;let i=0; /* sin explicación el recuadro queda en blanco (solo avisa el final); lo que ya muestra el tablero se dice al lector de pantalla */
+    $('ap-dicho').innerHTML='<div class="ap-cab-t">'+(sola?'':cab)+(final?'<strong>'+svg(IC.bien)+ap.fin+'</strong>':sola?'':'<small>'+(k+1)+' de '+lista.length+'</small>')+'</div>'+(sola?'<p class="pt-oculto">'+esc(decir(san))+'</p>':'<p>'+esc(p.t).split(' ').map(w=>'<span style="--i:'+(i++)+'">'+w+'</span>').join(' ')+'</p>');
     $('pt-partida').classList.toggle('acabo',final);
   }
   /* reserva el alto del texto más largo del apartado: así los controles no se mueven bajo el dedo */
@@ -379,7 +378,7 @@
     manoLista();
     if(reloj){parar();return;}
     if(V.rama())ir(k,true);
-    if(!lista[k+1]){if(lista.length>1)ir(0,true);else return;}
+    if(!lista[k+1]){if(lista.length>1)ir(0,true);return;} /* Repetir: vuelve al principio y espera a ▶ */
     (function sigue(primera){reloj=setTimeout(()=>{
       if(!abierta)return;
       ir(k+1);if(lista[k+1])sigue();else parar();

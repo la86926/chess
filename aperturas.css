@@ -73,7 +73,6 @@ html[data-piel][data-seccion="ap"]{--c-sec:var(--c-ap);--c-sec-t:var(--c-rosa);-
 .ap-cab-t em{padding:.12rem .55rem;border-radius:999px;font-style:normal;font-size:.78rem;font-weight:660;color:#fff;background:var(--s,#12A07F);animation:ap-salta .4s cubic-bezier(.3,1.6,.5,1) .25s both}
 .s-brillante,.ap-signo.brillante{--s:#0F857B}.s-buena,.ap-signo.buena{--s:#13805F}.s-mala,.ap-signo.mala{--s:#C2541B}.s-grave,.ap-signo.grave{--s:#C42341}.s-duda,.ap-signo.duda{--s:#8A6400}
 .ap-dicho p{margin:.3rem 0 0;font-size:1.14rem;font-weight:520;line-height:1.42;letter-spacing:-.01em;color:var(--c-tinta);text-wrap:pretty}
-.ap-dicho.sola .ap-san{font-size:1.75rem;line-height:1.5;letter-spacing:-.01em}
 .ap-dicho p span{display:inline-block;animation:ap-palabra .38s cubic-bezier(.22,1,.36,1) calc(var(--i)*32ms) both}
 
 /* dibujos sobre el tablero */
