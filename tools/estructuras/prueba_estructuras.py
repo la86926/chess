@@ -17,6 +17,9 @@ with sync_playwright() as p:
     ok(f.inner_text('#pt-total')=='El erizo','enlace directo a una estructura')
     ok(f.evaluate("state.orient")=='b','se ve del lado de quien la forma')
     ok(f.locator('.ap-fila .ap-mano').count()==1,'la mano enseña a tocar un apartado')
+    f.evaluate("apAbrir('carlsbad','w')");f.click('#b-fin');ok(f.evaluate("document.getElementById('b-sig').disabled&&document.getElementById('b-fin').disabled&&!!state.game.get('e5')"),'«al final» lleva a la última posición')
+    ok(not f.evaluate("((JSON.parse(localStorage.getItem('aa_estructuras_vistos')||'{}')).carlsbad||[]).includes('w')"),'y saltar no lo marca como terminado');f.click('#b-ini');ok(f.evaluate("document.getElementById('b-ini').disabled"),'«al principio» vuelve')
+    m=f.evaluate("['b-ini','b-sig','b-ant'].map(i=>document.getElementById(i).offsetWidth)");ok(m[1]>=1.9*m[0] and m[2]>=1.9*m[0],f'‹ y › miden el doble {m}')
     r=f.evaluate("""async()=>{
       const malos=[];let pasos=0;soundOn=false;const L=t=>t.split('\\n').map(r=>r.split('|')[0].trim().replace(/[!?]+$/,''));
       for(const a of ESTRUCTURAS){
