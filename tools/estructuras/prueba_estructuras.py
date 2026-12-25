@@ -17,6 +17,22 @@ with sync_playwright() as p:
     ok(f.inner_text('#pt-total')=='El erizo','enlace directo a una estructura')
     ok(f.evaluate("state.orient")=='b','se ve del lado de quien la forma')
     ok(f.locator('.ap-fila .ap-mano').count()==1,'la mano enseña a tocar un apartado')
+    r=f.evaluate("""async()=>{
+      const m=[],n={w:0,b:0},cor={w:0,b:0};
+      for(const a of ESTRUCTURAS)for(const p of ['m','o','f','w','c','b','x'].concat(a.l.map((l,i)=>['l',i]))){
+        apAbrir(a.id,p[0],p[1]);const v=state.orient;n[v]++;
+        let q={f:'w',w:'w',c:'b',b:'b'}[p[0]]||a.y;
+        if(p[0]==='l')q=(a.l[p[1]][3]||{}).y||a.y;
+        if(p[0]==='x'){while(!document.getElementById('b-sig').disabled&&!/s-(mala|grave|duda)/.test(document.getElementById('ap-dicho').innerHTML))document.getElementById('b-sig').click();q=state.game.turn();}
+        if(v!==q||document.querySelector('#board .sq').dataset.sq!==(q==='w'?'a8':'h1'))m.push(a.id+' '+p+' '+v);
+      }
+      for(const a of ESTRUCTURAS)for(const c of 'fc')for(let i=0;i<a[c].length;i++){
+        if(!/^-?[>~]?[a-h]/.test(a[c][i][1]))continue;apAbrir(a.id,c);apIr(i);await new Promise(r=>setTimeout(r,230));
+        const x=a[c][i][1].split(' ')[0].replace(/[->~]/g,''),z=state.game.get(x.slice(0,2)),g=document.querySelector('.ap-dibujo g');if(!z||!g)continue;
+        cor[z.color]++;if(g.classList.contains('mia')!==(z.color===state.orient))m.push('color '+a.id+c+i);
+      }
+      return {m,n,cor};}""")
+    ok(not r['m'],f"cada apartado se mira desde quien lo gana y sus flechas van en verde {r}")
     f.evaluate("apAbrir('carlsbad','w')");f.click('#b-fin');ok(f.evaluate("document.getElementById('b-sig').disabled&&document.getElementById('b-fin').disabled&&!!state.game.get('e5')"),'«al final» lleva a la última posición')
     ok(not f.evaluate("((JSON.parse(localStorage.getItem('aa_estructuras_vistos')||'{}')).carlsbad||[]).includes('w')"),'y saltar no lo marca como terminado');f.click('#b-ini');ok(f.evaluate("document.getElementById('b-ini').disabled"),'«al principio» vuelve')
     m=f.evaluate("['b-ini','b-sig','b-ant'].map(i=>document.getElementById(i).offsetWidth)");ok(m[1]>=1.9*m[0] and m[2]>=1.9*m[0],f'‹ y › miden el doble {m}')
