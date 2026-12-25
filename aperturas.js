@@ -85,7 +85,7 @@
     return a[p.c].map(x=>({h:x[3]?[]:x[2]===undefined?a.s:a.s.slice(0,x[2]),t:x[0],d:x[1]||'',F:x[3]}));
   }
   const PIEZA={N:'El caballo',B:'El alfil',R:'La torre',Q:'La dama',K:'El rey'};
-  /* lo que se dice cuando la jugada no trae explicación */
+  /* lo que oye el lector de pantalla cuando la jugada no trae explicación */
   function decir(san){
     const mate=san.includes('#'),fin=mate?' Jaque mate.':san.includes('+')?', con jaque.':'.';
     if(san.startsWith('O-O'))return (san.startsWith('O-O-O')?'Enroque largo':'Enroque corto')+(mate?'.'+fin:fin);
@@ -246,7 +246,7 @@
     const r=V.rama();
     $('b-ini').disabled=$('b-ant').disabled=!r&&k===0;
     $('b-sig').disabled=r?r.n===r.m.length:k===lista.length-1;
-    $('b-fin').disabled=!r&&k===lista.length-1;
+    $('b-fin').disabled=!r&&k===lista.length-1;pintarPlay();
   }
 
   /* ---------- texto ---------- */
@@ -256,8 +256,9 @@
     const n=p.h.length,san=p.h[n-1],idea='ofc'.includes(ap.c),esJugada=k>0&&!p.nota&&!idea,final=k===lista.length-1,s=SIGNO[p.s];
     $('ap-texto').className='ap-texto c-'+ap.c;
     const cab=esJugada?'<b class="ap-san">'+PT.numero(p.F,n)+figurina(san)+'</b>'+(s?'<em class="s-'+s[0]+'">'+s[1]+'</em>':''):'<b>'+(idea?'Idea '+(k+1):p.nota?'Recuerda':'Inicio')+'</b>';
-    const t=p.t||decir(san);let i=0;
-    $('ap-dicho').innerHTML='<div class="ap-cab-t">'+cab+(final?'<strong>'+svg(IC.bien)+ap.fin+'</strong>':'<small>'+(k+1)+' de '+lista.length+'</small>')+'</div><p'+(p.t?'':' class="simple"')+'>'+esc(t).split(' ').map(w=>'<span style="--i:'+(i++)+'">'+w+'</span>').join(' ')+'</p>';
+    const sola=!p.t;let i=0; /* sin explicación solo se ve la jugada, en grande; lo que ya muestra el tablero se dice al lector de pantalla */
+    $('ap-dicho').classList.toggle('sola',sola);
+    $('ap-dicho').innerHTML='<div class="ap-cab-t">'+cab+(final?'<strong>'+svg(IC.bien)+ap.fin+'</strong>':'<small>'+(k+1)+' de '+lista.length+'</small>')+'</div>'+(sola?'<p class="pt-oculto">'+esc(decir(san))+'</p>':'<p>'+esc(p.t).split(' ').map(w=>'<span style="--i:'+(i++)+'">'+w+'</span>').join(' ')+'</p>');
     $('pt-partida').classList.toggle('acabo',final);
   }
   /* reserva el alto del texto más largo del apartado: así los controles no se mueven bajo el dedo */
@@ -368,21 +369,22 @@
   }
 
   /* ---------- reproducir el apartado: se detiene al acabarlo ---------- */
-  function parar(){clearTimeout(reloj);reloj=null;$('b-play').classList.remove('on');$('b-play').setAttribute('aria-label','Reproducir');}
+  function parar(){clearTimeout(reloj);reloj=null;pintarPlay();}
+  const pintarPlay=()=>PT.pintarPlay(!!reloj,!!abierta&&lista.length>1&&k===lista.length-1);
   function duracion(p){
     const n=p.d?p.d.split(/\s+/).length:0;
-    return (p.t?1950+p.t.length*47:1700)+n*430+(p.d.includes('>')?1500:0)+(p.d[0]==='^'?900:0)+(p.s==='!!'?1600:0);
+    return (p.t?1950+p.t.length*47:1500)+n*430+(p.d.includes('>')?1500:0)+(p.d[0]==='^'?900:0)+(p.s==='!!'?1600:0);
   }
   function tocar(){
     manoLista();
     if(reloj){parar();return;}
     if(V.rama())ir(k,true);
     if(!lista[k+1]){if(lista.length>1)ir(0,true);else return;}
-    $('b-play').classList.add('on');$('b-play').setAttribute('aria-label','Pausar');
     (function sigue(primera){reloj=setTimeout(()=>{
       if(!abierta)return;
       ir(k+1);if(lista[k+1])sigue();else parar();
     },primera?900:duracion(lista[k]));})(k===0);
+    pintarPlay();
   }
 
   /* ---------- la primera vez, una mano enseña qué tocar: un apartado y luego ▶ ---------- */

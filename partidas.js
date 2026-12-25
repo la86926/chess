@@ -175,20 +175,21 @@
     if(k===p.s.length){parar();if(!salto)marcar(p.id,true);} /* al saltar al final no se da por vista */
   }
   /* ---------- jugada brillante ---------- */
-  function parar(){clearTimeout(reloj);reloj=null;$('b-play').classList.remove('on');$('b-play').setAttribute('aria-label','Reproducir');}
+  function parar(){clearTimeout(reloj);reloj=null;pintarPlay();}
+  const pintarPlay=()=>PT.pintarPlay(!!reloj,!!abierta&&ptr===abierta.s.length);
   function tocar(){
     if(reloj){parar();return;}
     if(V.rama())ir(ptr,true);
     if(ptr>=abierta.s.length)ir(0,true);
-    $('b-play').classList.add('on');$('b-play').setAttribute('aria-label','Pausar');
     /* se detiene más en la jugada brillante */
     (function sigue(){reloj=setTimeout(()=>{ir(ptr+1);if(reloj)sigue();},ptr===abierta.c?5200:ptr?1900:700);})();
+    pintarPlay();
   }
   function botones(){
     const x=V.rama();
     $('b-ant').disabled=$('b-ini').disabled=ptr===0&&!x;
     $('b-sig').disabled=x?x.n===x.m.length:ptr===abierta.s.length;
-    $('b-fin').disabled=!x&&ptr===abierta.s.length;
+    $('b-fin').disabled=!x&&ptr===abierta.s.length;pintarPlay();
   }
   function pintarVisto(){
     if(!abierta)return;const v=vista(abierta.id),b=$('pt-visto');

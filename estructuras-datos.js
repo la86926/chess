@@ -218,9 +218,9 @@ f3 | Y echa al caballo negro de su casilla. | -f3e4
 Nef6`,z:'Con e5 ocupada y e4 vigilada, el muro solo puede esperar.'},
 c:[['Plantar un caballo en e4.','f6e4'],['Mover el caballo y llevar la torre a h6.','>f6e4 >f8f6h6'],['Sacar el alfil malo por d7, e8 y h5.','>c8d7e8h5']],
 b:{n:'El alfil malo sale al aire',i:'El alfil de c8 está detrás del muro. Hay un camino para sacarlo.',m:`Nbd2
-Bd7 | Primer paso.
+Bd7
 Ne5
-Be8 | Segundo paso. | e8h5
+Be8 | | e8h5
 Ndf3
 Bh5 | Ya está fuera, frente al caballo de f3. | h5f3
 Nd3
@@ -378,7 +378,7 @@ Nf5
 Bxf5
 Bxf5
 Qb6
-e4! | Llegó el momento. | e4d5
+e4! | | e4d5
 dxe4
 fxe4
 Rd8
@@ -535,7 +535,7 @@ Qxe4
 Nf6 | | f6e4
 Qe2
 Qd5
-Ne5 | El caballo toma su casilla. | -e5f7
+Ne5 | | -e5f7
 Qe4
 Qxe4
 Nxe4
@@ -701,7 +701,7 @@ Rac8 | | ~c8c4
 Kh1
 Qb8
 f4 | Las blancas se estiran.
-d5! | Ahora sí. | d5e4 d5c4`,z:'Las piezas negras estaban detrás de sus peones, esperando justo esto.'},
+d5! | | d5e4 d5c4`,z:'Las piezas negras estaban detrás de sus peones, esperando justo esto.'},
 x:{n:'Saltar con el rey en el centro',a:'c4 c5 Nf3 Nf6 Nc3 e6 g3 b6 Bg2 Bb7 O-O Be7 d4 cxd4 Qxd4 d6 Rd1 a6 b3 Nbd7 e4',i:'¿Por qué esperar si ya se puede jugar b5?',m:`b5? | Todavía no hay torres detrás.
 cxb5
 axb5

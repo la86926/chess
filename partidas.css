@@ -104,11 +104,20 @@ html[data-modo="oscuro"] .pt-jug b{background:color-mix(in srgb,var(--c-id) 20%,
 .pt-ctrl button,.pt-mini{display:grid;place-items:center;flex:0 1 50px;min-width:0;height:50px;padding:0;border:0;border-radius:15px;background:var(--c-relleno);color:var(--c-tinta);touch-action:manipulation;transition:transform .15s,background .2s}
 .pt-ctrl :is(#b-ant,#b-sig){flex:1 1 100px}
 :is(.pt-ctrl button,.pt-mini):active{transform:scale(.94)}
-.pt-ctrl button:disabled{opacity:.35}
 :is(.pt-ctrl,.pt-mini) svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+/* las flechas que funcionan llevan el color del tema; las apagadas, un gris tenue */
+.pt-ctrl button:not(.play){background:color-mix(in srgb,var(--c-tinta) 9%,color-mix(in srgb,var(--dark,#7AA4BB) 56%,var(--c-papel)));color:var(--c-tinta)}
+.pt-ctrl button:not(.play) svg{stroke-width:2.4}
+.pt-ctrl button:not(.play):disabled{background:color-mix(in srgb,var(--c-tinta) 5%,transparent);color:color-mix(in srgb,var(--c-tinta) 26%,transparent)}
 .pt-ctrl .play{flex:0 0 50px;background:var(--c-tinta);color:var(--c-papel)}
 .pt-ctrl .play .i-play{fill:currentColor}
-.pt-ctrl .play .i-pausa,.pt-ctrl .play.on .i-play,#b-sound .off,#b-sound.mudo .on{display:none}
+.pt-ctrl .play .i-rep{display:none;place-items:center;gap:.12rem;font-size:.66rem;font-weight:660;line-height:1;letter-spacing:-.005em}
+.pt-ctrl .play .i-rep svg{width:19px;height:19px;stroke-width:2.3}
+.pt-ctrl .play.fin .i-rep{display:grid;animation:pt-asoma .35s cubic-bezier(.22,1,.36,1)}
+.pt-ctrl .play.fin .i-rep svg{animation:pt-vuelta .6s cubic-bezier(.22,1,.36,1)}
+@keyframes pt-asoma{from{opacity:0;transform:scale(.8)}}
+@keyframes pt-vuelta{from{transform:rotate(200deg)}}
+.pt-ctrl .play .i-pausa,.pt-ctrl .play:is(.on,.fin) .i-play,#b-sound .off,#b-sound.mudo .on{display:none}
 .pt-ctrl .play.on .i-pausa,#b-sound.mudo .off{display:block}
 .clave[hidden]{display:none}
 .clave .pt-bang{width:33px;height:33px}
@@ -190,7 +199,7 @@ html[data-modo="oscuro"] .pt-jug b{background:color-mix(in srgb,var(--c-id) 20%,
 .pt-nav{display:grid;grid-template-columns:1fr 1fr;gap:.6rem}
 .pt-nav .btn{justify-content:center;min-height:48px;font-weight:600}
 .pt-carta:focus-visible,.pt-fav:focus-visible,.pt-persona:focus-visible,.pt-partida button:focus-visible,.pt-volver:focus-visible,.pt-filtro button:focus-visible,.pt-poner:focus-visible,.pt-enlace:focus-visible{outline:2px solid var(--c-sec);outline-offset:2px}
-@media(hover:hover){.pt-carta:hover{transform:translateY(-2px);box-shadow:0 0 0 .5px var(--c-linea2),var(--c-s2)}.pt-persona:hover{background:var(--c-relleno)}:is(.pt-ctrl button:not(.play),.pt-mini):hover:not(:disabled){background:var(--c-relleno2)}}
+@media(hover:hover){.pt-carta:hover{transform:translateY(-2px);box-shadow:0 0 0 .5px var(--c-linea2),var(--c-s2)}.pt-persona:hover{background:var(--c-relleno)}.pt-mini:hover{background:var(--c-relleno2)}.pt-ctrl button:not(.play):hover:not(:disabled){background:color-mix(in srgb,var(--dark,#7AA4BB) 68%,var(--c-papel))}}
 /* en el teléfono, los videos van justo debajo del tablero */
 @media(max-width:880px){.pt-partida .pt-video{order:-1}.pt-partida{grid-template-columns:minmax(0,1fr)}.pt-partida .sidecol{max-width:620px;width:100%;margin:0 auto}}
 @media(max-width:600px){
@@ -208,7 +217,7 @@ html[data-modo="oscuro"] .pt-jug b{background:color-mix(in srgb,var(--c-id) 20%,
   .pt-fila #b-motor{flex:1 0 max-content}
   .pt-vec{flex:0 0 auto}
 }
-@media(prefers-reduced-motion:reduce){.pt-carta,.pt-ctrl button,.pt-mini,.pt-poner i{transition:none}}
+@media(prefers-reduced-motion:reduce){.pt-carta,.pt-ctrl button,.pt-mini,.pt-poner i{transition:none}.play .i-rep,.play .i-rep svg{animation:none!important}}
 /* en computadora, tablero, nombres y controles caben juntos en la pantalla */
 @media(min-width:881px){.pt-partida .boardcol{max-width:max(400px,min(620px,calc(100dvh - 235px)))}}
 @media(max-width:480px){#pt-orden{width:100%}#pt-orden button{flex:1 1 auto;padding:0 .3rem}}

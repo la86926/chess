@@ -1,6 +1,7 @@
 /* Chess de L · cambios de cada versión, de la más nueva a la más antigua.
    En cada versión nueva se agrega una entrada aquí y se repite en version.json («novedades»). */
 window.C17_CAMBIOS=[
+  {v:'2.0.37',f:'25 dic 2026',c:['Corrección de errores']},
   {v:'2.0.36',f:'24 dic 2026',c:['Corrección de errores']},
   {v:'2.0.35',f:'24 dic 2026',c:['Nueva sección Estructuras de peones: 16 estructuras y cómo jugarlas con cada color','Botones ‹ y › más grandes en Partidas, Aperturas y Estructuras','Botón nuevo para ir directo a la última posición','Anterior y Siguiente de Partidas toman el color de tu tema']},
   {v:'2.0.34',f:'24 dic 2026',c:['Aprende Ajedrez: animaciones nuevas en las 219 lecciones, una señal a la vez','Se ve quién ataca, quién defiende y por qué el rey no puede escapar','La regla del cuadrado: ahora trazas con el dedo la diagonal del peón']},
