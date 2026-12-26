@@ -20,7 +20,7 @@ self.SW_LISTA={
 "c17/actualizar.js?v=4": "95a7d9d5c8",
 "c17/apple-touch-icon.png": "e2458811bf",
 "c17/caballo.svg": "30dc9fcc06",
-"c17/cambios.js": "df2cffb9e3",
+"c17/cambios.js": "bd3ea3dad9",
 "c17/fav-16.png": "61e904ebb1",
 "c17/fav-32.png": "df02fda605",
 "c17/fav-48.png": "cdb9a5835b",

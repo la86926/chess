@@ -1,9 +1,9 @@
 {
   "v": "2.0.39",
   "novedades": [
-    "Las mejores partidas, Aperturas y Estructuras ahora explican el porqué de las jugadas importantes",
-    "Los planes y las casillas de cada explicación se animan en el tablero",
-    "Las explicaciones se escriben solas mientras avanzas",
-    "En Estructuras, solo quedan los peones y las piezas del plan"
+    "Mejores explicaciones en Las mejores partidas, Aperturas y Estructuras: ahora dicen el porqué de cada jugada importante",
+    "Los planes se animan en el tablero y las explicaciones se escriben solas",
+    "En Estructuras, solo quedan los peones y las piezas del plan",
+    "Corrección de errores"
   ]
 }
