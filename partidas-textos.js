@@ -916,7 +916,7 @@ window.PARTIDAS_TEXTOS={
     47:'Amenaza mate en h7. Si toman el caballo, la dama entra en h5. | g6h7 h6g5 g6h5'
   },
   'polugaevsky-tal-1969':{
-    0:'El peón de d4 parece débil. Polugaevsky lo usará para abrir el ataque.',
+    0:'El peón de d4 parece débil. Polugaevsky lo usará para abrir el ataque. | *d4',
     31:'Da el peón para despejar la diagonal de su alfil. | e6d5 ~d3h7',
     33:'Ahora el alfil ya ve h7. | d3h7',
     35:'La dama sale del ataque camino de h4. | >f4h4',
@@ -931,7 +931,7 @@ window.PARTIDAS_TEXTOS={
   },
   'tal-suetin-1969':{
     0:'Suetin demora su enroque, y Tal lo nota enseguida.',
-    21:'Mira f7 cuando todavía nadie enrocó. | h5f7',
+    21:'Mira f7 cuando todavía nadie enrocó: el caballo de g6 apenas tapa. | h5g6 ~h5f7',
     31:'Ataca dos piezas y abre la columna f. | f5e6 f5g6',
     35:'Ataca a la dama y no la dejan en paz. | e6c7 f7e6',
     37:'La torre ya mira f7. | f1f7 e6f7',
@@ -940,7 +940,7 @@ window.PARTIDAS_TEXTOS={
     41:'Sigue Af5+: el rey queda solo contra torres y alfiles. | f7e8 >d3f5'
   },
   'larsen-spassky-1970':{
-    0:'Larsen empieza con 1.b3. Sus alfiles miran lejos, pero su rey se queda en casa.',
+    0:'Larsen empieza con 1.b3. Sus alfiles miran lejos, pero su rey se queda en casa. | *b3',
     8:'Echa al caballo y gana espacio. | e4f3',
     12:'Toma hacia afuera para abrir la columna d. | d8d2',
     19:'Debilita justo las casillas que rodean a su rey. | !g3 !e3',
@@ -967,7 +967,7 @@ window.PARTIDAS_TEXTOS={
   },
   'fischer-larsen-1971':{
     0:'Larsen busca una lucha abierta. Fischer aprovechará que su rey tarda en ponerse a salvo.',
-    20:'Cierra el centro, pero deja libre la diagonal a3-f8. | c4d3 *a3',
+    20:'Cierra el centro, pero deja libre la diagonal a3-f8. | c4d3 *a3 *f8',
     25:'El alfil la ocupa: el rey negro ya no puede enrocar corto. | a3f8 !e8',
     33:'Ata al caballo delante de su rey. | h5g6 ~h5e8',
     35:'Prepara f5. | >f4f5',
@@ -980,7 +980,7 @@ window.PARTIDAS_TEXTOS={
     81:'Ataca a la dama y deja correr al peón. | b6c5 >a6a7'
   },
   'mundial-1972':{
-    0:'Fischer, que casi siempre abría con el peón de rey, sorprende con 1.c4.',
+    0:'Fischer, que casi siempre abría con el peón de rey, sorprende con 1.c4. | *c4',
     19:'Cambia piezas para dejar fijo el peón de d5. | *d5',
     25:'Ata al peón de c5: detrás está la dama. | a3c5 ~a3e7',
     27:'Provoca a6, que dejará débil ese lado. | !a6 !b7',
@@ -1009,7 +1009,7 @@ window.PARTIDAS_TEXTOS={
     81:'Ataca la torre. Karpov gana y sigue siendo campeón. | b6a7'
   },
   'mundial-1981':{
-    0:'El peón de d4 quedará solo. Karpov enseñará cómo se ataca.',
+    0:'El peón de d4 quedará solo. Karpov enseñará cómo se ataca. | !d4',
     19:'Aquí nace la debilidad: ningún peón podrá cuidar d4. | !d4',
     22:'Cambia piezas: con menos piezas, el peón solo pesa menos y sufre más. | e7h4',
     34:'Sigue cambiando. | c6e4',
@@ -1018,7 +1018,7 @@ window.PARTIDAS_TEXTOS={
     58:'Tres piezas en la misma columna. | d5d4 ~d7d4 ~d8d4',
     62:'Abre otro lado: las blancas no pueden atender los dos. | >b5b4',
     70:'Golpea a d4, que está atado a cuidar la columna. | e5d4',
-    72:'El peón no puede tomar: dejaría sola a la torre de d2. | d4e5 ~d5d2',
+    72:'El peón no puede tomar: dejaría sola a la torre de d2. | d4e5 ~d8d2',
     76:'Se queda con la segunda fila.',
     78:'Deja la torre: amenaza mate en g2. | c6g2',
     86:'El rey blanco se quedó sin peones que lo cuiden. | d5h1'
@@ -1041,7 +1041,7 @@ window.PARTIDAS_TEXTOS={
     41:'Segundo alfil: el rey se queda sin pared. | g8g7',
     43:'Con calma: el caballo cierra el paso a la dama negra. | e5f7 >e2g4',
     47:'Amenaza mate en f7. | f5f7 e5f7',
-    49:'Abre la columna para la torre. | d7f8 d5d8',
+    49:'Abre la columna para la torre. | d7f8 ~d5d8',
     57:'Llega la pieza que faltaba. | >d3g3',
     65:'Cada jaque lo empuja más adentro. | g4f5',
     69:'El rey negro terminó en f3, entre las piezas blancas. | b3f3'
@@ -1060,5 +1060,146 @@ window.PARTIDAS_TEXTOS={
     68:'Rey y dama a la vez. | f2h1 f2d3',
     74:'Deja la dama: lo que importa es la última fila. | d3e3 c1d1 ~c1h1',
     80:'Aquí termina: las torres entran por la primera fila. | e1h1'
+  },
+  'mundial-1986':{
+    0:'El duelo está empatado y quedan pocas partidas.',
+    25:'Acepta un peón solo en el centro a cambio de piezas activas. | *d4 /e1e8',
+    37:'Gana tiempo contra el alfil. | f4f5',
+    55:'Cambia para que quede un gran caballo contra un alfil encerrado. | >f3e5 !g6',
+    57:'Ningún peón puede echarlo de aquí. | d4e5 *e5',
+    71:'Gana un peón mientras las piezas negras miran a otro lado. | *a4',
+    77:'La torre domina la séptima fila. | b7f7',
+    81:'Kasparov la dejó escrita en un sobre al aplazar la partida: amenaza jaque en f8. | >d7f8',
+    83:'El rey sale y ya no puede volver. | f8h7 !g8',
+    85:'Ofrece la torre para alejar a la torre negra. | b4d4',
+    91:'Amenaza De3+ y mate. Karpov se rindió. | >d4e3'
+  },
+  'mundial-1987':{
+    0:'Kasparov necesita ganar esta última partida. No ataca: hace jugar a Karpov con el reloj en contra.',
+    19:'Evita cambios: quiere una partida larga, con muchas piezas. | b2f6',
+    61:'Da el peón de a4 para activar caballo y dama. | a7a4 e5f7',
+    67:'La dama entra por detrás. | d8g8',
+    69:'Quita la pared del rey. | f7h6',
+    75:'Ata al caballo delante de su rey. | e4g6 ~e4h7',
+    79:'Un peón de más, con todos los peones en el mismo lado. Alcanza si hay paciencia. | *b6',
+    89:'Fija los peones negros. | >h4h5 !g6',
+    113:'Le quita más casillas al caballo de f8. | e5f6 e5d6',
+    115:'El alfil ataca los peones por detrás. | e8g6',
+    117:'Dama y alfil trabajan juntos contra el rey. | f7g6 f7f8',
+    127:'Las negras no tienen jugadas buenas. Kasparov empató el duelo y siguió siendo campeón.'
+  },
+  'mundial-1990':{
+    0:'Una Española donde los dos preparan su golpe durante muchas jugadas.',
+    33:'La torre va a salir por la tercera fila. | >a3e3',
+    34:'Las negras abren la columna f. | f5e4',
+    37:'El caballo va hacia el rey. | >h2g4',
+    43:'El alfil apunta a la gran diagonal. | b2f6 ~b2g7',
+    47:'Aquí está la torre que salió por a3. | g3g7',
+    49:'Todas las piezas blancas miran al rey. | g4h6',
+    51:'Da el caballo para abrir el enroque. | g7h6 b2g7',
+    53:'Deja el alfil de b2 atacado: importa g7. | c3b2 f5g7',
+    57:'La dama llega con jaque. | h4h8',
+    61:'Una jugada tranquila en pleno ataque: quita al rey de los jaques. | *h2',
+    63:'Amenaza mate en f7; si la dama toma el caballo, la torre la gana. | e5g5 >g5f7',
+    67:'Da la dama para recuperarla con jaque. | h6h8 >g5f7',
+    81:'Cuando todo se calma, las blancas tienen torre de más.'
+  },
+  'short-timman-1991':{
+    0:'El rey blanco hará algo que casi nadie se atreve a hacer: ir él mismo a dar mate.',
+    41:'La dama mira h7 y prepara Ah6. | h4h7 >e3h6',
+    45:'Quiere cambiar al alfil que cuida al rey. | h6g7',
+    47:'Si toman la torre, la dama entra en la última fila y da mate. | e8d8 h4d8',
+    51:'La torre se instala en la séptima. | d7f7 d7c7',
+    55:'Le quita e4 a la dama negra. | *e4',
+    57:'Las negras no pueden mover casi nada. | f6g7 !g8',
+    61:'El rey empieza a caminar. | >h2g3f4g5h6',
+    65:'Nadie puede molestarlo: las piezas negras están atadas. | >f4g5h6',
+    67:'Llegará a h6 y la dama dará mate en g7. | >g5h6 f6g7'
+  },
+  'ivanchuk-yusupov-1991':{
+    0:'Un desempate para seguir en la lucha por el título. Yusupov dará casi todo por llegar al rey.',
+    22:'Echa al caballo y gana espacio. | e4f3',
+    24:'Mete un peón en medio del campo blanco: estorbará hasta el final. | e3f2 e3d2',
+    32:'El caballo se acerca al rey. | g4h2 g4f2',
+    38:'Deja caer su centro para abrir g3. | f4g3',
+    40:'Dama y torre atacadas, y no las defiende: solo mira al rey. | c6e7 g5g3',
+    44:'Amenaza mate en h2. | h5h2 g4h2',
+    46:'Da el caballo para quitar el último peón. | g3h4',
+    48:'La dama vuelve a amenazar h2. | h4h2',
+    54:'Ofrece otra pieza: necesita la torre en g6. | >e6g6',
+    56:'Deja la torre de a8. Prepara Dh1+: la dama también se puede dar. | b7a8 h2h1',
+    59:'Ivanchuk devuelve la dama para respirar. | g8h7',
+    72:'Amenaza mate en g1. | h2g1 h3g1',
+    78:'El peón de e3, el de la jugada 12, cuida la casilla del mate. | >g3f2 e3f2'
+  },
+  'karpov-kasparov-1993':{
+    0:'Kasparov dará un peón y una torre para que las piezas blancas no salgan nunca.',
+    24:'Abre la columna a para su torre. | a8a2',
+    26:'No cuida d6: abre el paso al alfil y prepara b4. | >b5b4 !c3',
+    28:'Echa al caballo a su primera fila. | b4c3',
+    30:'Va por el alfil que cuida las casillas oscuras. | g4e3',
+    34:'La torre entra en la segunda fila. | a2e2',
+    36:'Gana otro tiempo. | c5d4',
+    40:'El caballo manda desde e4, y las blancas siguen sin salir. | *e4',
+    42:'Abre c5 para el otro caballo y empuja el peón. | >d7c5 >c4c3',
+    44:'Da la torre: el peón vale más. | c1a2 >c3c2',
+    46:'Dos piezas atacadas y una casilla para coronar. | c2d1 c2b1',
+    50:'Con las piezas blancas en casa, no hace falta más. | c5b3',
+    54:'Ataca la torre de h1. Karpov se quedó sin jugadas. | f2h1'
+  },
+  'shirov-polgar-1994':{
+    0:'Shirov avanza sus peones muy pronto. Polgár busca las casillas que dejan atrás.',
+    20:'Da un peón para quedarse con e5. | f4g5 *e5',
+    22:'Aquí está: ningún peón blanco puede echar a este caballo. | e5f3 *e5',
+    24:'Echa al caballo que cuida e4. | b4c3',
+    26:'Abre líneas y prepara Cf5. | h5g4 >e7f5',
+    28:'El peón no puede tomar: el alfil de b7 se comería la dama. | e4f5 ~b7g2',
+    30:'Sigue dejando el caballo por la misma razón. | e4f5 ~b7g2',
+    32:'Dama y peón atacados. | e3g2 e3c2',
+    34:'Si toman con el peón, Cf3 es mate. | h2g3 >e5f3',
+    36:'Rey y torre a la vez. | c2e1 c2a1',
+    50:'El caballo vuelve al centro con jaque. | d4c2',
+    58:'Con ventaja de material y el centro en su poder, no hay más que discutir. | *e5'
+  },
+  'ivanchuk-shirov-1996':{
+    0:'Una variante salvaje: los dos toman todo lo que encuentran desde la jugada 8.',
+    17:'Da el caballo para abrir el flanco de rey negro. | h6g5',
+    25:'Abre el centro antes de que el rey negro termine de esconderse. | d5e6',
+    31:'Ataca a la dama desde el borde. | a4b6',
+    39:'Jaque para ganar un tiempo. | g4c8',
+    41:'Da la dama por dos piezas y un peón a un paso de coronar. | f8g7 f6g7',
+    43:'Ahora las negras deben cuidar g8 toda la partida. | g7h8 >g7g8',
+    55:'Jaque y recupera más material. | d6c8 d6c4',
+    61:'Las torres se acercan al rey. | a6a7',
+    65:'Dos torres y sus peones contra la dama. | b8b6',
+    69:'El rey negro está solo en medio del tablero. | a1a6 !c6'
+  },
+  'kasparov-kramnik-1996':{
+    0:'Kramnik dejará a su rey en el centro para atacar primero.',
+    22:'Echa al alfil y gana espacio. | c4d3',
+    32:'Toma el centro con el rey todavía en e8. | *e4 b7d5',
+    36:'Deja los peones: solo mira h2. | d6h2',
+    40:'Amenaza mate en h2. | h5h2 d6h2',
+    42:'Enroca dejando el caballo: la torre se suma por la columna f. | f3e4 f8f3',
+    46:'Otra pieza: rompe la pared del rey. | h2g3 g3h2',
+    48:'Da la torre para quitar al único defensor de h2. | f1f3 h3h2 g3h2',
+    54:'El otro alfil también llega. | b5f1',
+    56:'Y la última torre. | e8e4',
+    60:'El rey tiene que cruzar el tablero. | e4e2',
+    70:'La dama cierra la salida y la torre se suma. | c3b3 d4d3'
+  },
+  'anand-lautier-1997':{
+    0:'Las negras sacan la dama muy pronto. Anand gana tiempo con cada jugada.',
+    13:'El caballo mira f7 y prepara g4. | e5f7 >g2g4',
+    15:'Persigue al alfil. | g4f5',
+    21:'Y otra vez. | h5g6',
+    23:'No entrega la torre: sale por la tercera fila. | >h3e3',
+    27:'Deja al alfil negro sin camino de vuelta. | !g2 d3e4',
+    29:'Le cierra la puerta. | !g2',
+    31:'Y lo ataca. | f2g2',
+    37:'La torre entra en la séptima fila. | b7f7',
+    41:'Deja la dama: si la toman, la torre entra en e6 y viene el mate. | d4d1 e3e6 g6f7',
+    43:'Ahora sí la recupera, con jaque en camino. | d4h8',
+    49:'El alfil sigue encerrado en g2: las blancas ganan pieza. | f2g2'
   }
 };
