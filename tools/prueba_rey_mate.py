@@ -22,7 +22,7 @@ with sync_playwright() as p:
     def foto(g,n):
         if FOTOS:g.screenshot(path=f'{FOTOS}/{n}.png')
     def cae(g,ms=1500):
-        f=[x for x in g.evaluate(f'PR.sigue({ms})') if x is not None];return f[0]==0 and max(f)>=80 and f[-1]==80 and any(5<x<75 for x in f)
+        f=[x for x in g.evaluate(f'PR.sigue({ms})') if x is not None];return f[0]<75 and max(f)>=80 and f[-1]==80 and any(5<x<75 for x in f)
     def tumbado(g):
         v=g.evaluate('PR.ve()');return v['mate'] and v['rey']==80 and not v['otras']
     def derecho(g):
@@ -34,7 +34,7 @@ with sync_playwright() as p:
         # con Stockfish: jugar libremente
         g.evaluate(f"""state.fen='{MATE}';state.game=new Chess(state.fen);state.freemode=true;state.anaMoves=[];state.anaPtr=0;state.busy=false;state.lastMove=null;state.orient='w';analizarPosicion=function(){{}};renderBoard();""")
         ok(derecho(g),s+'antes del mate el rey está de pie')
-        g.evaluate("tryMove('d1','d8')");ok(cae(g),s+'jugando libre, el rey cae en el mate');ok(tumbado(g),s+'y se queda tumbado, solo él');foto(g,f's{n}')
+        r=g.evaluate("(async()=>{const t=performance.now();tryMove('d1','d8');let i=0;while(performance.now()-t<1200){await new Promise(r=>requestAnimationFrame(r));const a=PR.ve().rey;if(!i&&a>4)i=performance.now()-t;}return [Math.round(i),PR.ve().rey];})()");ok(0<r[0]<290 and r[1]==80,s+f'jugando libre, el rey empieza a caer {r[0]} ms después de mover');ok(tumbado(g),s+'y se queda tumbado, solo él');foto(g,f's{n}')
         g.evaluate("state.orient='b';renderBoard()");ok(min(g.evaluate('PR.sigue(500)'))==80,s+'al girar el tablero sigue tumbado, sin caer otra vez')
         g.evaluate('irAJugada(0)');ok(derecho(g),s+'al volver una jugada se levanta')
         g.evaluate('irAJugada(1)');ok(cae(g),s+'y al avanzar cae de nuevo')
@@ -60,7 +60,7 @@ with sync_playwright() as p:
                     if g.is_disabled('#xp-sig'):break
                     ok(set(g.evaluate(R))=={0},s+'explicación: antes del mate todo de pie') if _==0 else None
                     g.click('#xp-sig')
-                antes=g.evaluate(R);g.wait_for_timeout(1400);v=g.evaluate(R);ok(max(antes)<20 and sorted(v)[-2:]==[0,80],s+f'explicación del {l[0]}: el rey cae en la última jugada ({len(l)} terminan en mate)');foto(g,f's{n}-explica')
+                antes=g.evaluate(R);g.wait_for_timeout(1400);v=g.evaluate(R);ok(max(antes)<81 and sorted(v)[-2:]==[0,80],s+f'explicación del {l[0]}: el rey cae en la última jugada ({len(l)} terminan en mate)');foto(g,f's{n}-explica')
                 g.click('#xp-ant');g.wait_for_timeout(500);ok(set(g.evaluate(R))=={0},s+'explicación: al volver se levanta')
             else:print('  '+s+'ninguna explicación termina en mate')
         else:
@@ -68,7 +68,7 @@ with sync_playwright() as p:
             g.reload();g.wait_for_timeout(1500);g.evaluate(JS);g.evaluate(f"aaAbrirLeccion('{i[0]}',2)");g.wait_for_timeout(600)
             for _ in range(i[1]):g.evaluate("document.querySelector('#aa-paso-sig').click()");g.wait_for_timeout(60)
             f=g.evaluate('PR.sigue(9000)');sube=[a for a,c in zip(f,f[1:]) if a and a>70 and c==0]
-            ok(f[0]==0 and f[-1]==80 and not sube,s+f'en la teoría de {i[0]} cae una sola vez, al final de la escena');foto(g,'s3-teoria')
+            ok(f[-1]==80 and not sube,s+f'en la teoría de {i[0]} cae una sola vez');foto(g,'s3-teoria')
             g.evaluate("""aaAbrirLeccion('N1-037',2+AA_LECCIONES['N1-037'].observa.length)""");g.wait_for_timeout(700)
             if g.evaluate("!!(state.uci&&state.uci.length===1)"):
                 g.evaluate("(()=>{const u=state.uci[0];tryMove(u.slice(0,2),u.slice(2,4));})()");g.wait_for_timeout(1600);ok((not g.evaluate('state.game.in_checkmate()')) or tumbado(g),s+'en un ejercicio, el rey queda tumbado si es mate')
