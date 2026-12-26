@@ -14,6 +14,7 @@ La compilación se detiene si falta una versión en la lista (`python3 tools/ver
 ## Código
 - Común a PC1, PC2 y Aprende: `pc-*.js` y `pc-*.css`. PC1 y Aprende comparten además `pc-tactica.*`.
 - `pc-tablero.js` y `pc-motor.js` (arranque de Stockfish) los usan las cinco secciones. `pt-comun.js` (y `partidas.css`) es común a Partidas y Aperturas: tablero, «!!», Stockfish con variantes, video, lo guardado y el texto que se escribe solo (`PT.escribir`). `pt-dibujo.js` tiene los dibujos sobre el tablero de Partidas, Aperturas y Estructuras; las señales se explican arriba del archivo.
+- El rey cae con el jaque mate (nunca con un jaque) en todas las secciones: `caerRey` y `tumbarRey` en `pc-tablero.js`; `pc-explica.js` usa `tumbarRey`. Prueba: `tools/prueba_rey_mate.py`.
 - Los textos dicen el porqué; si la jugada se entiende sola, van en blanco. Toda casilla o jugada que un texto nombre debe verse en sus señales: `python3 tools/revisar_textos.py`.
 - Partidas (`index4.html`): `partidas.js`, `partidas-datos.js` y el porqué de las jugadas en `partidas-textos.js`; validar con `node tools/partidas/validar.cjs`. Lo visto se guarda en `aa_partidas_v1` y lo favorito en `aa_partidas_favoritas_v1`.
 - Aperturas (`index5.html`): `aperturas.js`, `aperturas.css`, `aperturas-datos.js` (el formato se explica arriba del archivo); validar con `python3 tools/aperturas/validar.py`. Claves `aa_aperturas_v1` y `aa_aperturas_favoritas_v1`.
