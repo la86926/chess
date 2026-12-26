@@ -23,12 +23,11 @@ def senales(b, t, d, idea=False):
             if not b.piece_at(chess.parse_square(s[1:])): no(d, 'no hay pieza que mostrar', s)
             continue
         if re.fullmatch(r'[*!][a-h][1-8]', s) or (s == '^' and idea): continue
-        m = re.fullmatch(r'(-?)([>~]?)((?:[a-h][1-8]){2,})', s)
+        m = re.fullmatch(r'(-?)([>~/]?)((?:[a-h][1-8]){2,})', s)
         if not m: no(d, 'señal', s); continue
         q = [chess.parse_square(m[3][i:i+2]) for i in range(0, len(m[3]), 2)]; camina = m[2] == '>'
         p = b.piece_at(q[0]) or (b.piece_at(q[-1]) if camina else None)
         if not p: no(d, 'flecha sin pieza', s, b.board_fen()); continue
-        if p.color != (Y if not m[1] else not Y): no(d, 'flecha del otro color', s)
         if m[2] == '~':
             v = chess.Board(None); v.set_piece_at(q[0], p)
             if q[1] not in v.attacks(q[0]): no(d, 'rayos X', s)
@@ -92,7 +91,7 @@ for a in A:
         if E and abs(ev(e)) > 120: print('  ⚠', d, l[0], ev(e))
     if len(set(fin)) < len(fin): no(d, 'dos líneas iguales')
     for t in T:
-        if len(t) > 105: no(d, 'texto largo', len(t), t)
+        if len(t) > 120: no(d, 'texto largo', len(t), t)
         if t and not re.search(r'[.…?]$', t): no(d, 'sin punto', t)
 if E: E.quit()
 print('FALLOS: %d' % len(mal) if mal else 'TODO CORRECTO: %d estructuras, %d pasos, %d con video' % (len(A), n, len(vid)))

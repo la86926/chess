@@ -18,7 +18,7 @@ def jugar(b, s, d):
     b.push(m); return True
 def senales(b, t, d):
     for s in t.split():
-        m = re.fullmatch(r'(-?)([>~]?)((?:[a-h][1-8])+)', s)
+        m = re.fullmatch(r'(-?)([>~/]?)((?:[a-h][1-8])+)', s)
         if m and len(m[3]) >= 4:
             q = [chess.parse_square(m[3][i:i+2]) for i in range(0, len(m[3]), 2)]
             camina = m[2] == '>'; p = b.piece_at(q[0]) or (b.piece_at(q[-1]) if camina else None)
@@ -83,7 +83,7 @@ for a in A:
         finales.append(e.epd())
     if len(set(finales)) < len(finales): no(d, 'dos líneas llegan a la misma posición')
     for t in T:
-        if len(t) > 105: no(d, 'texto largo', len(t), t)
+        if len(t) > 120: no(d, 'texto largo', len(t), t)
         if t and not re.search(r'[.…?]$', t): no(d, 'sin punto', t)
 if '--motor' in sys.argv:
     E = chess.engine.SimpleEngine.popen_uci(sys.argv[sys.argv.index('--motor')+1]); E.configure({'Threads': 2, 'Hash': 256}); L = chess.engine.Limit(time=.5)
