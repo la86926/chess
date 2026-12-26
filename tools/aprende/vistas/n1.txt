@@ -1,0 +1,260 @@
+#N1-001
+D El tablero tiene 64 casillas y cada una tiene nombre. El alfil blanco, por ejemplo, está en c1.
+p La casilla **e4**: columna e, fila 4.
+p> Donde se cruzan la columna e y la fila 4 está e4, una casilla central muy importante.
+h El **centro** del tablero son cuatro casillas: d4, e4, d5 y e5.
+h> Quien domina estas cuatro casillas domina la partida.
+c Las esquinas están en las columnas a y h, filas 1 y 8. La torre ocupa **a1**.
+c> a1, a8, h8 y h1: los cuatro extremos del tablero.
+#N1-002
+D Las jugadas se escriben para repasarlas o leerlas en un libro. Así se escribe una partida.
+p **Cf3** se lee «caballo a f3». Solo el caballo de g1 llega ahí.
+p> Cf3: la inicial de la pieza y la casilla a la que llega.
+h Dos jugadas escritas: **1.e4 e5 2.Ac4**. La A es el alfil.
+h> 1.e4 e5 2.Ac4: primero juegan las blancas, después las negras.
+c La **x** indica captura: 4.Axc6 dxc6 5.Cc3.
+c> 4.Axc6 dxc6 5.Cc3: una captura de alfil, otra de peón y una jugada de caballo.
+#N1-003
+D Los dos bandos tienen libre el camino entre el rey y sus torres: pueden **enrocar**.
+C El rey avanza dos casillas hacia la torre y la torre salta a su otro lado. Corto con la de h, largo con la de a.
+p El **enroque corto** es hacia la torre de h1: el rey avanza dos casillas.
+p> El rey llega a g1 y la torre salta a f1. El rey queda más seguro.
+h Las negras enrocan **largo**, hacia la torre de a8.
+h> 0-0-0: rey en c8 y torre en d8.
+c El enroque largo de las blancas es hacia la torre de a1.
+c> 0-0-0: rey en c1 y torre en d1.
+#N1-004
+D Las blancas quieren enrocar corto, pero el alfil negro vigila el camino.
+p El caballo negro de g3 impide el enroque corto de las blancas.
+p> El caballo ataca f1, la casilla por la que pasaría el rey.
+h La torre blanca de d3 ataca d8: el enroque largo negro está prohibido.
+h> El corto sí se puede: ninguna casilla del camino está atacada.
+c El alfil de b5 da jaque y con el rey en jaque **no se puede enrocar**.
+c> …c6 tapa el jaque y ataca al alfil. El rey sigue en e8 y todavía puede enrocar.
+#N1-005
+D Este peón está a una casilla del final. Al llegar a la última fila se transforma.
+p El peón de b7 avanza a la última fila.
+p> ¡Dama nueva! El peón se coronó en b8.
+h Para las negras, la última fila es la fila 1.
+h> El peón negro llega a a1 y se convierte en dama.
+c El rey negro está encerrado por sus propios peones.
+#N1-006
+D El peón negro de d7 puede avanzar dos casillas y quedar al lado del peón blanco.
+p El peón negro acaba de saltar de d7 a d5, junto al peón de e5.
+p> exd6 a.p.: el peón entra en d6, la casilla que el rival saltó, y el peón de d5 desaparece.
+h El peón blanco acaba de saltar de f2 a f4. Las negras también capturan al paso.
+h> gxf3 a.p.: las negras capturan en diagonal, hacia abajo.
+c El peón blanco llega a **e5** y espera. Si el negro salta a su lado, puede capturarlo.
+c> La captura al paso se hace en ese momento: una jugada después ya no se puede.
+#N1-007
+D El rey blanco está en jaque por la torre. Hay tres formas de salir.
+p El caballo negro da jaque y además ataca a la dama. Si el rey se mueve, la dama se pierde.
+p> Capturar el caballo resuelve el jaque y salva la dama.
+h La torre negra da jaque. El rey no puede moverse ni capturarla.
+h> Af1 pone el alfil en medio y bloquea el jaque.
+c Aquí no se puede capturar ni tapar: el rey tiene que moverse.
+c> Rf2 era la única casilla segura.
+#N1-008
+D Dama y rey contra rey. Con una jugada las blancas ganan; con otra parecida, solo empatan.
+p La dama debe dar jaque desde lejos sin soltar al rey negro.
+p> ¡Mate! El rey está en jaque y no le queda ninguna casilla.
+h El rey blanco de f6 puede proteger a la dama junto al rey negro.
+c Ahora con torre: el rey blanco ya vigila g8 y g7. Falta dar jaque y cubrir h7.
+#N1-009
+D Las blancas tienen un alfil de más, pero con eso solo no se puede dar mate.
+p Al rey negro le basta capturar el último peón: nadie lo defiende.
+c Rey y alfil solos no dan mate. Las blancas necesitan salvar su último peón, el de a4.
+c> El alfil defiende el peón: con él, las blancas pueden coronar y ganar.
+#N1-010
+D Una partida puede terminar en tablas aunque queden muchas piezas.
+p Las blancas van perdiendo. Se salvan dando **jaque una y otra vez**.
+#N1-011
+D El caballo blanco puede capturar dos piezas distintas. No valen lo mismo.
+p Una torre vale 5 y un peón vale 1.
+p> El caballo captura la torre: gana 5 puntos.
+c El alfil negro puede capturar la dama, que vale 9, o el peón, que vale 1.
+c> El alfil se lleva la dama, la pieza más valiosa.
+#N1-012
+D Algunas piezas negras tienen quien las proteja y otras están solas.
+C Una pieza indefensa es un blanco. Antes de cada jugada conviene saber cuáles están solas, tuyas y del rival.
+p Una pieza está **indefensa** si nadie puede recapturar en su casilla. Estas son las negras:
+p> Cuatro piezas negras sin defensa: a8, b7, c7 y d5.
+h El caballo de c3 protege a2, b5 y d1; el rey protege f2, g2 y h2. Quedan solos dos peones.
+h> Los peones de b2 y c2 no tienen protección: un rival atento podría ganarlos.
+c El alfil de d5 está atacado y nadie lo defiende.
+c> El alfil estaba indefenso: la torre lo captura gratis.
+#N1-013
+D Una pieza **colgada** se puede capturar sin perder nada a cambio.
+p El caballo de e5 está atacado y sin defensa.
+p> El alfil captura el caballo y nadie puede recapturar.
+h El alfil negro mira por su diagonal un caballo sin defensa.
+c La dama ataca dos piezas. Al caballo lo defiende el peón de f6; al alfil, nadie.
+#N1-014
+D El alfil puede capturar la torre negra, aunque la defiende un peón. Conviene comparar valores.
+p El alfil vale 3 y la torre vale 5.
+p> Las blancas entregan 3 puntos y ganan 5.
+c El alfil negro ataca una torre, que vale más que él.
+#N1-015
+D Antes de mover hay que mirar qué amenaza el rival.
+C El rival también tiene planes: su última jugada suele decir qué ataca, qué jaques tiene y qué quiere capturar.
+p Estas piezas blancas están atacadas:
+p> El caballo de e4 ataca el caballo de c3 y el peón de f2.
+h El caballo negro de d4 busca una casilla desde donde atacar a la vez al rey y a la torre.
+h> Desde **c2** daría jaque y atacaría la torre de a1: un tenedor.
+c Las negras amenazan Dxh2#.
+c> g3 corta el paso de la dama y detiene el mate.
+#N1-016
+D El peón negro ataca al caballo. Una pieza atacada se mueve, se defiende o captura a quien la ataca.
+p El peón ataca c3. El caballo busca una casilla que nadie ataque.
+p> En e4 el caballo está a salvo y en el centro.
+h El alfil negro ataca la torre, pero el peón de a3 puede capturarlo.
+h> Capturar al atacante era lo mejor: las blancas ganan un alfil.
+c El peón blanco de d5 ataca el caballo negro.
+c> …exd5: se acabó la amenaza y las negras ganan un peón.
+#N1-017
+D El caballo de e5 está atacado y defendido. Para saber si cae, se cuentan atacantes y defensores.
+p Dos piezas blancas atacan el caballo y una sola lo defiende.
+p> Si el alfil recaptura, la otra pieza vuelve a capturar: las blancas ganan una pieza.
+c Dos atacantes negros contra un solo defensor.
+#N1-018
+D Dos piezas blancas atacan al caballo de d5. Conviene capturar con la que menos vale.
+p El peón vale menos que la otra pieza que ataca.
+p> Captura el peón: si las negras recapturan, solo se pierde un peón.
+h El peón y la dama negros atacan e4. El peón vale menos.
+c La torre de e5 está defendida por el peón de f6, pero el caballo vale menos que ella.
+c> Caballo (3) por torre (5), y además el caballo ya no estaba seguro en c4.
+#N1-019
+D El caballo quiere atacar, pero antes hay que ver qué está defendiendo.
+C Cada pieza protege algo. Al moverla, lo que protegía puede quedar colgado.
+p Si el caballo de f3 se va, una pieza blanca queda sola frente a la torre negra.
+p> El alfil de d4 depende de ese caballo.
+c El caballo negro acaba de irse de f6 a h4 y dejó algo sin defensa.
+c> El caballo ya no protegía d5: las blancas capturan gratis.
+#N1-020
+D Las jugadas **forzantes** son los jaques, las capturas y las amenazas. Se miran primero.
+p Primero, los **jaques**. Dos piezas blancas pueden dar jaque:
+p> La torre en c8 y el caballo en e7 o f6. El alfil no: el peón de g7 le tapa el camino.
+h Después, las **capturas**. Estas piezas pueden capturar algo:
+h> El caballo y el alfil pueden capturar en b5, y el alfil también en f7.
+c Hay un jaque que además ataca otra pieza.
+c> Jaque y ataque a la vez: el rival no puede salvar las dos cosas.
+#N1-021
+D El rey negro está en el borde, frente al rey blanco. La dama remata.
+p El rey blanco cierra la fila 7. La dama va a la fila 8.
+p> ¡Mate! El rey y la dama trabajan juntos.
+h El alfil de h6 vigila f8 y g7.
+h> ¡Mate! La dama da jaque y el alfil cierra las salidas.
+c El alfil negro de b7 vigila g2.
+#N1-022
+D El rey negro está en la esquina y el rey blanco le quita las salidas. Falta la torre.
+p La columna a está libre para la torre.
+p> ¡Mate! La torre domina toda la columna a.
+h El rey blanco, frente al negro, le quita la fila 7.
+h> ¡Mate en la última fila!
+c El rey negro vigila a2, b2 y casi toda la segunda fila.
+c> ¡Mate! La torre domina la fila 1.
+#N1-023
+D Tres peones protegen al rey negro… y también lo encierran.
+p El rey blanco está encerrado por sus propios peones.
+p> ¡Mate del pasillo! El rey no tiene por dónde salir.
+h Las blancas amenazan **Td8#**. Un peón puede abrirle una ventana al rey.
+h> El rey ya tiene una salida por h7: Td8+ no sería mate.
+c Dos torres en la misma columna contra una torre que defiende.
+c> ¡Mate! Una torre se sacrifica y la otra remata.
+#N1-024
+D La dama y el alfil blancos apuntan a la misma casilla: h7.
+p El alfil protege la casilla donde aterriza la dama.
+p> ¡Mate! El rey no puede capturar la dama: el alfil la protege.
+h El alfil negro apunta a h2.
+h> ¡Mate! El alfil protege a la dama en h2.
+c Esta vez el apoyo es un caballo: el de g5 protege h7.
+#N1-025
+D Una partida puede terminar en solo dos jugadas si el rey se debilita.
+p La dama y el alfil blancos amenazan Dxf7#.
+p> …g6 corta el paso de la dama y la ataca: el mate del pastor no funciona.
+h Las negras olvidaron defender f7, y el alfil apoya a la dama.
+h> ¡Mate del pastor! El alfil protege a la dama.
+c Las negras jugaron …f6 y …g5 y abrieron la diagonal de su rey.
+c> ¡Mate del loco! Por eso no se debe debilitar así al rey.
+#N1-026
+D En la primera jugada conviene pensar en el centro del tablero.
+p Los peones de d2 y e2 pueden avanzar dos casillas y ocupar el centro.
+p> Un peón en el centro da espacio y abre paso a las piezas.
+h Defensa **Caro-Kann**: el peón de c6 ya protege d5.
+h> …d5 ataca e4: así se juega la Caro-Kann.
+c Tras **1.d4**, las negras también quieren un peón en el centro.
+#N1-027
+D Sistema Londres. Con un peón en el centro, toca sacar las piezas menores.
+p Los caballos y los alfiles salen primero, hacia el centro.
+p> El caballo en f3 controla d4 y e5.
+h En la **Caro-Kann** el alfil de c8 tiene libre la diagonal hasta f5.
+c Caro-Kann clásica: el alfil ya está en g6 y los dos caballos siguen en casa.
+c> Otra pieza fuera y el rey más cerca de enrocar.
+#N1-028
+D Sistema Londres. Las piezas del flanco de rey ya salieron: el rey puede enrocar.
+p El camino entre el rey y la torre de h1 está libre.
+p> ¡Rey seguro! Y la torre ya puede entrar en juego.
+h Caro-Kann. Las blancas ya enrocaron; el camino negro también está libre.
+h> Los dos reyes están a salvo y las torres listas.
+c Las blancas enrocaron largo y el rey negro sigue en el centro.
+c> …0-0: el rey sale del centro, como en la línea principal.
+#N1-029
+D Tras 1.e4 d5 2.exd5 Dxd5, la dama negra salió muy pronto: se la puede atacar ganando tiempo.
+p El caballo de b1 puede salir atacando a la dama.
+p> Una pieza nueva en juego y la dama tiene que moverse otra vez.
+h La dama blanca salió en la jugada 2.
+h> Cf6 desarrolla y ataca a la dama.
+c Tras 3.Dxd4 la dama blanca está en el centro demasiado pronto.
+#N1-030
+D En las primeras jugadas, cada una debe sacar una pieza nueva.
+p Los caballos de b1 y g1 siguen en casa.
+p> Una pieza nueva al juego, en vez de mover otra vez el alfil.
+c Sistema Londres: el caballo de f3 y el alfil de f4 ya salieron.
+c> En la apertura, cada jugada saca una pieza nueva.
+#N1-031
+D Sistema Londres: los dos bandos enrocaron. Solo la dama separa a las torres blancas.
+p La dama deja la primera fila.
+p> Torres conectadas: se defienden una a la otra y pueden ir a cualquier columna.
+c La dama negra está entre las torres.
+c> Con la dama en c7, las torres negras quedan conectadas.
+#N1-032
+D El peón de **f7** es el más débil al empezar: solo lo defiende el rey.
+p La dama y el alfil atacan f7.
+h La dama y el alfil negros apuntan a f2, el punto débil de las blancas.
+c La dama y el alfil blancos amenazan **Dxf7#**.
+c> El caballo tapa la columna de la dama: f7 ya no cae.
+#N1-033
+D Dos torres empujan al rey hasta el borde, como subiendo una escalera.
+p La torre de b7 ya cierra la fila 7. La otra da el último paso.
+h Las torres se turnan: primero un jaque en la fila 7.
+h> ¡Mate! Dos jaques turnándose.
+c La torre negra de b2 cierra la fila 2.
+c> ¡Mate! La escalera funciona igual con cualquier color.
+#N1-034
+D La dama sola no puede dar mate: necesita la ayuda del rey.
+p El rey blanco ya cubre la fila 7.
+p> ¡Mate! La dama da jaque y el rey le quita las salidas.
+h El rey negro está en la esquina y el blanco protege g7.
+h> ¡Mate! El rey protege a la dama.
+c El rey negro, en d3, vigila muchas casillas.
+c> ¡Mate! La dama está protegida por su rey.
+#N1-035
+D Dama y rey contra rey: una jugada gana y otra solo empata por ahogado.
+C Si el rival no tiene jugadas y no está en jaque, es ahogado: tablas. Con jaque, es mate.
+p Un jaque por la fila 8 no ahoga: ataca.
+c La fila 8 vuelve a ser el camino.
+c> ¡Mate! Con jaque no hay ahogado posible.
+#N1-036
+D Juegan las negras. Para saber si el rey alcanza al peón de b4 se dibuja un cuadrado.
+p La diagonal del peón va de b4 a la última fila: b4, c5, d6, e7, f8.
+p> De la diagonal b4–f8 sale el cuadrado: si el rey entra en él, alcanza al peón.
+h El cuadrado llega hasta la columna f. El rey negro puede entrar en él.
+c La misma posición, pero ahora **mueven las blancas**.
+c> El peón corona: el rey negro no pudo entrar en el cuadrado.
+#N1-037
+D Con un peón de más, primero avanza el rey y después el peón.
+p El rey debe ir delante del peón para abrirle camino.
+h El rey gana terreno antes de avanzar el peón.
+h> El rey ocupa el centro y el peón lo sigue detrás.
+c Para las negras es igual: primero el rey.
+c> El rey negro toma la delantera y su peón llegará.

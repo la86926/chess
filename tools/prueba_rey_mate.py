@@ -67,7 +67,7 @@ with sync_playwright() as p:
             i=g.evaluate("""(()=>{for(const id in AA_LECCIONES){const L=AA_LECCIONES[id];let b=L.descubre&&L.descubre.fen,j=[];for(let i=0;i<L.observa.length;i++){const x=L.observa[i];if(x.fen){b=x.fen;j=[];}if(x.jugada)j.push(x.jugada);if(!x.jugada||!b)continue;const h=new Chess(b);j.forEach(u=>h.move({from:u.slice(0,2),to:u.slice(2,4),promotion:u[4]||'q'}));if(h.in_checkmate())return [id,i];}}})()""")
             g.reload();g.wait_for_timeout(1500);g.evaluate(JS);g.evaluate(f"aaAbrirLeccion('{i[0]}',2)");g.wait_for_timeout(600)
             for _ in range(i[1]):g.evaluate("document.querySelector('#aa-paso-sig').click()");g.wait_for_timeout(60)
-            f=g.evaluate('PR.sigue(9000)');sube=[a for a,c in zip(f,f[1:]) if a and a>70 and c==0]
+            f=g.evaluate('PR.sigue(3500)');sube=[a for a,c in zip(f,f[1:]) if a and a>70 and c==0]
             ok(f[-1]==80 and not sube,s+f'en la teoría de {i[0]} cae una sola vez');foto(g,'s3-teoria')
             g.evaluate("""aaAbrirLeccion('N1-037',2+AA_LECCIONES['N1-037'].observa.length)""");g.wait_for_timeout(700)
             if g.evaluate("!!(state.uci&&state.uci.length===1)"):

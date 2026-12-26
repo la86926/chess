@@ -1,0 +1,134 @@
+#N6-001
+D Los peones negros de c5 y d5 no tienen vecinos en las columnas b y e.
+p Dos peones juntos y sin más apoyo: son los **peones colgantes**.
+#N6-002
+D Estructura **Carlsbad**. Dos peones blancos (a y b) atacan a tres negros para dejar uno débil.
+p Abramovich–Mark. El peón de b4 avanza contra c6.
+h Con el peón retrasado en c6, el caballo viaja hacia c5.
+c Torres en la columna c y peones en a4 y b4: todo está listo para la ruptura.
+e0 Tras bxc6 bxc6 quedan dos debilidades negras:
+e1 El alfil negro defiende c5. El de c3 ofrece el cambio.
+e1> Sin ese alfil, c5 será del caballo blanco.
+e2 La casilla c5 ya no la defiende ningún peón ni alfil negro.
+e3 El caballo se cambia para abrir paso a las torres.
+e3> Las torres entran por la columna a y c6 seguirá débil.
+e4 La columna a está abierta para la torre.
+e4> 26.Txa7: el plan ganó un peón.
+e5 Las negras capturaron en a3: es un error, porque su dama quedará encerrada.
+e5> Tras Cc5, la torre en a1 atrapará a la dama.
+e6 Caro-Kann del cambio: aquí las **negras** hacen el ataque de minorías.
+#N6-003
+D Caro-Kann, variante del avance. El peón de d4 sostiene la cadena blanca.
+p Las negras atacan la base con su peón de c6.
+#N6-004
+D Las negras ya no tienen su alfil de casillas oscuras: ese color queda débil cerca de su rey.
+p Dos casillas oscuras junto al enroque negro:
+#N6-005
+D El alfil blanco va por casillas claras y el negro, por oscuras: no puede defender f7.
+p Las casillas claras junto al rey negro:
+p> f7 y h7: ahí atacan las blancas y el alfil negro no llega.
+#N6-006
+D Sistema Londres. Las negras quieren liberarse con …e5 y las blancas lo impiden.
+p La casilla de la ruptura negra:
+h El caballo la ocupa.
+#N6-007
+D Con dos debilidades lejos una de otra, el rival no puede defender las dos.
+p Dos peones negros sin vecinos:
+#N6-008
+D Sistema Londres: casi todo está desarrollado. Toca abrir el centro.
+p El peón de e3 avanza con todas las piezas detrás.
+#N6-009
+D Los peones blancos están más avanzados y el rey negro está lejos: hay ruptura.
+p Rompe primero el peón del medio.
+#N6-010
+D El caballo blanco de d5 domina el centro y ningún peón negro lo puede echar.
+p Esta es la pieza que manda en la posición:
+p> El caballo de d5 es la pieza clave: vale la pena dar una torre por él.
+#N6-011
+D Anderssen contra Dufresne, 1852 («la Siempreviva»). Anderssen entregó un caballo en f6.
+p A cambio, dos piezas blancas presionan el caballo de e7:
+#N6-012
+D La Siempreviva, jugada 20. Antes de calcular se buscan las piezas sin defensa.
+p Dos piezas negras no tienen a nadie que las proteja:
+#N6-013
+D Sistema Londres. Sin jaques ni capturas fuertes, el cálculo es tranquilo.
+C Sin jugadas forzadas se comparan las tranquilas: gana la que mejora la peor pieza sin dar nada.
+p El caballo de b1 todavía no ha salido.
+p> Una pieza más en juego y ninguna debilidad nueva.
+#N6-014
+D La Siempreviva, jugada 20. La dama negra acaba de capturar en f3.
+p Estas piezas blancas pueden capturar algo:
+p> Se comparan todas antes de recapturar.
+h La mejor captura es la que da jaque.
+#N6-015
+D Las blancas acaban de jugar Dh6 sin dar jaque. La amenaza está junto al rey negro.
+p El peón de f6 protege la casilla donde entraría la dama:
+#N6-016
+D La Siempreviva (Anderssen, 1852). Las negras amenazan mate en g2, pero las blancas son más rápidas.
+p Empieza la torre en e7, con jaque.
+p> ¡Mate! La Siempreviva: torre y dama entregadas, y rematan los alfiles.
+#N6-017
+D Final de la Siempreviva. El rey negro está en f8 y casi no le quedan casillas.
+p Dos piezas blancas le cierran las salidas:
+h El alfil de a3 llega a e7.
+#N6-018
+D Lasker contra Thomas, 1912. Casi todas las piezas blancas apuntan al rey negro.
+p Estas piezas blancas pueden capturar algo:
+p> Entre ellas está el sacrificio decisivo.
+h La dama captura en h7 con jaque.
+h> El rey tendrá que salir y será arrastrado hasta el mate.
+#N6-019
+D Las negras tienen una torre menos. Se salvan con jaques que no terminan.
+p La dama captura en f2 con jaque.
+#N6-020
+D El peón de h coronaría en h8, casilla oscura, y el alfil blanco va por casillas claras.
+p El rey negro está a salvo en esta esquina:
+p> Con el rey en h8 nadie puede echarlo: tablas.
+#N6-021
+D El rey negro no puede moverse. Si además pierde la dama, queda **ahogado**.
+p La dama se entrega con jaque junto al rey blanco.
+#N6-022
+D El rey negro está en a8, una esquina clara: el color del alfil blanco.
+p El alfil da jaque por la diagonal larga.
+#N6-023
+D Cada rey quiere atacar el peón rival, y a cada casilla de uno le corresponde una del otro.
+p El rey blanco ocupa su casilla y ataca el peón de e5.
+#N6-024
+D El rey blanco amenaza mate en la última fila. La torre negra se defiende de lado.
+p La torre da jaque desde lejos.
+#N6-025
+D Peones en los dos flancos: la torre activa los ataca a todos.
+p La séptima fila es su lugar.
+#N6-026
+D Alfil contra torre: el rey que defiende va a la esquina del color contrario a su alfil.
+p El alfil negro va por casillas claras. Estas son sus esquinas seguras:
+#N6-027
+D Los peones de f6 y g6 están juntos y se protegen al avanzar.
+p Avanza uno de los dos.
+#N6-028
+D En los finales de damas, los jaques lo deciden casi todo.
+p Una sola pieza blanca puede dar jaque:
+#N6-029
+D Las blancas tienen un peón de más en la columna a. Sin damas, gana solo.
+p Las damas se cambian.
+p> Final de peones ganado: el peón de a distrae al rey negro.
+#N6-030
+D Un repertorio son las jugadas que uno ya conoce. Este empieza con 1.d4.
+p Sistema Londres: sale el alfil de c1.
+h Contra 1.e4, las negras eligen la Caro-Kann.
+c La Caro-Kann sigue atacando e4.
+#N6-031
+D Sistema Londres. Las negras acaban de capturar en d4. Aquí no hace falta gastar reloj.
+p El peón recaptura.
+p> Rápido y correcto: el tiempo se guarda para las decisiones difíciles.
+#N6-032
+D Anderssen–Dufresne, Berlín 1852. Una jugada tranquila deja que capturen el caballo.
+p El alfil de a3 llega a e7 y termina la partida.
+#N6-033
+D Al analizar una partida se buscan las piezas que quedaron sin defensa.
+C Al revisar una partida se buscan las piezas que quedaron solas y las amenazas que nadie vio.
+p Estas piezas blancas no tienen quien las proteja:
+#N6-034
+D Sistema Londres. Primero la estrategia: la casilla fuerte del caballo es e5.
+p El caballo de f3 llega en un salto.
+p> El caballo manda desde e5: la táctica llegará sola.
