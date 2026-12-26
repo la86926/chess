@@ -70,6 +70,7 @@ jobs:
       # Paquete con el que la app instalada se actualiza sin reinstalarse
       - name: Prepare in-app update package
         run: |
+          python3 tools/version.py --comprobar
           (cd android-app/app/src/main/assets && zip -q -r -9 "$GITHUB_WORKSPACE/ChessDeL-web.zip" .)
           python3 - <<'PY'
           import hashlib, json, pathlib, re
@@ -77,8 +78,7 @@ jobs:
           d = json.loads(pathlib.Path('version.json').read_text(encoding='utf-8'))
           v = d['v']
           assert f"window.C17_VERSION='{v}'" in pathlib.Path('index.html').read_text(encoding='utf-8'), 'index.html tiene otra versión'
-          a = re.search(r"window\.C17_ANUNCIADA='([\d.]+)'", pathlib.Path('index.html').read_text(encoding='utf-8'))
-          assert f"v:'{a[1] if a else v}'" in pathlib.Path('c17/cambios.js').read_text(encoding='utf-8'), 'falta la versión en c17/cambios.js'
+          assert f"v:'{v}'" in pathlib.Path('c17/cambios.js').read_text(encoding='utf-8'), 'falta la versión en c17/cambios.js'
           d.update(bytes=len(z), sha256=hashlib.sha256(z).hexdigest())
           pathlib.Path('app-version.json').write_text(json.dumps(d, ensure_ascii=False), encoding='utf-8')
           PY

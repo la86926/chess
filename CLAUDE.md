@@ -3,20 +3,18 @@
 Web en GitHub Pages y app Android con el mismo contenido. Publicar = subir a `main`.
 
 ## En cada versión nueva
-1. `index.html`: `v2.0.x` junto a la marca, `Versión 2.0.x` y `window.C17_VERSION`.
-2. `version.json`: `v` y `novedades` (hasta 4 frases cortas, en lenguaje sencillo).
-3. `c17/cambios.js`: una entrada arriba de todo, con las mismas frases.
-   Retoque que no se quiere anunciar: `novedades` vacío, sin entrada en `cambios.js`, y `window.C17_ANUNCIADA` en `index.html` con la última versión que sí la tiene (quitarlo en la siguiente versión anunciada).
-4. Si cambió un archivo, subir su `?v=` donde se carga; si cambió `index1/2/3/4/5.html`, subir `?v=c17-NN` en `index.html`.
+Los números van seguidos y todas las versiones se anotan en la lista, también las de un retoque («Corrección de errores»). El tercer número llega a 40: después de 2.0.40 va 2.1.1.
+1. `python3 tools/version.py "frase" "frase"` (hasta 4 frases cortas, en lenguaje sencillo; sin frases pone «Corrección de errores»). Sube la versión en `index.html`, `version.json` y `c17/cambios.js`.
+2. Si cambió un archivo, subir su `?v=` donde se carga; si cambió `index1/2/3/4/5.html`, subir `?v=c17-NN` en `index.html`.
 
-5. Al final, `python3 tools/lista-offline.py` (lista de archivos para usar la web sin internet).
+3. Al final, `python3 tools/lista-offline.py` (lista de archivos para usar la web sin internet).
 
-La compilación se detiene si las versiones o esa lista no coinciden. El APK, `ChessDeL-web.zip` y `app-version.json` se publican solos en la release `apk-latest`; la app instalada se actualiza con esos dos últimos (ver `Actualizador.java`).
+La compilación se detiene si falta una versión en la lista (`python3 tools/version.py --comprobar`) o si esa lista no coincide. El APK, `ChessDeL-web.zip` y `app-version.json` se publican solos en la release `apk-latest`; la app instalada se actualiza con esos dos últimos (ver `Actualizador.java`).
 
 ## Código
 - Común a PC1, PC2 y Aprende: `pc-*.js` y `pc-*.css`. PC1 y Aprende comparten además `pc-tactica.*`.
 - `pc-tablero.js` y `pc-motor.js` (arranque de Stockfish) los usan las cinco secciones. `pt-comun.js` (y `partidas.css`) es común a Partidas y Aperturas: tablero, «!!», Stockfish con variantes, video y lo guardado.
-- Partidas (`index4.html`): `partidas.js`, `partidas-datos.js`; validar con `node tools/partidas/validar.cjs`. Lo visto se guarda en `aa_partidas_v1` y lo favorito en `aa_partidas_favoritas_v1`.
+- Partidas (`index4.html`): `partidas.js`, `partidas-datos.js` y el porqué de las jugadas en `partidas-textos.js`; validar con `node tools/partidas/validar.cjs`. Lo visto se guarda en `aa_partidas_v1` y lo favorito en `aa_partidas_favoritas_v1`.
 - Aperturas (`index5.html`): `aperturas.js`, `aperturas.css`, `aperturas-datos.js` (el formato se explica arriba del archivo); validar con `python3 tools/aperturas/validar.py`. Claves `aa_aperturas_v1` y `aa_aperturas_favoritas_v1`.
 - Estructuras de peones (`index6.html`): usa el mismo visor, `aperturas.js` y `aperturas.css` (lo que cambia está en `SECCION`), con `estructuras-datos.js`; validar con `python3 tools/estructuras/validar.py --motor RUTA_DE_STOCKFISH`. Claves `aa_estructuras_v1` y `aa_estructuras_favoritas_v1`. Prueba: `tools/estructuras/prueba_estructuras.py`.
 - Escenas animadas de Aprende: `pc-escena.js` y `pc-escena.css`. Cada paso lleva `flechas` y `marcas`, y el motor añade lo que se deduce de la posición (quién da el jaque, por qué el rey no tiene salida); validar con `node tools/aprende/validar.cjs --sin-motor`. El cuadrado del peón se traza siempre desde su diagonal. Prueba: `tools/prueba_escenas.py`.

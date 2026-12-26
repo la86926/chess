@@ -219,7 +219,7 @@
     const paso=mismo&&!deRama&&p.h.length===antes.length+1&&antes.every((m,i)=>m===p.h[i]);
     const atras=mismo&&!deRama&&p.h.length===antes.length-1&&p.h.every((m,i)=>m===antes[i]);
     const quieto=mismo&&p.h.length===antes.length&&antes.every((m,i)=>m===p.h[i]);
-    const eraEsqueleto=!!boardEl.querySelector('.ap-esqueleto');
+    const eraEsqueleto=!deRama&&boardEl.querySelector('.ap-esqueleto'),sera=/^\^/.test(p.d||'');
     PT.apagar();limpiar();k=n;
     if(paso)state.game.move(p.h[p.h.length-1]);
     else if(atras)state.game.undo();
@@ -231,7 +231,10 @@
     const suena=()=>{if(p.h[p.h.length-1].includes('x'))sndCapture();else sndMove();};
     if(estrella)brillar(suena);else{if(paso)suena();signo(p.s,paso);}
     marcarReyMate();if(state.game.in_checkmate())caeRey(paso);
-    dibujar(p.d,estrella?2300:paso?420:180,quieto&&eraEsqueleto);
+    /* entre dos ideas del esqueleto nada parpadea; al salir de él, las piezas vuelven poco a poco */
+    const sigue=quieto&&eraEsqueleto&&sera;
+    if(sigue)esqueleto(false);else if(eraEsqueleto&&!sera)reaparecer(eraEsqueleto);
+    dibujar(p.d,estrella?2300:paso?420:180,sigue);
     pintarTexto(p);botones();if(state.freemode)V.pintarRama();
     if(n===lista.length-1&&!salto&&(n>0||sinAnimar!==true))terminado();
   }
@@ -280,9 +283,9 @@
     if(!d)return;
     const l=d.split(/\s+/),dib=document.createElementNS(NS,'svg');
     dib.setAttribute('viewBox','0 0 8 8');dib.setAttribute('class','ap-capa ap-dibujo');dib.setAttribute('aria-hidden','true');boardEl.appendChild(dib);
-    l.forEach((x,i)=>luego(demora+(i&&l[0]==='^'&&!seguido?1100:0)+i*430,()=>{
+    l.forEach((x,i)=>luego(demora+(i&&l[0]==='^'&&!seguido?1500:0)+i*430,()=>{
       const menos=x[0]==='-';if(menos)x=x.slice(1);const cl=menos===(mirada===abierta.y)?'rival':'mia'; /* verde, el bando desde el que se mira */
-      if(x==='^')esqueleto(!seguido);
+      if(x==='^'){if(!seguido)esqueleto(true);}
       else if(x[0]==='*'||x[0]==='!')casilla(x.slice(1),x[0]==='!'?'floja':'buena');
       else if(x[0]==='>')camino(dib,x.slice(1).match(/../g),cl);
       else flecha(dib,x.replace('~',''),cl,x[0]==='~');
@@ -294,18 +297,18 @@
   }
   /* solo los peones: las piezas se apagan y aparecen las cadenas (cada peón unido al que protege) */
   function esqueleto(animar){
-    const s=document.createElementNS(NS,'svg'),P=[],g=state.game,an=animar&&!CALMA.matches;
+    const s=document.createElementNS(NS,'svg'),P=[],g=state.game,an=animar&&!CALMA.matches;let j=0;
     s.setAttribute('viewBox','0 0 8 8');s.setAttribute('class','ap-capa ap-esqueleto');s.setAttribute('aria-hidden','true');boardEl.appendChild(s);
     boardEl.querySelectorAll('.sq').forEach(e=>{
       const z=g.get(e.dataset.sq),pz=e.querySelector('.pc');if(!z)return;
       if(z.type==='p')P.push([e.dataset.sq,z.color,pz]);
-      else if(pz){pz.classList.add('ap-fuera');if(an)anima(pz,[{opacity:1,transform:'none'},{opacity:.09,transform:'scale(.8)'}],{duration:520,easing:'ease-in-out'});}
+      else if(pz){pz.classList.add('ap-fuera');if(an)anima(pz,[{opacity:1,transform:'none'},{opacity:.09,transform:'scale(.86)'}],{duration:900,delay:35*j++,easing:'cubic-bezier(.4,0,.3,1)',fill:'backwards'});}
     });
     P.sort((a,b)=>centro(a[0])[0]-centro(b[0])[0]);
     P.forEach((p,i)=>{
       const c=centro(p[0]),cl=p[1]===mirada?'mia':'rival',r=document.createElementNS(NS,'rect');
       r.setAttribute('x',c[0]-.46);r.setAttribute('y',c[1]-.46);r.setAttribute('width',.92);r.setAttribute('height',.92);r.setAttribute('rx',.2);r.setAttribute('class',cl);s.appendChild(r);
-      const t=420+i*55;if(an){r.style.transformBox='fill-box';r.style.transformOrigin='center';anima(r,[{opacity:0,transform:'scale(1.6)'},{opacity:1,transform:'none'}],{duration:340,delay:t,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});if(p[2])anima(p[2],[{transform:'none'},{transform:'scale(1.16)',offset:.45},{transform:'none'}],{duration:380,delay:t});}
+      const t=760+i*55;if(an){r.style.transformBox='fill-box';r.style.transformOrigin='center';anima(r,[{opacity:0,transform:'scale(1.6)'},{opacity:1,transform:'none'}],{duration:340,delay:t,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards'});if(p[2])anima(p[2],[{transform:'none'},{transform:'scale(1.16)',offset:.45},{transform:'none'}],{duration:380,delay:t});}
       const f=FILES.indexOf(p[0][0]),n=+p[0][1]+(p[1]==='w'?1:-1);
       [f-1,f+1].forEach(x=>{
         const q=(FILES[x]||'-')+n;if(!P.some(o=>o[0]===q&&o[1]===p[1]))return;
@@ -313,6 +316,18 @@
         if(an)anima(l,[{strokeDashoffset:1.02},{strokeDashoffset:0}],{duration:420,delay:t+180,easing:'cubic-bezier(.45,0,.2,1)',fill:'backwards'});
       });
     });
+  }
+  /* al dejar el esqueleto: las piezas reaparecen poco a poco mientras las cadenas se borran */
+  function reaparecer(viejo){
+    if(CALMA.matches||!boardEl.animate)return;
+    let j=0;
+    boardEl.querySelectorAll('.sq').forEach(e=>{
+      const z=state.game.get(e.dataset.sq),pz=e.querySelector('.pc');
+      if(z&&pz&&z.type!=='p')anima(pz,[{opacity:.09,transform:'scale(.86)'},{opacity:1,transform:'none'}],{duration:800,delay:30*j++,easing:'cubic-bezier(.3,0,.2,1)',fill:'backwards'});
+    });
+    if(viejo.isConnected)return;
+    boardEl.appendChild(viejo);viejo.classList.remove('ap-esqueleto');viejo.classList.add('ap-esqueleto-va');
+    const a=viejo.animate([{opacity:1},{opacity:0}],{duration:520,easing:'ease-out',fill:'forwards'});a.onfinish=()=>viejo.remove();movs.push(a);
   }
   function trazo(dib,puntos,cl,opc){
     const g=document.createElementNS(NS,'g');g.setAttribute('class',cl);

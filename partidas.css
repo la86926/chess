@@ -97,6 +97,15 @@ html[data-modo="oscuro"] .pt-ini.campeon{background:color-mix(in srgb,var(--c-id
 .pt-jug b{flex:0 0 auto;white-space:nowrap;display:inline-flex;align-items:center;gap:.25rem;margin-left:auto;padding:.25rem .65rem .25rem .5rem;border-radius:999px;background:var(--c-mant);color:#6B5000;font-size:.84rem;font-weight:640}
 html[data-modo="oscuro"] .pt-jug b{background:color-mix(in srgb,var(--c-id) 20%,transparent);color:var(--c-id)}
 .pt-jug b svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linejoin:round}
+/* el porqué de la jugada */
+.pt-porque{padding:.7rem 1rem .8rem;border-radius:20px;background:color-mix(in srgb,var(--c-pt) 8%,var(--c-sup));box-shadow:0 0 0 .5px var(--c-linea)}
+.pt-porque[hidden]{display:none}
+.pt-porque b{font-size:1.1rem;font-weight:660;color:var(--c-pt-t);font-variant-numeric:tabular-nums}
+.pt-porque p{margin:.15rem 0 0;font-size:1.06rem;font-weight:520;line-height:1.36;letter-spacing:-.01em;color:var(--c-tinta);text-wrap:pretty}
+.pt-porque p span{display:inline-block;animation:pt-palabra .38s cubic-bezier(.22,1,.36,1) calc(var(--i)*32ms) both}
+@keyframes pt-palabra{from{opacity:0;transform:translateY(.4em)}}
+@media(prefers-reduced-motion:reduce){.pt-porque p span{animation:none}}
+
 /* arriba, las jugadas (‹ y › ocupan el doble); abajo, Stockfish, girar, silencio y jugada brillante */
 .pt-ctrl,.pt-fila,.pt-vec{display:flex;gap:.4rem .35rem;margin-top:.4rem}
 .pt-ctrl{margin-top:.2rem}
@@ -219,6 +228,6 @@ html[data-modo="oscuro"] .pt-jug b{background:color-mix(in srgb,var(--c-id) 20%,
 }
 @media(prefers-reduced-motion:reduce){.pt-carta,.pt-ctrl button,.pt-mini,.pt-poner i{transition:none}.play .i-rep,.play .i-rep svg{animation:none!important}}
 /* en computadora, tablero, nombres y controles caben juntos en la pantalla */
-@media(min-width:881px){.pt-partida .boardcol{max-width:max(400px,min(620px,calc(100dvh - 235px)))}}
+@media(min-width:881px){.pt-partida:not(.ap-leccion) .boardcol{max-width:max(540px,min(620px,calc(100dvh - 354px)))}.pt-partida:not(.ap-leccion) .frame{width:100%;max-width:max(400px,calc(100dvh - 354px))!important;margin-inline:auto}}
 @media(max-width:480px){#pt-orden{width:100%}#pt-orden button{flex:1 1 auto;padding:0 .3rem}}
 @media(max-width:374px){.pt-ir{font-size:.84rem;padding:0 .5rem 0 .3rem}.pt-ir:last-child{padding:0 .3rem 0 .5rem}.pt-sf{font-size:.88rem;gap:.3rem;padding:0 .3rem}.pt-enlace{font-size:.82rem;gap:.3rem;padding:0 .35rem}.pt-enlace svg{width:19px;height:19px}[data-seccion="pt"] .tabs{gap:0;padding:2px}[data-seccion="pt"] .tabs .tab{padding-left:.1rem;padding-right:.1rem;font-size:.68rem;letter-spacing:-.03em}}

@@ -459,32 +459,32 @@ l:[['Variante del Avance','e4 e6 d4 d5 e5 c5 c3 Nc6 Nf3 Qb6','Todo gira alrededo
 
 {id:'caro-kann',t:'b',g:'Contra 1.e4',n:'Defensa Caro-Kann',p:2,e:'Sólida',q:1,i:'Como la Francesa, pero sin encerrar el alfil.',v:'C0Voll2z-tM',
 r:'Avance, Botvinnik-Carls',m:`e4
-c6 | Prepara d5. | >d7d5
+c6 | Prepara d5: si las blancas cambian ahí, otro peón ocupará su lugar en el centro. | >d7d5
 d4
-d5 | Discute el centro. | d5e4
-e5 | La variante del Avance: gana espacio. | -e5d6 -e5f6
-c5 | Golpea el centro enseguida. | c5d4 !d4
-Nf3
-Bg4 | La idea de esta línea: clava el caballo contra la dama. | ~g4d1 *g4
-dxc5 | Las blancas ganan un peón, por ahora.
-Nc6 | Desarrolla y apunta a e5. | c6e5
-c3 | Prepara b4 para sostener el peón. | -b2b4
-e6 | Le abre paso al otro alfil. | f8c5
-Be3 | Defiende el peón. | -e3c5
-a6 | Cuida la casilla b5. Ahora sí amenaza tomar en e5. | a6b5 c6e5
-Nbd2
-Nxe5 | Peón recuperado. | *e5`,
+d5 | Ataca e4 y obliga a decidir: avanzar, cambiar o defender. | d5e4
+e5 | Avanza para ganar espacio y quitarle f6 al caballo. | -e5d6 -e5f6
+c5 | Gasta otra jugada con el mismo peón porque d4 es lo que sostiene a e5. | c5d4 !d4
+Nf3 | Defiende d4 y e5 a la vez. | -f3d4 -f3e5
+Bg4 | Ata a ese defensor. Y sale ahora, antes de que e6 le cierre el paso. | ~g4d1 !f3
+dxc5 | Gana un peón, pero e5 se queda sin el apoyo de d4. | !e5
+Nc6 | No corre a recuperar c5: ataca e5, que ahora es el punto débil. | c6e5
+c3 | Prepara b4 para quedarse con el peón de c5. | -b2b4
+e6 | Abre el alfil que ataca c5. Ya no encierra al otro, que está fuera. | f8c5
+Be3 | Defiende c5: quiere conservar el peón de más. | -e3c5
+a6 | Tomar ya en e5 falla: Da4+, y tapar con la dama pierde por Ab5. Con a6 esa casilla queda cuidada. | a6b5 c6e5
+Nbd2 | Apoya al caballo de f3, que estaba atado. | -d2f3
+Nxe5 | Ahora sí: recupera el peón y queda con dos peones en el centro. | *e5`,
 o:[['Golpear el centro ya en la tercera jugada.','c5d4 !d4',6],['Clavar el caballo que cuida el centro.','~g4d1 !f3',8],['Recuperar los peones de e5 y c5.','f8c5 *e5 !c5']],
 f:[['El alfil sale antes de cerrar con e6.','g4f3 *g4',8],['Tienes dos peones en el centro; las blancas, ninguno.','e6d5 *d5 *e6']],
 c:[['El peón de c gasta dos jugadas para llegar a c5.','>c7c6c5',6],['Las blancas pueden avanzar en el lado de la dama.','-b2b4'],['El rey sigue en el centro: cuidado con Da4+.','-d1a4 !e8']],
-x:{n:'Tomar en e5 antes de tiempo',a:'e4 c6 d4 d5 e5 c5 Nf3 Bg4 dxc5 Nc6 c3 e6 Be3',i:'El peón de e5 parece libre. ¿Lo tomas ya?',m:`Nxe5?? | Todavía no: falta a6.
-Qa4+! | Jaque, y a la vez ataca el alfil. | -a4e8 -a4g4
-Nc6
+x:{n:'Tomar en e5 antes de tiempo',a:'e4 c6 d4 d5 e5 c5 Nf3 Bg4 dxc5 Nc6 c3 e6 Be3',i:'El peón de e5 parece libre. ¿Lo tomas ya?',m:`Nxe5?? | Todavía no: b5 está sin cuidar. | !b5
+Qa4+! | Jaque y ataque al alfil. Si tapan con Dd7, Ab5 gana la dama. | -a4e8 -a4g4
+Nc6 | Tapa el jaque, pero deja solo al alfil. | !g4
 Qxg4 | Las blancas se llevan el alfil. | !g4`,z:'Mejor: primero a6. Así, tras Da4+, puedes tapar con Dd7.'},
-k:{n:'Doble ataque con d4',a:'e4 c6 d4 d5 e5 c5 Nf3 Bg4 dxc5 Nc6 Be3 e6',i:'Las blancas quieren sacar el otro caballo.',m:`Nc3? | Parece natural…
-d4! | …pero un peón ataca dos piezas. | d4c3 d4e3
-Nxd4? | Si toman el peón…
-Bxd1 | …cae la dama: el caballo estaba clavado. | *d1
+k:{n:'Doble ataque con d4',a:'e4 c6 d4 d5 e5 c5 Nf3 Bg4 dxc5 Nc6 Be3 e6',i:'Las blancas quieren sacar el otro caballo.',m:`Nc3? | Parece natural, pero deja dos piezas al alcance del mismo peón. | !c3 !e3
+d4! | Ataca caballo y alfil a la vez: solo una podrá salvarse. | d4c3 d4e3
+Nxd4? | Si toman, el caballo deja de tapar a su dama. | !d1
+Bxd1 | Por eso estaba atado: cae la dama. | *d1
 Rxd1`,z:'Aunque no lo tomen, las blancas pierden una pieza.'},
 l:[['Avance, variante Short','e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 Nd7 O-O Ne7 Nbd2 h6 Nb3 g5','Gana espacio y prepara Cg6 contra e5.',{6:'La más jugada: el alfil sale antes de cerrar con e6. | f5c2 *f5',8:'Ahora sí: el alfil ya está fuera. | e6d5',10:'Mira a e5 y apoya el golpe c5. | d7e5 d7c5',12:'Deja libre el camino a g6. | >e7g6',14:'Le abre una casa al alfil en h7. | *h7',15:'Las blancas frenan c5. | -b3c5'}],['Avance Short con c5','e4 c6 d4 d5 e5 Bf5 Nf3 e6 Be2 c5 Be3 cxd4 Nxd4 Ne7','Golpea el centro enseguida.'],['Avance, variante Tal: trampa','e4 c6 d4 d5 e5 Bf5 h4 e6 g4 Be4 f3 Bg6 h5','¡Cuidado! Con e6 el alfil queda atrapado. Mejor es h5.'],['Variante Clásica','e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7','El alfil sale con ganancia de tiempo y se guarda en h7.'],['Variante del Cambio','e4 c6 d4 d5 exd5 cxd5 Bd3 Nc6 c3 Nf6','Juego simple y parejo.'],['Ataque Panov','e4 c6 d4 d5 exd5 cxd5 c4 Nf6 Nc3','Las blancas buscan piezas activas.'],['Variante Fantasía: truco','e4 c6 d4 d5 f3 dxe4 fxe4 e5 dxe5 Qh4+ g3 Qxe4+ Qe2 Qxh1','Si toman en e5, la dama entra con jaque y gana la torre.'],['Variante Karpov: trampa de mate','e4 c6 d4 d5 Nc3 dxe4 Nxe4 Nd7 Qe2 Ngf6 Nd6#','¡Cuidado! El peón de e7 está clavado y es mate.']]},
 

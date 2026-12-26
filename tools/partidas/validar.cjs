@@ -17,4 +17,10 @@ P.forEach((p,n)=>{
   jug[p.w]=jug[p.b]=1;
 });
 Object.keys(c.window.CAMPEONES).forEach(n=>{if(!jug[n]){console.log('✗ campeón sin partida:',n);mal++;}});
+/* el porqué de las jugadas */
+vm.runInNewContext(fs.readFileSync(path.join(R,'partidas-textos.js'),'utf8'),c);
+const T=c.window.PARTIDAS_TEXTOS;let nt=0;
+for(const id in T){const p=P.find(x=>x.id===id);if(!p){console.log('✗ texto sin partida:',id);mal++;continue;}
+  const n=p.m.split(' ').length;for(const k in T[id]){nt++;if(+k<0||+k>n)no(p,'texto en una jugada que no existe: '+k);if(T[id][k].length>130)no(p,'texto largo en '+k+': '+T[id][k].length);}}
+console.log(Object.keys(T).length+' partidas con el porqué, '+nt+' textos');
 console.log(mal?'FALLOS: '+mal:'TODO CORRECTO: '+P.length+' partidas, '+Object.keys(vid).length+' con video');process.exit(mal?1:0);
