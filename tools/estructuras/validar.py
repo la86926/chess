@@ -17,7 +17,11 @@ def jugar(b, s, d):
     if b.san(m) != limpio(s): no(d, 'escritura', s, b.san(m))
     b.push(m); return True
 def senales(b, t, d, idea=False):
+    b = b.copy(stack=False)
     for s in t.split():
+        if re.fullmatch(r'=[a-h][1-8]', s):
+            if not b.piece_at(chess.parse_square(s[1:])): no(d, 'no hay pieza que mostrar', s)
+            continue
         if re.fullmatch(r'[*!][a-h][1-8]', s) or (s == '^' and idea): continue
         m = re.fullmatch(r'(-?)([>~]?)((?:[a-h][1-8]){2,})', s)
         if not m: no(d, 'señal', s); continue
@@ -36,6 +40,7 @@ def senales(b, t, d, idea=False):
                 dy = (chess.square_rank(y)-chess.square_rank(x))*(1 if p.color else -1)
                 ok = dy == 1 or (dy == 2 and chess.square_rank(x) == (1 if p.color else 6))
             if not ok: no(d, 'señal imposible', s, b.board_fen())
+        if camina and b.piece_at(q[0]): b.remove_piece_at(q[0]); b.set_piece_at(q[-1], p)
 E = None
 if '--motor' in sys.argv:
     E = chess.engine.SimpleEngine.popen_uci(sys.argv[sys.argv.index('--motor')+1]); E.configure({'Threads': 2, 'Hash': 256})

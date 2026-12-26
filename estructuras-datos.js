@@ -5,7 +5,8 @@
    w, b, x  {n nombre, a jugadas previas (si falta, las de m; si empieza por +, las de m y esas), i presentación, m jugadas, z final}
    El tablero se gira solo: f y w se ven con blancas, c y b con negras, x desde quien aprovecha el error, y lo demás desde «y»
    (una línea de l con los colores cambiados lleva {y:'w'} o {y:'b'} al final).
-   Señal nueva: ^ deja solo los peones y une los que se protegen. Las señales con - son del lado contrario a «y».
+   Señales nuevas: ^ une los peones que se protegen; =g8 deja ver esa pieza sin marcarla. En o, f y c solo se ven los peones
+   y las piezas que nombra la señal; varios recorridos (>) se hacen en orden, y cada uno parte de como quedó el anterior. Las señales con - son del lado contrario a «y».
    Comprobar después de cada cambio: python3 tools/estructuras/validar.py --motor RUTA_DE_STOCKFISH */
 window.ESTRUCTURAS=[
 {id:'francesa',t:'c',y:'w',g:'Cadenas',n:'Cadena francesa',e:'d4 y e5 contra d5 y e6',q:1,i:'Dos cadenas se miran: quien ataque mejor la base gana terreno.',
@@ -26,7 +27,7 @@ Nh6
 Nc3
 Nf5 | Tres atacantes sobre d4: esa es la lucha. | -f5d4 -c6d4 -b6d4`,
 o:[['Quita las piezas: quedan d4 y e5 contra d5 y e6.','^'],['La cadena blanca apunta al flanco de rey; la negra, al de dama.','^ *e5 *d4'],['Una cadena se ataca por la base: aquí, d4 y f7.','^ !d4 !f7']],
-f:[['Echar al caballo de f5 con g4.','>g2g4'],['Sostener d4: mientras viva, hay más espacio.','f3d4 d1d4'],['El alfil de c8 está encerrado por sus peones. No se lo cambies.','!c8']],
+f:[['Rey a f1 y luego g4: echa al caballo de f5, que ataca d4.','>e1f1 >g2g4 !f5'],['Caballo a a4: echa a la dama de b6, que también mira d4.','>c3a4 !b6'],['Sostener d4 con caballo y dama: si ese peón cae, e5 se queda sin apoyo.','f3d4 d1d4'],['No cambies el alfil de c8: encerrado detrás de e6 y d5, es su peor pieza.','!c8']],
 w:{n:'La marea f4 y f5',a:'e4 e6 d4 d5 Nc3 Nf6 e5 Nfd7 f4 c5 Nf3 Nc6 Be3',i:'La misma cadena, con el peón de f ya en marcha.',m:`a6
 Qd2
 b5 | Las negras corren por su lado. | ->b5b4
@@ -43,7 +44,7 @@ a5
 O-O
 Ba6
 f5! | Golpe contra e6: el flanco de rey se abre. | f5e6`,z:'Las blancas atacan donde su cadena les da espacio.'},
-c:[['Cargar contra d4 con todo.','-b6d4 -c6d4 -f5d4'],['Después, golpear la cabeza con f6.','->f7f6'],['Dar aire al alfil malo por d7.','->c8d7']],
+c:[['Dama y caballos contra d4: es la base de la cadena.','-b6d4 -c6d4 -f5d4'],['Alfil a b4: ata al caballo de c3 y obliga a gastar jugadas.','->f8b4 !c3'],['Alfil a d7 y torre a c8: la columna c está abierta y la torre entra por ahí.','->c8d7 ->a8c8'],['Después, f6 golpea la cabeza: si cambian, e5 desaparece.','->f7f6 !e5']],
 b:{n:'f6 rompe la cabeza',a:'e4 e6 d4 d5 Nd2 Nf6 e5 Nfd7 Bd3 c5 c3 Nc6 Ne2',i:'Primero la base, luego la cabeza.',m:`cxd4 | La base.
 cxd4
 f6! | La cabeza. | -f6e5
@@ -85,7 +86,7 @@ Nc6
 d5 | Se cierra el centro y cada uno elige su lado. | d5c6
 Ne7 | El caballo va hacia el flanco de rey. | ->e7g6`,
 o:[['El centro queda cerrado: d5 y e4 contra d6 y e5.','^'],['Cada cadena señala su camino: c5 las blancas, f5 las negras.','^ >c4c5 ->f7f5'],['Las bases son c7 y e4: allí apuntan los ataques.','^ !c7 !e4']],
-f:[['Romper con c5, con ayuda de b4.','>b2b4 >c4c5'],['Abrir la columna c y entrar por c7.','!c7'],['Saltar con un caballo a b5.','c3b5']],
+f:[['b4 y c5: atacan d6, el peón que sostiene a e5.','>b2b4 >c4c5 !d6'],['Alfil a d2 y torre a c1: cuando la columna se abra, entrará por c7.','>c1d2 >a1c1 !c7'],['Más adelante, con e4 cuidado, caballo a b5: ataca c7 y d6 a la vez.','>c3b5 !c7 !d6'],['El otro caballo a d3, por e1: empuja c5 y cuida f4.','>f3e1d3 *c5 *f4']],
 w:{n:'c5 a toda costa',i:'Las blancas entregan un peón para abrir la columna c.',m:`Ne1 | El caballo irá a d3 y apoyará c5. | >e1d3
 Nd7
 Be3 | El alfil mira c5. | e3c5
@@ -101,7 +102,7 @@ Nxc5
 b4 | Echa al caballo. | b4c5
 Na6
 Nb5 | | b5c7`,z:'Un peón a cambio de la columna c: toda la presión cae en c7.'},
-c:[['Mover el caballo de f6 y avanzar f5 y f4.','->f6d7 ->f7f5f4'],['Lanzar los peones g y h contra el rey.','->g6g5g4 ->h7h5'],['El alfil de c8 es el gran atacante: guárdalo.','-c8h3']],
+c:[['El caballo de f6 se aparta para que corra el peón: f5 y f4.','->f6d7 ->f7f5f4'],['Con f4 cerrado, g5, g4 y h5: los peones abren camino hacia el rey.','->g6g5g4 ->h7h5 =g1'],['Con los peones en marcha, torre a f7 y g7: empuja el ataque desde atrás.','->f6d7 ->f7f5f4 ->f8f7g7'],['Guarda el alfil de c8: puede entregarse en h3 para abrir el enroque.','->c8h3 =g1']],
 b:{n:'La ola contra el rey',i:'Así jugó Najdorf contra Taimanov en Zúrich, 1953.',m:`Ne1
 Nd7
 Be3
@@ -158,7 +159,7 @@ c4 | Las negras dejan libre c5 para un caballo. | -c4d3
 Nf1
 Nb7`,
 o:[['Dos cadenas trabadas: el centro ya no se mueve.','^'],['El lado de las negras es el de dama: su avance es b4.','^ ->b5b4'],['El de las blancas es el de rey: su avance es f4.','^ >f2f4']],
-f:[['Llevar el caballo a g3 y luego a f5.','>f1g3f5'],['Avanzar g4 para que las negras no jueguen f5.','>g2g4'],['O abrir el otro lado con a4.','>a2a4']],
+f:[['Caballo a g3 y f5: desde ahí mira g7 y d6.','>f1g3f5'],['El otro caballo a h2 y g4: quiere cambiar al de f6, que cuida al rey.','>f3h2g4 !f6'],['g4: así las negras no pueden jugar f5 y liberarse.','>g2g4 !f5'],['O abrir el otro lado con a4: la torre de a1 gana una columna.','>a2a4 *a1']],
 w:{n:'Freno en f5',i:'Las blancas cierran la puerta de las negras antes de atacar.',m:`g4 | | g4f5
 Nc5
 Ng3 | | g3f5
@@ -168,7 +169,7 @@ a5
 Be3
 Rfb8
 Nd2 | El peón de f queda libre para avanzar. | >f2f4`,z:'Primero quitar el contrajuego, después atacar.'},
-c:[['Caballo a c5, su mejor casilla.','->b7c5'],['Avanzar a5 y b4.','->a6a5 ->b5b4'],['Cuidar f5 con g6.','->g7g6']],
+c:[['Caballo a c5 y d3: ningún peón blanco puede cuidar esa casilla.','->b7c5d3'],['a5 y b4: abren el lado donde las negras tienen más espacio.','->a6a5 ->b5b4'],['g6: le quita f5 al caballo blanco.','->g7g6 !f5'],['El caballo de f6 se aparta y f5 golpea e4.','->f6e8 ->f7f5 !e4']],
 b:{n:'Avance en el flanco de dama',i:'Las negras no esperan: abren su lado.',m:`Ng3
 Nc5 | | -c5d3
 Be3
@@ -203,7 +204,7 @@ Qe7 | Evita que las blancas cambien ese alfil en a3. | !a3
 Bb2
 O-O`,
 o:[['Cuatro peones encajados: c6, d5, e6 y f5.','^'],['El muro regala una casilla fuerte: e4.','^ *e4'],['Y deja un hueco: ningún peón negro puede cuidar e5.','^ !e5']],
-f:[['Instalar un caballo en e5.','-f3e5'],['Cambiar los alfiles de casillas negras: así e5 queda sola.','-b2a3'],['Llevar el otro caballo a d3 y f3, también hacia e5.','->b1d2f3']],
+f:[['Caballo a e5: ningún peón negro puede echarlo.','->f3e5'],['El otro caballo va detrás, por d2 y f3: si cambian uno, queda el otro.','->b1d2f3'],['Dama a c1 y alfil a a3: cambia al de d6, que es quien cuida e5.','->d1c1 ->b2a3 !d6'],['Con el caballo en e5, f3: así las negras no podrán usar e4.','->f3e5 ->f2f3 !e4']],
 w:{n:'Dos caballos sobre e5',i:'Las blancas llevan todo a la casilla débil.',m:`Ne5 | Ocupa el hueco.
 b6
 Nd2
@@ -216,7 +217,7 @@ Nfe5
 Rac8
 f3 | Y echa al caballo negro de su casilla. | -f3e4
 Nef6`,z:'Con e5 ocupada y e4 vigilada, el muro solo puede esperar.'},
-c:[['Plantar un caballo en e4.','f6e4'],['Mover el caballo y llevar la torre a h6.','>f6e4 >f8f6h6'],['Sacar el alfil malo por d7, e8 y h5.','>c8d7e8h5']],
+c:[['Caballo a e4: lo sostienen d5 y f5.','>f6e4 d5e4 f5e4'],['Torre a f6 y h6: llega al ataque por delante del muro.','>f6e4 >f8f6h6 =g1'],['Alfil a d7, e8 y h5: fuera del muro, la peor pieza vuelve a servir.','>c8d7e8h5'],['Más adelante, g5 y f4: los peones del muro también atacan.','>g7g5 >f5f4 =g1']],
 b:{n:'El alfil malo sale al aire',i:'El alfil de c8 está detrás del muro. Hay un camino para sacarlo.',m:`Nbd2
 Bd7
 Ne5
@@ -253,7 +254,7 @@ Ne8 | Evita la clavada de Ag5. | -d8g5
 O-O
 Ba6 | Y empieza el ataque a c4. | -a6c4`,
 o:[['Dos peones en la misma columna: c3 y c4.','^ *c3 *c4'],['A cambio, el centro es ancho y firme.','^ *d4 *e4'],['Ningún peón puede defender c4.','^ !c4']],
-f:[['Atacar al rey con f4 y f5.','>f2f4f5'],['Usar los dos alfiles hacia el enroque.','c1g5 ~d3h7'],['No cambiar piezas sin motivo: en el final c4 se cae.','!c4']],
+f:[['f4 y f5: c4 va a caer, así que hay que llegar antes al rey.','>f2f4f5 =g8'],['Caballo a g3 y h5: se suma al ataque contra g7.','>e2g3h5 !g7 =g8'],['Los dos alfiles miran el enroque: uno a h6, el otro a h7.','c1h6 ~d3h7 =g8'],['No cambies piezas sin motivo: en el final, c4 no se puede sostener.','!c4']],
 w:{n:'Olvidar c4 y atacar',a:'d4 Nf6 c4 e6 Nc3 Bb4 a3 Bxc3+ bxc3 c5 e3 Nc6 Bd3 O-O Ne2 d6 e4 Ne8 O-O b6 f4 Ba6',i:'Bronstein contra Najdorf, Budapest 1950.',m:`f5
 e5?
 f6! | El peón se mete en el enroque. | f6g7
@@ -265,7 +266,7 @@ gxf6
 Nf5 | | c1h6
 Bc8
 Qh5 | | h5h7`,z:'Las negras ganaban un peón; las blancas, la partida.'},
-c:[['Atacar c4 con el alfil y el caballo.','-a6c4 ->c6a5'],['Cerrar el centro con d6 y e5: los alfiles se quedan sin aire.','->d7d6 ->e6e5'],['Poner una torre en c8.','->a8c8']],
+c:[['Atacar c4 dos veces: el alfil ya lo mira, y el caballo va a a5.','-a6c4 ->c6a5'],['d6 y e5: con el centro cerrado, los dos alfiles valen menos.','->d7d6 ->e6e5'],['Contra f4, f5: le cierra el paso al ataque blanco.','>f2f4 ->f7f5'],['Torre a c8: cuando la columna se abra, mirará c4.','->a8c8 !c4']],
 b:{n:'El bloqueo de Fischer',a:'d4 Nf6 c4 e6 Nc3 Bb4 Nf3 c5 e3 Nc6 Bd3 Bxc3+ bxc3 d6 e4 e5 d5 Ne7',i:'Fischer contra Spassky, Reikiavik 1972.',m:`Nh4
 h6
 f4
@@ -304,7 +305,7 @@ O-O
 O-O
 Re8 | La torre aprieta e4. | e8e4`,
 o:[['Mira los dos lados: no se parecen.','^'],['Las blancas tienen más peones en el centro: su avance es e5.','^ ->e4e5'],['Las negras tienen más en el flanco de dama: su avance es b5.','^ >b7b5']],
-f:[['Llevar un caballo a c4 y mirar d6.','->f3d2c4 !d6'],['Frenar b5 con a4.','->a2a4'],['Preparar e5 con f4.','->e4e5']],
+f:[['Caballo a d2 y c4: ataca d6, el peón retrasado.','->f3d2c4 !d6'],['Caballo en c4 y alfil en f4: dos piezas contra d6.','->f3d2c4 ->c1f4 !d6'],['Con e4 cuidado por el caballo, a4 frena b5, el avance que las negras necesitan.','->f3d2 ->a2a4 !b5'],['Caballo a d2, f4 y e5: los peones del centro son su ventaja.','->f3d2 ->f2f4 ->e4e5']],
 w:{n:'Todo contra d6',i:'Primero se frena b5; después se ataca d6.',m:`Nd2
 Na6
 f3
@@ -316,7 +317,7 @@ Ba6
 Bg5 | Clava al caballo delante de la dama. | -g5f6
 h6
 Bh4`,z:'El caballo mira d6 y el alfil clava a uno de sus defensores.'},
-c:[['Empujar a6 y b5.','>a7a6 >b7b5'],['El alfil de g7 mira hasta b2.','~g7b2'],['La torre en e8 no deja avanzar e5.','e8e4']],
+c:[['a6 y b5: tres peones contra dos; de ahí puede salir un peón libre.','>a7a6 >b7b5'],['Caballo a a6 y c7: apoya b5 y mira d5.','>b8a6c7 *b5'],['La torre de e8 ataca e4 y frena e5.','e8e4'],['El caballo de f6 se aparta y el alfil de g7 mira hasta b2.','>f6d7 ~g7b2']],
 b:{n:'La torre empuja b5',i:'Las negras preparan su avance con todas las piezas.',m:`Nd2
 Na6
 f3
@@ -359,7 +360,7 @@ Nf8 | Defiende h7 y le abre el paso al alfil de c8. | -f8h7 -c8h3
 O-O
 c6 | Sostiene d5, pero queda un punto fijo que las blancas pueden atacar con b4 y b5. | -c6d5`,
 o:[['Blancas: d4 y e3. Negras: c6 y d5.','^'],['La columna c es de las blancas: por ahí presionan c6.','^ !c6'],['La columna e es de las negras: les da apoyo para un caballo en e4.','^ !e4']],
-f:[['En el flanco de dama: b4 y b5. Al cambiar en c6 queda un peón que ningún otro puede defender.','>b2b4b5'],['En el centro: f3 y luego e4. Ataca más, pero d4 queda con menos apoyo.','>f2f3 >e3e4'],['El alfil de d3 es su mejor pieza: mira h7 y cuida f5.','d3h7']],
+f:[['Torre a b1, b4 y b5: al cambiar en c6 queda un peón que ningún otro puede defender.','>a1b1 >b2b4b5 !c6'],['Caballo a a4 y c5: ataca b7 desde una casilla que apoya d4.','>c3a4c5 !b7'],['f3 y e4: ataca más, pero d4 queda con menos apoyo.','>f2f3 >e3e4'],['El alfil de d3 es su mejor pieza: mira h7 y cuida f5.','d3h7 *f5']],
 w:{n:'f3 y e4, el plan de Botvinnik',i:'Botvinnik contra Keres, Moscú 1952.',m:`Rab1 | Prepara b4. Así las negras aún no saben por qué lado vendrá el ataque. | >b2b4
 Bd6
 Kh1 | Sale de g1 antes de abrir el centro: esa diagonal puede quedar abierta hacia el rey.
@@ -383,7 +384,7 @@ dxe4
 fxe4 | Toma con el peón de f para abrir esa columna hacia el rey negro.
 Rd8
 e5 | Echa al caballo, el principal defensor del rey. | e5f6`,z:'Primero apoyos, después el avance: por eso e4 no llegó hasta la jugada 20.'},
-c:[['Un caballo en e4 estorba los dos planes: frena el centro y ataca c3.','-f6e4'],['El alfil de c8 es su peor pieza: choca con sus propios peones. Por eso lo cambian con g6 y Af5.','->g7g6 ->c8f5'],['Llevar un caballo hasta d6: desde ahí cuida b5, c4 y e4.','->f8e6g7f5d6']],
+c:[['Caballo a e4: frena el centro y ataca c3.','->f6e4 !c3'],['El alfil de c8 choca con sus peones. Por eso lo cambian con g6 y Af5.','->g7g6 ->c8f5 !d3'],['El viaje largo del caballo hasta d6: desde ahí cuida b5, c4 y e4.','->f8e6g7f5d6']],
 b:{n:'El alfil malo por el bueno',a:'d4 d5 c4 e6 Nc3 Nf6 cxd5 exd5 Bg5 Be7 e3 c6 Bd3 Nbd7 Qc2 O-O Nf3 Re8 O-O Nf8 Rab1',i:'Las blancas van a empujar b4 y b5. Las negras no se quedan mirando.',m:`g6 | Af5 ya mismo perdería el alfil: lo atacan dos piezas y nadie lo cuida. El peón le da apoyo. | -g6f5
 b4
 a6 | Obliga a preparar b5 con a4, y así gana tiempo.
@@ -430,7 +431,7 @@ Bd2
 Qxa2
 O-O | Un peón a cambio de tiempo y centro. | *d4 *e4`,
 o:[['Dos peones blancos en el centro, sin rival delante de d4.','^ *d4 *e4'],['Dos peones negros en el flanco de dama, también sin rival.','^ ->a7a5'],['Es una carrera: d5 contra a5.','^ >d4d5 ->a7a5']],
-f:[['Avanzar d5 y quitar casillas a los caballos.','>d4d5'],['Apretar b7 por la columna.','b1b7'],['Llevar el alfil a b4, contra e7.','d2b4']],
+f:[['d5: les quita c6 y e6 a las piezas negras.','>d4d5 *c6 *e6'],['La torre aprieta b7: si el alfil de c8 sale, el peón cae.','b1b7 !c8'],['Alfil a b4: ninguna pieza negra cuida e7.','>d2b4 !e7'],['e5: encierra al alfil de g7 detrás del centro.','>e4e5 !g7']],
 w:{n:'El centro avanza',i:'Las blancas ponen sus peones en marcha.',m:`Bg4
 Bg5
 h6
@@ -443,7 +444,7 @@ Bxf3
 Bxf3
 Rfe8
 e5 | | >e5e6`,z:'Los peones centrales ya cruzaron la mitad del tablero.'},
-c:[['Atacar d4 desde lejos.','-g7d4'],['Alfil a g4 para cambiar al defensor.','->c8g4'],['Correr con el peón de a.','->a7a5a4']],
+c:[['Alfil a g4: quiere cambiar al caballo que sostiene d4.','->c8g4 !f3'],['Caballo a c6: suma un ataque a d4 y provoca que avance.','->b8c6 !d4'],['El peón de a corre: ningún peón blanco puede frenarlo.','->a7a5a4'],['El alfil de g7 ataca d4 desde lejos.','-g7d4']],
 b:{n:'El peón de a distrae',i:'Las negras no defienden: corren.',m:`a5
 Bg5
 a4 | Ya cruzó el medio. | ->a4a3
@@ -477,7 +478,7 @@ O-O
 Nf3
 Nbd7 | Falta la dama en a5 y una torre en b8. | >d8a5`,
 o:[['Las negras no tienen peones en a ni en b.','^'],['Por esas columnas miran a2 y b2.','^ !a2 !b2'],['Su cadena c5, d6 y e7 no da trabajo.','^ *c5 *d6 *e7']],
-f:[['Poner un caballo en b5 y tapar la columna.','-c3b5'],['Darle apoyo con a4.','->a2a4'],['Buscar el golpe central e5.','->e4e5']],
+f:[['Torre a e1: cuida e4 y prepara el golpe e5.','->h1e1 ->e4e5'],['Con e4 cuidado, caballo a b5: tapa la columna que usan las negras.','->h1e1 ->c3b5'],['Después, a4 sostiene al caballo en b5.','->h1e1 ->c3b5 ->a2a4']],
 w:{n:'Tapar la columna',i:'Las blancas quieren conservar el peón de más.',m:`a4
 Qa5
 Bd2 | | -~d2a5
@@ -485,7 +486,7 @@ Rfb8
 Nb5 | El caballo cierra el paso. | -b5d6
 Qa6
 Qc2`,z:'Con b5 tapada, el peón de más empieza a pesar.'},
-c:[['Dama a a5 y torre a b8.','>d8a5'],['El alfil de g7 aprieta b2.','~g7b2'],['Un caballo hacia e5, mirando d3 y c4.','>f6g4e5']],
+c:[['Dama a a5 y torre a b8: una pieza en cada columna abierta.','>d8a5 >f8b8 !a2 !b2'],['El alfil de g7 aprieta b2 por la gran diagonal.','~g7b2'],['Caballo a g4 y e5: mira d3 y c4.','>f6g4e5 *d3 *c4'],['El otro caballo a b6 y c4: ataca b2 una vez más.','>d7b6c4 !b2']],
 b:{n:'Presión sin prisa',i:'Las negras juegan como si no les faltara nada.',m:`Re1
 Qa5
 Bd2
@@ -526,7 +527,7 @@ Ngf6
 O-O-O
 Be7`,
 o:[['Un peón blanco en d4 contra dos negros en c6 y e6.','^'],['d4 da espacio y la casilla e5.','^ !e5'],['Las negras se liberan con c5.','^ >c6c5']],
-f:[['Caballo a e5.','-f3e5'],['Más espacio con c4.','->c2c4'],['Atacar con g4 y g5.','->g2g4g5']],
+f:[['Caballo a e5: aprovecha la casilla que le da d4.','->f3e5'],['c4: les quita d5 a los caballos negros.','->c2c4 !d5'],['Caballo a e4, y luego g4 y g5: abren líneas si el rey se enroca ahí.','->g3e4 ->g2g4g5']],
 w:{n:'Espacio hasta el final',i:'Las blancas no necesitan atacar: les basta con ocupar más.',m:`Kb1
 O-O
 Ne4
@@ -540,7 +541,7 @@ Qe4
 Qxe4
 Nxe4
 Be3`,z:'Sin damas, las blancas siguen más cómodas gracias a d4 y e5.'},
-c:[['El avance clave: c5.','>c6c5'],['Usar d5 como casilla segura.','c6d5 f6d5'],['Cambiar piezas: con menos piezas, el espacio pesa menos.','f6e4']],
+c:[['c5: cambia el peón que da espacio a las blancas.','>c6c5 !d4'],['Caballo a d5: quiere cambiarse por el alfil. Con menos piezas, el espacio pesa menos.','>f6d5f4'],['Dama a a5 y enroque largo: lejos de los peones que avanzan.','>d8a5 >e8d8c8']],
 b:{n:'c5 libera el juego',a:'e4 c6 d4 d5 Nc3 dxe4 Nxe4 Bf5 Ng3 Bg6 h4 h6 Nf3 Nd7 h5 Bh7 Bd3 Bxd3 Qxd3 e6 Bd2 Ngf6 O-O-O Be7',i:'El rey ya está casi seguro. Es hora de tocar d4.',m:`Kb1
 O-O
 Ne4
@@ -574,7 +575,7 @@ Nd2
 Ne7
 O-O-O`,
 o:[['En el flanco de rey, cuatro peones blancos contra tres.','^ *e4 *f2 *g2 *h2'],['En el de dama, cuatro negros contra tres, pero dos están doblados.','^ !c6 !c7'],['Sin piezas, las blancas crean un peón pasado con e5.','^ >e4e5']],
-f:[['Cambiar piezas y avanzar f4 y e5.','>f2f4 >e4e5'],['Un caballo en f5.','d4f5'],['Evitar que los alfiles tengan líneas abiertas.','!d7']],
+f:[['f4 y e5: la mayoría avanza y de ahí sale un peón libre.','>f2f4 >e4e5'],['O f4 y f5: ganan espacio y encierran al alfil de d7.','>f2f4f5 !d7'],['El otro caballo a b3 y c5: molesta al alfil y ataca b7.','>d2b3c5 !d7 !b7'],['Buscar cambios: en el final, los dos peones de c no pueden crear uno libre.','!c6 !c7']],
 w:{n:'El caballo en e6',a:'e4 e5 Nf3 Nc6 Bb5 a6 Bxc6 dxc6 d4 exd4 Qxd4 Qxd4 Nxd4 Bd6 Nc3 Ne7 O-O O-O',i:'Lasker contra Capablanca, San Petersburgo 1914.',m:`f4
 Re8
 Nb3
@@ -588,7 +589,7 @@ cxd6
 Nd4 | | d4e6
 Rad8
 Ne6 | | e6d8 e6g7`,z:'Un caballo clavado en e6 vale más que cualquier alfil.'},
-c:[['Conservar los dos alfiles.','-d7g4'],['Echar al caballo con c5.','->c6c5'],['Apretar e4 con una torre.','->d8e8']],
+c:[['Conservar los dos alfiles: son lo que ganan por los peones doblados.','*d7 *f8'],['c5 echa al caballo de d4.','->c6c5 !d4'],['Caballo a g6 y torre a e8: todo mira e4.','->e7g6 ->d8e8 !e4'],['f6 le cierra el paso a e5, el avance que hace el peón libre.','->f7f6 !e5']],
 b:{n:'Alfiles con aire',i:'Las negras frenan la mayoría y abren diagonales.',m:`h5 | Quita g4 a las blancas. | -h5g4
 f4
 f6 | Frena e5. | -f6e5
@@ -620,7 +621,7 @@ d6
 O-O
 Bd7`,
 o:[['c4 y e4 abrazan la casilla d5.','^ c4d5 e4d5'],['Así frenan los dos avances negros: b5 y d5.','^ *b5 *d5'],['El precio son dos huecos: c5 y d4.','^ !c5 !d4']],
-f:[['Caballo a d5.','c3d5'],['Evitar cambios: el rival está apretado.','>d4c2'],['Asegurar todo con f3 y b3.','>f2f3 >b2b3']],
+f:[['f3 y b3: sostienen e4 y c4, los dos brazos.','>f2f3 >b2b3'],['Con e4 cuidado, caballo a d5: si lo cambian, un peón ocupa su lugar y cuida c6.','>f2f3 >c3d5 *c6'],['Caballo a c2: evita cambios, porque el rival está apretado.','>d4c2'],['Dama a d2 y alfil a h6: cambia al alfil que cuida al rey.','>d1d2 >e3h6 !g7 =g8']],
 w:{n:'Ni b5 ni d5',i:'Las blancas quitan las salidas una por una.',m:`f3 | | f3e4
 Nxd4
 Bxd4
@@ -636,7 +637,7 @@ Nd7
 Bxg7
 Kxg7
 f4 | | >f4f5`,z:'Sin avances, las negras solo pueden esperar.'},
-c:[['Cambiar piezas para respirar.','-c6d4'],['Caballo a c5, con apoyo de a5.','->f6d7c5 ->a7a5'],['Esperar la ocasión de b5.','->a7a6 ->b7b5']],
+c:[['Cambiar en d4: con menos piezas hay más aire.','->c6d4'],['Cambio en d4, alfil a c6 y caballo a c5: cada pieza halla su casilla.','->c6d4 ->d7c6 ->f6d7c5'],['a5: así b4 no podrá echar al caballo de c5.','->a7a5 !b4'],['a6 y b5: el golpe que rompe el cerco.','->a7a6 ->b7b5']],
 b:{n:'El caballo en c5',i:'Si no hay avances, hay casillas.',m:`Qd2
 Nxd4
 Bxd4
@@ -681,7 +682,7 @@ Nbd7
 e4
 Qc7 | El erizo está listo. | *a6 *b6 *d6 *e6`,
 o:[['Cuatro púas en la sexta fila: a6, b6, d6 y e6.','^ *a6 *b6 *d6 *e6'],['Cuidan b5, c5, d5 y e5: las piezas blancas no pueden entrar.','^ a6b5 b6c5 e6d5 d6e5'],['Y esperan el momento de saltar: b5 o d5.','^ >b6b5 >d6d5']],
-f:[['Impedir b5 y d5.','-c4b5 -e4d5'],['Apretar d6, la púa más débil.','->c1a3 !d6'],['Molestar antes de que las negras enroquen.','->e4e5']],
+f:[['c4 y e4 impiden b5 y d5, los dos saltos del erizo.','-c4b5 -c4d5 -e4d5'],['Alfil a a3: apunta a d6, la púa más débil.','->c1a3 !d6'],['Con el alfil en a3, e5: abre el centro si el rey negro sigue ahí.','->c1a3 ->e4e5 =e8']],
 w:{n:'Golpe antes de tiempo',i:'El rey negro sigue en el centro.',m:`Ba3 | | -a3d6
 Nc5
 e5! | | -e5d6 -e5f6
@@ -691,7 +692,7 @@ Rc8
 Bc1
 O-O
 Bf4`,z:'Las blancas abren el juego antes de que las púas estén listas.'},
-c:[['Enrocar y poner las torres en c8 y e8.','>a8c8'],['Dama a b8: quita la dama de la columna c.','>c7b8'],['Saltar con d5 cuando las blancas se estiren.','>d6d5']],
+c:[['Enroque y torre a c8, frente a c4.','>e8f8g8 >a8c8 !c4'],['Dama a b8 y a8: deja la columna c y se suma a la gran diagonal.','>a8c8 >c7b8a8 *b7'],['b5, si c4 se queda sin apoyo.','>b6b5 !c4'],['d5, cuando las blancas se estiren: todas las piezas despiertan.','>d6d5 !e4']],
 b:{n:'El salto d5',i:'Las negras se colocan sin prisa y esperan.',m:`Bb2
 O-O
 Nd2
@@ -730,7 +731,7 @@ Nc6 | | c6e5
 Kh1
 Qc7 | | ~c7e5`,
 o:[['d6 y e6, juntos y en la sexta fila.','^ *d6 *e6'],['Frenan e5 y cuidan d5.','^ d6e5 e6d5'],['La columna c queda libre para las negras.','^ !c2']],
-f:[['Avanzar e5 con apoyo de f4.','->e4e5'],['Atacar con g4 y g5.','->g2g4g5'],['Llevar la dama a g3.','->d1e1g3']],
+f:[['g4 y g5: echan al caballo que cuida al rey.','->g2g4g5 !f6 =g8'],['Dama a e1 y g3: mira g7 y prepara e5, que echa al caballo de f6.','->d1e1g3 ->e4e5 !f6 =g8'],['Alfil a f3: sostiene e4 y frena d5.','->e2f3 *e4 *d5']],
 w:{n:'Peones contra el enroque',a:'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 e6 Be3 a6 f3 Be7 Qd2 O-O O-O-O Nc6',i:'Enroques en lados distintos: los peones pueden correr.',m:`g4 | | ->g4g5
 Nxd4
 Bxd4
@@ -742,7 +743,7 @@ b4 | | b4c3
 Na4
 Bb7
 Nb6`,z:'Gana quien llega primero al rey contrario.'},
-c:[['Ganar espacio con b5.','>b7b5'],['Poner el alfil en b7, contra e4.','>b7b5 >c8b7'],['Golpear el centro con e5 o d5.','>e6e5 >d6d5']],
+c:[['b5 y b4: gana espacio y echa al caballo de c3.','>b7b5b4 !c3'],['b5 y alfil a b7: todo contra e4.','>b7b5 >c8b7 !e4'],['Alfil a d7 y torre a c8: la columna c apunta a c2.','>c8d7 >a8c8 !c2'],['e5 o d5: el golpe del centro, cuando todo esté listo.','>e6e5 >d6d5']],
 b:{n:'El golpe e5',i:'Primero se coloca todo; después se golpea.',m:`Qe1
 Nxd4
 Bxd4
@@ -785,7 +786,7 @@ O-O
 Be3
 Be6 | El alfil vigila el hueco. | e6d5`,
 o:[['El peón de e5 ocupa el centro; el de d6 queda atrás.','^ *e5 !d6'],['Ningún peón negro puede cuidar d5.','^ !d5'],['A cambio, e5 controla d4 y f4.','^ e5d4 e5f4']],
-f:[['Instalar un caballo en d5.','-c3d5'],['Cambiar las piezas que vigilan d5.','->e3g5'],['Frenar b5 con a4.','->a2a4']],
+f:[['Caballo a d5: ningún peón negro puede echarlo.','->c3d5'],['Alfil a g5 y cambio en f6: un vigilante menos para d5.','->e3g5f6'],['Caballo a d2 y c4: ataca d6 y puede seguir a e3, hacia d5.','->b3d2c4 !d6'],['a4 frena b5.','->a2a4 !b5']],
 w:{n:'El viaje del caballo',a:'e4 c5 Nf3 d6 d4 cxd4 Nxd4 Nf6 Nc3 a6 Be2 e5 Nb3 Be7',i:'El caballo de b3 está lejos. Hay un camino hasta e3.',m:`Bg5 | | -g5f6
 Nbd7
 a4
@@ -799,7 +800,7 @@ Be7
 Ne3 | | -e3d5 -c3d5
 Be6
 O-O`,z:'Los dos caballos miran d5: el hueco ya tiene dueño.'},
-c:[['Preparar d5: si sale, el hueco desaparece.','>d6d5'],['Vigilar d5 con piezas.','e6d5 f6d5'],['Jugar en el flanco de dama con b5.','>b7b5 >b8d7']],
+c:[['d5: si el peón sale, el hueco desaparece.','>d6d5'],['Alfil y caballo vigilan d5: quien entre, se cambia.','e6d5 f6d5'],['Caballo a d7 y b6: el tercer vigilante.','>b8d7b6 *d5'],['b5 y b4: gana espacio y echa al caballo de c3.','>b7b5b4 !c3']],
 b:{n:'Tapar el hueco con d5',i:'Las blancas gastan una jugada y las negras aprovechan.',m:`f3
 d5! | | d5e4
 exd5
@@ -834,7 +835,7 @@ Rc8
 Bb3
 Ne5 | | >e5c4`,
 o:[['Los peones dibujan el lomo de un dragón.','^ *d6 *e7 *f7 *g6 *h7'],['La diagonal del alfil llega hasta b2.','^ ~g7b2'],['La columna c es negra; las blancas querrán abrir la h.','^ !c2 !h7']],
-f:[['Abrir la columna h con h4 y h5.','->h2h4h5'],['Cambiar el alfil del dragón con Ah6.','->e3h6'],['Quitar al defensor de h7 con Cd5.','-c3d5']],
+f:[['h4 y h5: abren la columna para la torre de h1.','->h2h4h5 !h7 =h1 =g8'],['Alfil a h6: cambia al dragón, que también cuida a su rey.','->e3h6 !g7 =g8'],['Con la columna h abierta, caballo a d5: cambia al de f6, que cuida h7.','->c3d5 !f6 =g8'],['Si las negras frenan con h5, g4 vuelve a abrir el camino.','->h2h4 >h7h5 ->g2g4']],
 w:{n:'La columna h de Karpov',i:'Karpov contra Korchnoi, Moscú 1974.',m:`h4 | | ->h4h5
 Nc4
 Bxc4
@@ -866,7 +867,7 @@ exf6
 Qxh7+
 Kf8
 Qh8+`,z:'Korchnoi abandonó aquí.'},
-c:[['Caballo a c4 para cambiar un alfil.','e5c4'],['Entregar la torre por el caballo de c3.','c8c3'],['Frenar el ataque con h5.','>h7h5']],
+c:[['Caballo a c4: obliga a las blancas a dar un alfil por él.','>e5c4'],['Más adelante, torre por el caballo de c3: rompe los peones que cuidan al rey.','>c8c3 =c1'],['Dama a a5: mira a2 y c3, junto al rey.','>d8a5 !a2 =c1'],['h5: frena al peón de h antes de que abra la columna.','>h7h5']],
 b:{n:'La torre por el caballo',i:'Las negras rompen el enroque blanco a cualquier precio.',m:`h4
 h5 | Cierra la columna.
 Bh6

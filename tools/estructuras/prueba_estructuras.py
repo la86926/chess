@@ -27,7 +27,7 @@ with sync_playwright() as p:
         if(v!==q||document.querySelector('#board .sq').dataset.sq!==(q==='w'?'a8':'h1'))m.push(a.id+' '+p+' '+v);
       }
       for(const a of ESTRUCTURAS)for(const c of 'fc')for(let i=0;i<a[c].length;i++){
-        if(!/^-?[>~]?[a-h]/.test(a[c][i][1]))continue;apAbrir(a.id,c);apIr(i);await new Promise(r=>setTimeout(r,230));
+        if(!/^-?[>~]?[a-h]/.test(a[c][i][1]))continue;apAbrir(a.id,c);apIr(i+1);await new Promise(r=>setTimeout(r,480));
         const x=a[c][i][1].split(' ')[0].replace(/[->~]/g,''),z=state.game.get(x.slice(0,2)),g=document.querySelector('.ap-dibujo g');if(!z||!g)continue;
         cor[z.color]++;if(g.classList.contains('mia')!==(z.color===state.orient))m.push('color '+a.id+c+i);
       }
@@ -69,14 +69,21 @@ with sync_playwright() as p:
       }
       return {malos,pasos};}""")
     ok(not r['malos'],f"las 16 lecciones se recorren enteras ({r['pasos']} pasos) {r['malos'][:5]}")
+    g.emulate_media(reduced_motion='reduce') # sin animaciones todo se dibuja de una vez
     r=f.evaluate("""async()=>{const m=[];let n=0;
-      for(const a of ESTRUCTURAS)for(const c of 'ofc')for(let i=0;i<a[c].length;i++){apAbrir(a.id,c);apIr(i);
-        const q=a[c][i][1].split(/\\s+/).length;await new Promise(r=>setTimeout(r,260+(c==='o'?1100:0)+q*440));
-        const h=document.querySelectorAll('.ap-dibujo g,.ap-casilla,.ap-esqueleto').length;n+=h;if(h!==q)m.push(a.id+c+i+' '+h+'/'+q);
-        if(c==='o'){const v=[...document.querySelectorAll('#board .sq')].filter(e=>{const z=state.game.get(e.dataset.sq),x=e.querySelector('.pc');return z&&(z.type==='p')===x.classList.contains('ap-fuera');}).length;if(v)m.push(a.id+' esqueleto '+v);}
-        else if(document.querySelector('.ap-fuera'))m.push(a.id+c+i+' piezas apagadas');}
+      for(const a of ESTRUCTURAS)for(const c of 'ofc')for(let i=0;i<a[c].length;i++){apAbrir(a.id,c);apIr(c==='o'?i:i+1);await new Promise(r=>setTimeout(r,20));
+        const l=a[c][i][1].split(/\\s+/),q=l.filter(x=>!/[\\^=]/.test(x[0])).length,h=document.querySelectorAll('.ap-dibujo g,.ap-casilla').length;n+=h;if(h!==q)m.push(a.id+c+i+' '+h+'/'+q);
+        if(!document.querySelector('.ap-esqueleto'))m.push(a.id+c+i+' sin cadenas');
+        const dichas=new Set(l.join(' ').match(/[a-h][1-8]/g)||[]);
+        document.querySelectorAll('#board .sq').forEach(e=>{const z=state.game.get(e.dataset.sq),x=e.querySelector('.pc');if(z&&x.classList.contains('ap-fuera')!==(z.type!=='p'&&!dichas.has(e.dataset.sq)))m.push(a.id+c+i+' '+e.dataset.sq);});
+        if(document.querySelector('#board .sq.last'))m.push(a.id+c+i+' resalta una jugada');}
       return {m,n};}""")
-    ok(not r['m'],f"cada señal se dibuja y el esqueleto deja solo los peones ({r['n']}) {r['m'][:5]}")
+    ok(not r['m'],f"cada señal se dibuja y solo se ven los peones y la pieza del plan ({r['n']}) {r['m'][:5]}")
+    r=f.evaluate("""()=>{const m=[];for(const a of ESTRUCTURAS)for(const c of 'fc'){apAbrir(a.id,c);if(!/La misma posición/.test(document.getElementById('ap-dicho').textContent))m.push(a.id+c);apIr(1);if(!/Idea 1/.test(document.getElementById('ap-dicho').textContent)||!/Misma posición/.test(document.getElementById('ap-dicho').textContent))m.push(a.id+c+1);}
+      const v={};for(const a of ESTRUCTURAS)for(const c of 'wbx'){apAbrir(a.id,c);const t=(document.querySelector('.ap-misma')||{}).textContent;v[t]=(v[t]||0)+1;}return {m,v};}""")
+    ok(not r['m'] and 'undefined' not in r['v'],f"cada apartado dice si es la misma posición {r['v']} {r['m'][:4]}")
+    g.emulate_media(reduced_motion='no-preference')
+    f.evaluate("apAbrir('stonewall','c');apIr(3)");f.click('#b-motor');g.wait_for_timeout(900);ok(f.evaluate("document.querySelectorAll('.ap-fuera').length")==0,'con Stockfish vuelven todas las piezas');f.click('#b-motor');g.wait_for_timeout(300);ok(f.evaluate("document.querySelectorAll('.ap-fuera').length")>5,'y al apagarlo se van otra vez')
     f.evaluate("apAbrir('carlsbad','w')");f.evaluate("document.querySelector('#b-motor').click()");g.wait_for_timeout(2500)
     ok(any(ch.isdigit() for ch in f.inner_text('#eng-eval')),'Stockfish evalúa: '+f.inner_text('#eng-eval'))
     f.evaluate("tryMove('b2','b4')");ok('11. ' in f.inner_text('#pt-var'),'se puede probar otra jugada: '+f.inner_text('#pt-var'));f.click('#b-volver');f.evaluate("document.querySelector('#b-motor').click()")
