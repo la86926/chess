@@ -47,11 +47,13 @@ with sync_playwright() as p:
       return {malos,pasos};}""")
     ok(not r['malos'],f"las 30 lecciones se recorren enteras ({r['pasos']} pasos) {r['malos'][:4]}")
     # señales: dentro del tablero y en cada idea
+    g.emulate_media(reduced_motion='reduce');g.reload();g.wait_for_timeout(1800);f=marco()
     r=f.evaluate("""async()=>{const m=[];let n=0;
       for(const a of APERTURAS)for(const c of 'ofc'){for(let i=0;i<a[c].length;i++){apAbrir(a.id,c);apIr(i);await new Promise(r=>setTimeout(r,1500));
-        const q=(a[c][i][1]||'').split(/\\s+/).filter(Boolean).length,h=document.querySelectorAll('.ap-dibujo g,.ap-casilla').length;n+=h;if(h!==q)m.push(a.id+c+i+' '+h+'/'+q);if(a.id>'d')break;}if(a.id>'d')break;}
+        const q=(a[c][i][1]||'').split(/\\s+/).filter(Boolean).length,h=document.querySelectorAll('.ap-dibujo g,.ap-casilla,.ap-foco').length;n+=h;if(h!==q)m.push(a.id+c+i+' '+h+'/'+q);if(a.id>'d')break;}if(a.id>'d')break;}
       return {m,n};}""")
     ok(not r['m'],f"cada señal se dibuja ({r['n']}) {r['m'][:5]}")
+    g.emulate_media(reduced_motion='no-preference');g.reload();g.wait_for_timeout(1800);f=marco()
     # jugada brillante y mate
     f.evaluate("apAbrir('italiana','k')");f.click('#b-sig');g.wait_for_timeout(700)
     ok(f.locator('.pt-escena').count()==1,'«!!» enciende la animación brillante');g.wait_for_timeout(2300);ok(f.locator('.pt-clave').count()==1,'queda el sello «!!»')

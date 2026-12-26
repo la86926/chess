@@ -742,7 +742,7 @@ window.PARTIDAS_TEXTOS={
     28:'Contesta atacando la torre. | e2f1',
     29:'Deja la torre: amenaza Dh7+ y mate en h8. | e2f1 d3h7 *h8',
     31:'Sigue sin mirar la torre. Otro caballo entregado. | e2f1 g8f7 f7d8',
-    33:'Con torre de menos, todas sus piezas miran al rey.',
+    33:'No hace cuentas: todas sus piezas miran al rey. | d3h7',
     34:'Da el alfil para cerrar la diagonal. | f5d3',
     41:'La última pieza entra en la diagonal del rey. | ~b3g8',
     43:'El caballo se aparta tomando: jaque del alfil. | b3g8',
@@ -791,7 +791,7 @@ window.PARTIDAS_TEXTOS={
     47:'El alfil no puede tomar la dama: está clavado. | e5d4 ~e1e8',
     49:'Si la dama toma la torre, se pierde ella. | f6e5 d4e5',
     51:'Da la otra torre: si la toman, la dama entra en h8 con jaque. | g6f5 d4h8',
-    57:'El peón cierra la red: el mate ya no se puede evitar. | f5e6'
+    57:'El peón cierra la red y el rey negro se queda sin defensa. | f5e6'
   },
   'fischer-geller-1961':{
     0:'Geller deja a su rey en el centro para ganar un peón.',
@@ -855,7 +855,7 @@ window.PARTIDAS_TEXTOS={
     33:'Mira h7. Falta abrir el paso al alfil. | h5h7 ~d3h7',
     34:'Quiere jugar f5 para respirar. | >f7f5',
     35:'Quita primero al caballo del centro. | e5d4',
-    37:'Da la torre para taparle el camino a ese peón. | g7f6 !f5',
+    37:'Da la torre para tapar al peón de f7: sin f5, la diagonal hacia h7 queda abierta. | g7f6 !f5',
     39:'El alfil ya ve h7: amenaza mate. | d3h7 h5h7',
     41:'Salva el caballo sin prisa: h6 cae y con él el rey. | h5h6'
   },
@@ -963,7 +963,7 @@ window.PARTIDAS_TEXTOS={
     51:'El rey se acerca. Las negras no pueden mover nada sin perder algo. | >f2f3',
     61:'Dos torres en la séptima. | e7h7 c7a7',
     63:'Empieza a recoger. | f7f8 f7h7',
-    67:'El alfil cuida la torre y ya no hay defensa contra el mate. | c4f7'
+    67:'El alfil cuida la torre de f7 y a las negras no les queda defensa. | c4f7'
   },
   'fischer-larsen-1971':{
     0:'Larsen busca una lucha abierta. Fischer aprovechará que su rey tarda en ponerse a salvo.',
@@ -1102,7 +1102,7 @@ window.PARTIDAS_TEXTOS={
     61:'Una jugada tranquila en pleno ataque: quita al rey de los jaques. | *h2',
     63:'Amenaza mate en f7; si la dama toma el caballo, la torre la gana. | e5g5 >g5f7',
     67:'Da la dama para recuperarla con jaque. | h6h8 >g5f7',
-    81:'Cuando todo se calma, las blancas tienen torre de más.'
+    81:'Cuando todo se calma, las blancas tienen dos torres contra un caballo.'
   },
   'short-timman-1991':{
     0:'El rey blanco hará algo que casi nadie se atreve a hacer: ir él mismo a dar mate.',
@@ -1256,7 +1256,7 @@ window.PARTIDAS_TEXTOS={
     41:'Y ahora contra la torre. | d6c8',
     45:'Amenaza un jaque doble: el caballo se apartará y hablará la dama. | ~e6g8 >f7h6',
     47:'Aquí está el jaque de la dama. | e6g8',
-    49:'Ataca la torre; si no la salvan, Cf7 será mate. | e7f8 >d8f7'
+    49:'Amenaza tomar en f8 y, tras Cg8, dar mate con Cf7. | e7f8 *g8 >d8f7'
   },
   'mundial-2004':{
     0:'A Kramnik solo le sirve ganar esta última partida.',
@@ -1281,7 +1281,7 @@ window.PARTIDAS_TEXTOS={
     43:'Y ahora la torre. | g8h6',
     45:'Amenaza mate en h7. | e7h7',
     49:'Una jugada tranquila: la última torre entra por la tercera fila. | >d3g3',
-    57:'Mate con la única pieza que no se movió en vano: la dama. | d7f7'
+    57:'La dama da mate: el rey no tiene ninguna casilla libre. | d7f7'
   },
   'mundial-2006':{
     0:'Topalov ataca con todo. Kramnik, contra las cuerdas, no deja de contragolpear.',
@@ -1410,7 +1410,7 @@ window.PARTIDAS_TEXTOS={
     28:'Sostiene d4 y ofrece más material. | f3e5 e5d4',
     30:'Deja la dama: el peón que toma vale más. | d1d8 c3b2',
     32:'El peón se aparta dando jaque del alfil. | b4e1',
-    34:'Por la dama tiene torre, dos alfiles y dos caballos bien colocados.',
+    34:'Por la dama ya tiene torre y caballo, y todas sus piezas pueden atacar al rey. | !e2',
     36:'Las blancas nunca tienen tiempo de tomar. | a4b2',
     38:'El rey tiene que salir. | c3e2',
     40:'Amenaza g4 y mate. Si toman la torre, Cxd4+ gana la dama. | e3d4 c6d4 >g5g4',
@@ -1435,6 +1435,20 @@ window.PARTIDAS_TEXTOS={
     71:'Ataca la torre que ata al peón. | f7g8 >e7e8',
     75:'Dos damas y un alfil: el rey no tiene defensa. | g5f6'
   },
+  'mundial-2021':{
+    0:'Ciento treinta y seis jugadas: la partida más larga en la historia de los mundiales.',
+    33:'Cambia para dejar rotos los peones del rey negro. | !f6 !h7',
+    51:'Da la dama por dos torres: así la partida no se apaga. | d8c8',
+    79:'Gana un peón mientras las negras ganan otro. | *e4',
+    105:'Cae el peón que ataba a las blancas. | *a3',
+    159:'Da torre por alfil y dos peones: busca una posición que solo él pueda ganar. | >b5b7',
+    163:'Torre, caballo y peones contra la dama. El rey blanco está seguro y puede probar sin riesgo. | *e3 *f4 *g3',
+    219:'Después de cien jugadas, los peones empiezan a caminar. | >e4e5',
+    257:'Paso a paso, siempre cuidados por las piezas. | f4e5 >e5e6',
+    265:'El peón le quita casillas al rey. | e6f7 e6d7',
+    269:'Otro peón se suma. | f5e6',
+    271:'Todo está cuidado y el peón ya no se puede frenar. | g7e6 >e6e7e8'
+  },
   'mundial-2023':{
     0:'Ding y Nepomniachtchi se juegan el título que Carlsen dejó libre.',
     43:'El caballo ataca b7 y nadie puede echarlo. | c5b7 d4c5',
@@ -1448,5 +1462,29 @@ window.PARTIDAS_TEXTOS={
     83:'Cuando el caballo se aparte, la dama mirará g7. | ~c7g7 >e7g6',
     85:'Si toman el caballo, Dxg7 es mate. | b1g6 c7g7',
     87:'Amenaza tomar en g8 y dar mate con la torre en a8. | f7g8 >a7a8'
+  },
+  'mundial-2024':{
+    0:'Última partida y el duelo está empatado. Con tablas habría desempate.',
+    18:'Gana espacio en el centro. | *d4',
+    36:'Abre el flanco de dama antes de que las blancas lo cierren. | b5c4',
+    51:'Limpia ese lado: con menos peones, tablas más cerca. | a4b5',
+    63:'Las negras tienen un peón más, pero todos en el mismo lado: lo normal es empatar.',
+    84:'Aun así Gukesh sigue probando. | g4f3',
+    105:'Ding esconde el alfil en la esquina. Va a pesarle. | !a8',
+    109:'El error: ofrece cambiar torres, y detrás vendrán los alfiles. | b2f2',
+    112:'El alfil de a8 no tiene escape: también se cambia. | d5a8',
+    114:'Solo quedan reyes y peones, y el peón de más decide. | *f5 *g4',
+    116:'El rey blanco no puede sostenerse. Gukesh, con 18 años, es campeón del mundo. | *e5'
+  },
+  'mundial-2026':{
+    0:'Los dos enrocan largo. Las piezas negras irán entrando una por una.',
+    42:'Se opone al mejor alfil blanco. | f6d4',
+    46:'Apunta a f3, que sostiene toda la cadena. | c6f3',
+    52:'El alfil cambia de diagonal con una idea: llegar a f4. | >e5f4',
+    54:'Molesta al rey y se queda ahí. | f4d2',
+    58:'Dos torres en la única columna abierta. | ~e7e1 ~e8e1',
+    62:'Prepara c5, que atacará al alfil del centro. | >c7c5 d4c5',
+    64:'Echa al alfil que sostenía la posición blanca. | c5d4',
+    66:'Da la dama: si el alfil la toma, Txe2+ recupera la dama con pieza de más. | d3e2 e7e2 ~e2g2'
   }
 };

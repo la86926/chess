@@ -72,7 +72,7 @@ with sync_playwright() as p:
     g.emulate_media(reduced_motion='reduce') # sin animaciones todo se dibuja de una vez
     r=f.evaluate("""async()=>{const m=[];let n=0;
       for(const a of ESTRUCTURAS)for(const c of 'ofc')for(let i=0;i<a[c].length;i++){apAbrir(a.id,c);apIr(c==='o'?i:i+1);await new Promise(r=>setTimeout(r,20));
-        const l=a[c][i][1].split(/\\s+/),q=l.filter(x=>!/[\\^=]/.test(x[0])).length,h=document.querySelectorAll('.ap-dibujo g,.ap-casilla').length;n+=h;if(h!==q)m.push(a.id+c+i+' '+h+'/'+q);
+        const l=a[c][i][1].split(/\\s+/),q=l.filter(x=>!/[\\^=]/.test(x[0])).length,h=document.querySelectorAll('.ap-dibujo g,.ap-casilla,.ap-foco').length;n+=h;if(h!==q)m.push(a.id+c+i+' '+h+'/'+q);
         if(!document.querySelector('.ap-esqueleto'))m.push(a.id+c+i+' sin cadenas');
         const dichas=new Set(l.join(' ').match(/[a-h][1-8]/g)||[]);
         document.querySelectorAll('#board .sq').forEach(e=>{const z=state.game.get(e.dataset.sq),x=e.querySelector('.pc');if(z&&x.classList.contains('ap-fuera')!==(z.type!=='p'&&!dichas.has(e.dataset.sq)))m.push(a.id+c+i+' '+e.dataset.sq);});

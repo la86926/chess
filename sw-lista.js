@@ -130,7 +130,7 @@ self.SW_LISTA={
 "mascotas/zorro-3.webp": "8f064c1fca",
 "mascotas/zorro-cara.webp": "32cd90fb41",
 "partidas-datos.js?v=4": "422fcb454e",
-"partidas-textos.js?v=2": "02f27b83fc",
+"partidas-textos.js?v=2": "d558396494",
 "partidas.css?v=12": "a741a9e44b",
 "partidas.js?v=14": "59120ff1f5",
 "pc-ajedrez.js?v=1": "abee4cd2f4",
