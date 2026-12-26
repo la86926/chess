@@ -153,6 +153,20 @@ function mostrarPosicion(fen,opc){
   if(opc.sinAnimar)state.sinAnimacion=true;
   try{renderBoard();renderMoves();}finally{state.sinAnimacion=false;}
 }
+/* Tocar los lados del tablero: en las lecciones pasa al paso anterior o siguiente, igual que ‹ y › */
+(function(){
+  var valeBase=LADOS.vale,pasoBase=LADOS.paso;
+  function enLeccion(){return A.modo==='leccion'&&!!A.lec;}
+  LADOS.vale=function(){
+    if(A.traza||(A.tarea&&A.tarea.tipo==='casilla'&&!A.resuelta))return false;
+    return (enLeccion()&&!!A.bloqueado)||valeBase();
+  };
+  LADOS.paso=function(d){
+    if(!A.bloqueado&&pasoBase(d))return true;
+    if(!enLeccion())return false;
+    var b=el(d>0?'aa-adelante':'aa-atras');if(!b||b.disabled)return false;b.click();return true;
+  };
+})();
 /* En demostraciones y preguntas el tablero no admite jugadas (ni premoves). */
 boardEl.addEventListener('pointerdown',function(e){
   if(anot().modo)return;
@@ -1035,8 +1049,10 @@ document.addEventListener('keydown',function(e){
   if(e.target&&/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;
   if(document.querySelector('.aa-fv-fondo.open'))return;
   if(!el('v-train').classList.contains('active'))return;
-  if(A.modo==='leccion'&&A.etapa==='observa'&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){
-    e.preventDefault();e.stopImmediatePropagation();pararDemo();irPasoDemo(A.paso+(e.key==='ArrowRight'?1:-1));
+  if(A.modo==='leccion'&&A.lec&&(e.key==='ArrowRight'||e.key==='ArrowLeft')){
+    var d=e.key==='ArrowRight'?1:-1,b=el(d>0?'aa-adelante':'aa-atras');
+    e.preventDefault();e.stopImmediatePropagation();
+    if(LADOS.vale())LADOS.paso(d);else if(b&&!b.disabled)b.click();
   }else if(e.key===' '&&enLeccionConContenido()&&!(e.target&&e.target.closest&&e.target.closest('button'))){e.preventDefault();e.stopImmediatePropagation();el('aa-pausa').click();}
 },true);
 
