@@ -9,7 +9,7 @@ def ok(c,t):
     print(('✓ ' if c else '✗ ')+t)
     if not c:malos.append(t)
 JS="""window.RR={hay:()=>!!document.querySelector('.cine-noche'),
-  limpio:()=>!document.querySelector('.cine-noche,.cine-tajo,.cine-grieta,.cine-corriente,.cine-remate,.cine-autor,.cine-herido,.cine-vuela')&&[...boardEl.querySelectorAll('.pc')].every(e=>getComputedStyle(e).opacity==='1'&&e.style.visibility!=='hidden'),
+  limpio:()=>!document.querySelector('.cine-noche,.cine-tajo,.cine-grieta,.cine-corriente,.cine-pedazo,.cine-fuego,.cine-humo,.cine-herida,.cine-remate,.cine-autor,.cine-herido,.cine-vuela')&&[...boardEl.querySelectorAll('.pc')].every(e=>getComputedStyle(e).opacity==='1'&&e.style.visibility!=='hidden'),
   /* distancia de la pieza a la recta de su jugada, en casillas, y al rey, mientras dura */
   async sigue(q,k,desde,ms){const c=x=>{const r=x.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2];};let lejos=0,rey=9,rayos=0;const t=performance.now();
     while(performance.now()-t<ms){const W=boardEl.getBoundingClientRect().width/8,P=c(cellOf(q).querySelector('.pc')),A=c(cellOf(desde)),B=c(cellOf(q)),K=c(cellOf(k)),dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy)||1;
@@ -30,7 +30,8 @@ with sync_playwright() as p:
         if n in ABRE:g.evaluate(ABRE[n]);g.wait_for_timeout(2700)
         for nombre,fen,a,z,k,minimo in CASOS:
             g.evaluate(LIBRE%fen);g.wait_for_timeout(100);g.evaluate(f"(()=>{{state.game.move({{from:'{a}',to:'{z}',promotion:'q'}});renderBoard();}})()")
-            hay=g.evaluate('RR.hay()');r=g.evaluate(f"RR.sigue('{z}','{k}','{a}',1650)")
+            hay=g.evaluate('RR.hay()');junto=g.evaluate("""()=>{const D=PCCine.RM.cae,d=e=>e.getAnimations()[0].effect.getTiming().delay,t=boardEl.parentNode.getAnimations().map(a=>a.effect.getTiming().delay);return document.querySelectorAll('.cine-pedazo').length===4&&[...document.querySelectorAll('.cine-tajo path')].every(e=>Math.abs(d(e)-D)<=60)&&t.includes(D);}""");r=g.evaluate(f"RR.sigue('{z}','{k}','{a}',1500)")
+            ok(junto,f'{s}: mate de {nombre}, al caer la pieza salen a la vez la X, el temblor y los pedazos del rey')
             ok(hay and r['lejos']<1.4 and r['rey']>minimo and r['rayos']>5,f"{s}: mate de {nombre}, la pieza no pisa al rey (a {r['rey']:.1f} casillas) y le pasa corriente")
         g.evaluate('renderBoard()');ok(g.evaluate('RR.hay()'),s+': si el tablero se redibuja, el remate sigue')
         g.evaluate("state.game.undo();renderBoard()");g.wait_for_timeout(500);ok(g.evaluate('RR.limpio()'),s+': al volver una jugada queda limpio')
