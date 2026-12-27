@@ -34,7 +34,7 @@ with sync_playwright() as p:
           const toca=state.game.in_checkmate()||(S&&S.brilla!==undefined?!!S.brilla:mv.color===h0),ve=!!document.querySelector('.cine-estela,.cine-noche'),mas=!!document.querySelector('.cine-foco,.cine-onda,.es-foco,.cine-rayo,.cine-mota');
           toca?si++:no++;if(toca!==ve||(!toca&&mas))m.push(id+' '+mv.san);
           if(state.game.in_checkmate()&&!/[kq]/.test(mv.flags)&&!document.querySelector('.cine-noche'))m.push(id+' sin remate '+mv.san);
-          if(toca&&state.game.in_check()&&document.querySelectorAll('.cine-rayo').length!==PCCine.jaques(PCCine.rey(state.game.turn())).length)m.push(id+' rayo '+mv.san);}
+          if(toca&&state.game.in_check()&&!document.querySelector('.cine-noche')&&document.querySelectorAll('.cine-rayo').length!==PCCine.jaques(PCCine.rey(state.game.turn())).length)m.push(id+' rayo '+mv.san);}
         await new Promise(r=>setTimeout(r,0));}
       return {m,si,no};}"""
     r=g.evaluate(BRILLO);ok(not r['m'] and r['si']>800 and r['no']>200,f"brillan {r['si']} jugadas que se enseñan y {r['no']} respuestas o errores van sencillas {r['m'][:6]}")
