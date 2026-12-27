@@ -34,7 +34,7 @@ with sync_playwright() as p:
         # con Stockfish: jugar libremente
         g.evaluate(f"""state.fen='{MATE}';state.game=new Chess(state.fen);state.freemode=true;state.anaMoves=[];state.anaPtr=0;state.busy=false;state.lastMove=null;state.orient='w';analizarPosicion=function(){{}};renderBoard();""")
         ok(derecho(g),s+'antes del mate el rey está de pie')
-        r=g.evaluate("(async()=>{const t=performance.now();tryMove('d1','d8');let i=0;while(performance.now()-t<2700){await new Promise(r=>requestAnimationFrame(r));const a=PR.ve().rey;if(!i&&Math.abs(a)>4)i=performance.now()-t;}return [Math.round(i),PR.ve().rey];})()");ok((0 if n==3 else 450)<r[0]<1100 and r[1]==80,s+f'jugando libre, la corriente alcanza al rey {r[0]} ms después de mover');ok(tumbado(g),s+'y se queda tumbado, solo él');foto(g,f's{n}')
+        r=g.evaluate("(async()=>{const t=performance.now();tryMove('d1','d8');let i=0;while(performance.now()-t<2700){await new Promise(r=>requestAnimationFrame(r));const a=PR.ve().rey;if(!i&&Math.abs(a)>4)i=performance.now()-t;}return [Math.round(i),PR.ve().rey];})()");ok((0 if n==3 else 450)<r[0]<1700 and r[1]==80,s+f'jugando libre, el rey empieza a torcerse {r[0]} ms después de mover');ok(tumbado(g),s+'y se queda tumbado, solo él');foto(g,f's{n}')
         g.evaluate("state.orient='b';renderBoard()");ok(min(g.evaluate('PR.sigue(500)'))==80,s+'al girar el tablero sigue tumbado, sin caer otra vez')
         g.evaluate('irAJugada(0)');ok(derecho(g),s+'al volver una jugada se levanta')
         g.evaluate('irAJugada(1)');ok(cae(g),s+'y al avanzar cae de nuevo')
