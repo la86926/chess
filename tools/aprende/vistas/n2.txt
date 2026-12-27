@@ -1,19 +1,19 @@
 #N2-001
-D Las negras están en jaque: solo valen las jugadas que salvan al rey.
+D Las negras están en jaque y solo valen las jugadas que salvan al rey.
 p La torre vigila la columna d. Al rey negro le quedan estas casillas:
 p> Solo esas cinco son seguras. Un jaque deja muy pocas opciones.
-h El caballo da jaque y su salto **no se puede tapar**: hay que mover el rey o capturarlo.
+h El caballo da jaque y su salto **no se puede tapar**. Hay que mover el rey o capturarlo.
 h> …gxf6: capturar resuelve el jaque y gana una pieza.
 c Un jaque en la octava fila obliga a las negras a capturar.
 c> Tras De8+ la única jugada era …Txe8, y Txe8 es mate.
 #N2-002
-D Las negras sacaron la dama muy pronto: desarrollar atacándola gana tiempo.
+D Las negras sacaron la dama muy pronto. Si las blancas desarrollan atacándola, ganan tiempo.
 p La dama blanca está en el centro y el caballo de b8 todavía no salió.
-h El caballo negro está en f6: los peones blancos lo persiguen.
+h El caballo negro está en f6 y los peones blancos lo persiguen.
 h> e5 y c4 echaron al caballo dos veces mientras los peones ganaban espacio.
 c El caballo negro de d5 está al alcance de un peón.
 #N2-003
-D Un **ataque doble** amenaza dos piezas a la vez: el rival solo puede salvar una.
+D Un **ataque doble** amenaza dos piezas a la vez y el rival solo puede salvar una.
 p El alfil y el caballo negros están en la misma columna.
 h Un peón también puede atacar dos piezas a la vez.
 c El alfil puede dar jaque al rey de a6 y atacar otra pieza al mismo tiempo.
@@ -22,12 +22,12 @@ D Un peón vale poco, pero puede atacar a dos piezas a la vez.
 p Los dos caballos negros están al alcance de un solo peón.
 h La torre y el caballo blancos están a los lados del mismo peón.
 c Las blancas acaban de capturar en e4, pero su alfil y su caballo quedan al alcance de un peón.
-c> …d5 ataca alfil y caballo: las negras recuperan la pieza. Este truco aparece en la apertura de los dos caballos.
+c> …d5 ataca alfil y caballo, y las negras recuperan la pieza. Este truco aparece en la apertura de los dos caballos.
 #N2-005
 D El caballo blanco de d5 busca una casilla desde donde ataque a la vez al rey y a la torre.
 p El rey de e8 y la dama de c8 están a un salto de la misma casilla.
-p> Jaque al rey y ataque a la dama: después del jaque, el caballo se come la dama.
-h El rey de e1 y la torre de a1 también comparten una casilla: c2.
+p> Jaque al rey y ataque a la dama. Después del jaque, el caballo se come la dama.
+h El rey de e1 y la torre de a1 también comparten una casilla, c2.
 h> …Cc2+ ataca al rey y a la torre de a1; después del jaque, la torre cae.
 c El rey de g8 y la dama de d7 están al alcance del mismo salto.
 #N2-006
@@ -47,31 +47,31 @@ p El rey de e6 y el caballo de b3 están en diagonales que se cruzan en c4.
 h El caballo de c5 y el alfil de h5 están en la quinta fila.
 c El alfil captura un peón, da jaque y mira a la esquina.
 #N2-009
-D En los finales el rey también ataca: puede amenazar dos piezas a la vez.
+D En los finales el rey también ataca y puede amenazar dos piezas a la vez.
 p El alfil de c4 y el caballo de e5 están junto a la misma casilla.
 h El alfil y el caballo blancos están junto a f6.
 c Los dos caballos negros están a un paso de la misma casilla.
 #N2-010
 D El alfil de b5 apunta al rey negro y el caballo de c6 está en medio: está **clavado**.
 p Un alfil negro apunta al rey blanco y hay una pieza en medio.
-p> El caballo de c3 no puede moverse: el alfil de b4 atacaría al rey.
+p> El caballo de c3 no puede moverse, porque el alfil de b4 atacaría al rey.
 h La dama y el rey blancos están en la misma columna.
 c El caballo de e5 «defiende» al alfil de c4, pero está clavado.
 #N2-011
-D El alfil blanco apunta al caballo de f6 y detrás está la dama: es una clavada **relativa**.
+D El alfil blanco apunta al caballo de f6 y detrás está la dama. Es una clavada **relativa**.
 p El caballo de f6 **puede** moverse, pero algo valioso quedaría expuesto.
-p> Detrás del caballo está la dama de d8: por eso es una clavada relativa.
+p> Es una clavada relativa porque detrás del caballo está la dama de d8.
 h La torre de d7 y la dama de e8 están en la misma diagonal.
 c El caballo de f6 «defiende» al alfil de d5, pero si captura pierde la dama.
-c> Las blancas ganan el alfil de d5: el caballo clavado no podía defenderlo de verdad.
+c> Las blancas ganan el alfil de d5, porque el caballo clavado no podía defenderlo de verdad.
 #N2-012
-D El caballo de e6 está clavado: detrás está su rey. Atacarlo con un peón lo gana.
-C Una pieza clavada no puede huir: atacarla otra vez, mejor con un peón, la gana.
-p El alfil de b5 clava el caballo de c6: no puede huir.
+D El caballo de e6 está clavado, con su rey detrás. Si un peón lo ataca, cae.
+C Una pieza clavada no puede huir. Se gana atacándola otra vez, mejor con un peón.
+p El alfil de b5 clava el caballo de c6, que no puede huir.
 h El alfil de b4 clava el caballo de c3 contra el rey.
 c La torre de e8 clava el caballo de e3 contra el rey de e1.
 #N2-014
-D El caballo de d5 tapa la columna d. Si se mueve, la torre de d1 atacará a la dama.
+D El caballo de d4 tapa la columna d. Si se mueve, la torre de d1 atacará a la dama.
 p El alfil tapa la columna e. Si se va con jaque, la torre ataca la dama.
 p> Axh7+ abre la columna e y Txe8+ cambia la torre por la dama.
 h El alfil de e5 puede capturar un peón dando jaque y destapar a la torre.
@@ -82,37 +82,37 @@ p El alfil de b2 apunta al rey de h8; solo el caballo está en medio.
 h Si el alfil se mueve, la torre de e8 da jaque. Mientras tanto, el alfil captura lo que quiera.
 c Si el caballo se mueve, la torre de e1 da jaque.
 #N2-016
-D En el **jaque doble** atacan dos piezas a la vez: el rey está obligado a moverse.
+D En el **jaque doble** atacan dos piezas a la vez y el rey está obligado a moverse.
 p Si el caballo se mueve con jaque, la torre de e8 también lo da.
 h Si el caballo se aparta con jaque, el alfil de b3 también lo da.
-h> Cf6+ es jaque doble: el rey debe ir a h8 y Dxh7 es mate.
+h> Cf6+ es jaque doble. El rey debe ir a h8 y Dxh7 es mate.
 c El caballo puede dar jaque desde una casilla que, además, ataca la dama de c8.
 #N2-017
 D El alfil negro de a2 se comió un peón y ahora le faltan casillas de salida.
 p El alfil blanco de h7 está muy metido. Un peón puede cerrarle la diagonal.
-p> …g6 cierra la salida: el alfil ya no escapa y el rey irá a por él.
+p> …g6 cierra la salida. El alfil ya no escapa y el rey irá a por él.
 h Al alfil de a7 solo le queda la casilla b6.
-h> …b6 encierra al alfil: el rey irá a capturarlo.
+h> …b6 encierra al alfil y el rey irá a capturarlo.
 c En una esquina, un caballo negro se quedó sin salidas.
 #N2-018
 D La torre ataca al alfil de d5, pero el caballo de f6 lo defiende. Hay que quitar al defensor.
 C Si una sola pieza defiende lo que quieres ganar, se la captura o se la desvía.
 p El caballo es el único defensor del alfil, y se puede capturar con jaque.
-h Un caballo defiende el alfil de d4: las negras lo eliminan con jaque.
+h Un caballo defiende el alfil de d4, y las negras lo eliminan con jaque.
 c El caballo de f6 defiende h7, donde apuntan la dama y el caballo blancos.
 #N2-019
 D El caballo negro prepara un tenedor. Antes de mover conviene ver qué quiere el rival.
-C La última jugada del rival muestra qué casillas ataca ahora: jaques, capturas y tenedores.
+C La última jugada del rival muestra qué casillas ataca ahora. Mira sus jaques, capturas y tenedores.
 h El caballo negro quiere saltar a c2 para atacar al rey y a la torre.
 c Las negras amenazan **…e4**, un tenedor de peón contra el alfil y el caballo.
 #N2-020
-D Torre y rey contra rey: el rey negro se lleva al borde y ahí recibe el mate.
-p Los reyes están frente a frente: el blanco vigila la fila 7.
+D Torre y rey contra rey. Al rey negro se lo lleva al borde y ahí recibe el mate.
+p Los reyes están frente a frente y el blanco vigila la fila 7.
 h El rey negro está en la esquina y el blanco vigila g7 y h7.
 c El rey negro vigila toda la fila 2.
 c> ¡Mate! Torre en el borde y reyes frente a frente.
 #N2-021
-D El rey negro de h8 está rodeado por sus propias piezas: no tiene ninguna casilla libre.
+D El rey negro de h8 está rodeado por sus propias piezas y no tiene ninguna casilla libre.
 p Solo un caballo puede saltar por encima de las piezas que lo encierran.
 p> ¡Mate de la coz! El caballo ataca h8 y nadie puede capturarlo.
 h El rey blanco también está encerrado, en a1.
@@ -134,7 +134,7 @@ h> ¡Mate! …De3#: la dama cubre todo el frente.
 c Las torres de f8 y h8 tapan los costados del rey.
 c> ¡Mate! Dg6#: ninguna casilla libre.
 #N2-024
-D El rey negro tiene sus torres detrás, a los dos lados: la dama remata de cerca.
+D El rey negro tiene sus torres detrás, a los dos lados, y la dama remata de cerca.
 p El peón de c5 protege la casilla junto al rey.
 p> ¡Mate! La dama está protegida por el peón.
 h El peón negro de d4 protege e3.
@@ -144,13 +144,13 @@ c> ¡Mate! De6#: el alfil cuida a la dama.
 #N2-025
 D La torre negra mira la primera fila y el rey blanco no tiene por dónde salir.
 p Las negras amenazan …Td1#. Un peón puede abrirle una salida al rey.
-p> El rey ya tiene una casilla de escape: h2.
+p> El rey ya tiene h2 como casilla de escape.
 h Las blancas amenazan Td8#. Al rey negro también le falta una salida.
 h> El rey ya puede escapar por f7.
 c Las blancas no abrieron ninguna salida a su rey.
 c> ¡Mate en la última fila!
 #N2-026
-D La dama y el alfil apuntan a h7: el mate llega en dos jugadas.
+D La dama y el alfil apuntan a h7. El mate llega en dos jugadas.
 p El primer jaque lo protege el alfil.
 p> ¡Mate en dos! El primer jaque empuja al rey y el segundo lo remata.
 h El alfil de d6 protege h2.
@@ -166,7 +166,7 @@ c El caballo de d7 está defendido; el alfil de b5, no.
 #N2-028
 D El caballo de e4 está clavado a su rey. Antes de atacarlo se piensa en la respuesta.
 p El caballo de e5 está clavado. Aunque las blancas lo defiendan con d4, no puede escapar.
-p> El caballo clavado no puede huir: las negras lo ganarán.
+p> El caballo clavado no puede huir y las negras lo ganarán.
 h Un peón ataca al caballo clavado.
 c Si el alfil se aparta con jaque, la torre ataca la dama.
 #N2-029
@@ -190,18 +190,18 @@ c Las negras jugaron …h6 y no defendieron f7.
 D El peón de b4 no tiene peones negros delante ni a los lados: es un **peón pasado**.
 p Entre los peones blancos hay uno pasado:
 p> Ningún peón negro puede frenar al peón de d5.
-h El peón de b4 está pasado y el rey negro está lejos: hay que correr.
+h El peón de b4 está pasado y el rey negro está lejos. Hay que correr.
 c Aquí hay dos peones pasados, uno de cada color:
 #N2-033
 D Los dos peones corren. Para saber quién corona primero, se cuentan las jugadas.
 p La diagonal a8–h1 pasa por la casilla donde coronaría el peón negro.
-p> La dama nueva vigila h1: el peón negro no podrá coronar.
+p> La dama nueva vigila h1 y el peón negro no podrá coronar.
 h La diagonal a1–h8 pasa por la casilla donde coronaría el peón blanco.
 h> La dama nueva vigila h8.
 c Una sola jugada perdida y el peón negro coronaría primero.
 c> Las blancas coronarán primero y su dama vigilará h1.
 #N2-034
-D Solo quedan reyes y peones: ahora el rey es una pieza de ataque y debe salir de la esquina.
+D Solo quedan reyes y peones. Ahora el rey es una pieza de ataque y debe salir de la esquina.
 p El rey va hacia el centro.
 p> En el centro el rey apoya a sus peones y ataca a los rivales.
 h El rey negro también debe activarse.
@@ -209,12 +209,12 @@ h> El rey negro se acerca al centro, donde se decide el final.
 c El rey gana terreno antes que el peón.
 c> El rey activo abre camino al peón.
 #N2-035
-D Un rey quiere pasar y el otro quiere frenarlo: gana quien toma la **oposición**.
-p Los reyes, frente a frente con una casilla en medio: esa es la oposición.
+D Un rey quiere pasar y el otro quiere frenarlo. Gana quien toma la **oposición**.
+p Los reyes están frente a frente con una casilla en medio. Esa es la oposición.
 h El rey negro defiende poniéndose frente al blanco.
-c Ahora defienden las blancas: su rey se pone frente al negro.
+c Ahora defienden las blancas y su rey se pone frente al negro.
 #N2-036
-D Rey y peón contra rey: el rey va delante del peón.
+D Rey y peón contra rey. El rey va delante del peón.
 p La casilla justo delante del peón es la clave.
 p> El rey va delante del peón y le abre el camino.
 h Para las negras, la casilla clave está justo delante de su peón.
@@ -223,10 +223,10 @@ c El rey se pone delante del peón y frente al rey negro.
 #N2-037
 D Con un peón de torre, si el rey que defiende llega a la esquina, la partida es tablas.
 p El rey negro corre hacia la esquina a8.
-p> Llegará a la esquina: tablas.
-h Ahora defienden las blancas: su esquina es a1.
-h> El rey llega a la esquina: tablas.
-c El rey negro necesita 3 jugadas para llegar a b7: no le alcanza.
+p> Llegará a la esquina y serán tablas.
+h Ahora defienden las blancas, y su esquina es a1.
+h> El rey llega a la esquina y son tablas.
+c El rey negro necesita 3 jugadas para llegar a b7 y no le alcanza.
 #N2-038
 D Si el caballo captura en f7, el rey se lo come. Pero antes un jaque puede llevar al rey a h8.
 C Primero un jaque lleva al rey a la casilla que conviene; después llega el tenedor.
@@ -234,5 +234,5 @@ p La torre se sacrifica con jaque para llevar al rey a h8.
 p> Con el rey en h8, Cxf7+ ataca al rey y a la otra pieza a la vez.
 h La torre negra se sacrifica en h1 y el caballo remata.
 h> Con el rey en h1, …Cxf2+ es un tenedor.
-c Lo mismo en el otro lado: primero un jaque que lleve al rey a a8.
+c Lo mismo en el otro lado. Primero, un jaque que lleve al rey a a8.
 c> Con el rey en a8, Cxc7+ ataca al rey y a la dama.

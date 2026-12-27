@@ -310,5 +310,5 @@ window.PCEscena=(function(){
     if(an&&F.length+M.length&&!F.some(f=>f[2]==='cuadrado')&&involucradas.size<34&&o.sinFoco!==true)foco([...involucradas],t+900*k-(o.espera||0),Math.max(0,(o.espera||0)-150));
     return an?t+300:0;
   }
-  return {tocadas:()=>tocadas,pintar:pintar,limpiar:limpiar,cuadrado:cuadrado,capaSvg:capaSvg,cancelar(){vivas.forEach(a=>{try{a.finish();}catch(e){}});},CALMA:CALMA};
+  return {atacantes:atacantes,tocadas:()=>tocadas,pintar:pintar,limpiar:limpiar,cuadrado:cuadrado,capaSvg:capaSvg,cancelar(){vivas.forEach(a=>{try{a.finish();}catch(e){}});},CALMA:CALMA};
 })();

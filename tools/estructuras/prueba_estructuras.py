@@ -91,7 +91,7 @@ with sync_playwright() as p:
     f.click('#pt-atras');f.evaluate("document.querySelector('.tab[data-v=f]').click()");ok(f.locator('.pt-item').count()==1,'aparece en Favoritas')
     f.evaluate("document.querySelector('.tab[data-v=e]').click()");ok(f.locator('.pt-item').count()==16,'Estudiadas: 16')
     f.evaluate("document.querySelector('.tab[data-v=c]').click()");n=f.locator('.pt-item').count();f.evaluate("document.querySelector('.tab[data-v=a]').click()");ok(n==6 and f.locator('.pt-item').count()==10,'6 cerradas y 10 abiertas')
-    g.evaluate("document.querySelector('#menu-button').click()");g.wait_for_timeout(700);ok(g.inner_text('.app-choice[data-app="6"] .ac-cifra')=='16 / 16','el menú cuenta 16 / 16');g.keyboard.press('Escape');g.wait_for_timeout(500)
+    g.click('#menu-button');g.wait_for_timeout(700);ok(g.inner_text('.app-choice[data-app="6"] .ac-cifra')=='16 / 16','el menú cuenta 16 / 16');g.keyboard.press('Escape');g.wait_for_timeout(500)
     for w,h in [(320,568),(390,844),(844,390),(768,1024),(1280,800)]:
         g.set_viewport_size({'width':w,'height':h})
         for q in ["apAbrir('espanola-cambio','m')","apAbrir('nimzo-doblados')"]:

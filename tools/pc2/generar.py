@@ -114,6 +114,14 @@ def motivo(v,m,ult=None):
                 nu=sorted([z for z in a.attacks(m.to_square) if z not in b.attacks(m.from_square) and K(z,c)>=2 and not a.color_at(z)==c],key=lambda z:-(K(z,c)+(2 if F(z) in (2,3,4,5) else 0)))[:2]
                 h.append('apunta a '+y([sq(z) for z in nu]) if nu else 'espera el momento')
     return y(h[:2])
+CONJ={'captura':('capturan','capturas'),'recupera':('recuperan','recuperas'),'ataca':('atacan','atacas'),'gana':('ganan','ganas'),'defiende':('defienden','defiendes'),
+ 'pone':('ponen','pones'),'activa':('activan','activas'),'da':('dan','das'),'abre':('abren','abres'),'ocupa':('ocupan','ocupas'),'presiona':('presionan','presionas'),'acerca':('acercan','acercas'),'aparta':('apartan','apartas'),'espera':('esperan','esperas')}
+def enlaza(mo,tuya):
+    """«contestan cxb4 y capturan el peón» · «sigues con Dg4 y atacas al peón» · si el verbo es de la pieza: «Ac6, que apunta a d5»"""
+    if mo.split()[0] not in CONJ: return ', y '+mo if mo.startswith('es ') else ', que '+mo
+    i=1 if tuya else 0;p=re.split(r' y (?=(?:da|ataca|recupera|activa)\b)',mo)
+    p=[CONJ[x.split()[0]][i]+x[len(x.split()[0]):] for x in p]
+    return ' y '+p[0] if len(p)==1 else ', '+p[0]+' y '+' y '.join(p[1:])
 def cuenta(b,c): return sum(VAL[t]*(len(b.pieces(t,c))-len(b.pieces(t,not c))) for t in range(1,6))
 def jug(b,us):
     o=[];b=b.copy(stack=False)
@@ -283,7 +291,7 @@ def auto(x,r):
     for i,(z,k) in enumerate(pasos[1:5 if len(pasos)>5 else 4],1):
         ult=pasos[i-1][1].to_square if pasos[i-1][0].piece_at(pasos[i-1][1].to_square) else None
         mo=motivo(V(z,c),k,ult);w=san(z,k)
-        S.append((f"{Lado(z.turn)} responden {w}: {mo}." if i==1 else f"Tú sigues con {w}: {mo}." if z.turn==c and i==2 else f"Después, {w} {mo}." if z.turn!=c else f"Con {w}, {mo}."))
+        S.append((f"{Lado(z.turn)} responden {w}{enlaza(mo,0)}." if i==1 else f"Tú sigues con {w}{enlaza(mo,1)}." if z.turn==c and i==2 else f"Después, {w} {mo}." if z.turn!=c else f"Con {w}, {mo}."))
     bal=cuenta(fin,c)-cuenta(b,c);r_=[]
     if fin.is_checkmate(): r_.append('la línea acaba en mate')
     quieta=len(pasos)>2 and not pasos[-1][0].piece_at(pasos[-1][1].to_square)
@@ -301,7 +309,7 @@ def auto(x,r):
         k=chess.Move.from_uci(alt[0]);z=b.copy(stack=False);z.push(k);rr=chess.Move.from_uci(alt[1])
         if rr in z.legal_moves:
             ult=k.to_square if b.piece_at(k.to_square) else None;kn='Si enrocas' if b.is_castling(k) else 'Si juegas '+san(b,k)
-            tx=f"{kn}, {riv} contestan {san(z,rr)}: {motivo(V(z,c),rr,ult)}."
+            tx=f"{kn}, {riv} contestan {san(z,rr)}{enlaza(motivo(V(z,c),rr,ult),0)}."
             ag=[w for w in pr if z.piece_at(w)==b.piece_at(w) and not z.is_attacked_by(c,w)] if t!=6 else []
             if tm and rr==tm: tx+=' Es justo lo que querían, y la solución no lo permitía.'
             elif ag: tx+=f" Nadie molesta ya {V(z,c).al(ag[0])}."

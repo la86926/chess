@@ -5,11 +5,11 @@ p> Las blancas siguen con los dos alfiles, muy fuertes en posiciones abiertas.
 #N5-002
 D El alfil negro de d7 va por casillas claras, las mismas donde están sus peones.
 p Estos peones negros le cierran el paso a su propio alfil:
-p> Seis peones estorban a su propio alfil: es un alfil malo.
+p> Seis peones estorban a su propio alfil, que es un alfil malo.
 h El caballo salta a casillas que ese alfil no puede defender.
-h> Cg5 gana un peón: el alfil no llega a defender.
+h> Cg5 gana un peón porque el alfil no llega a defender.
 #N5-003
-D Tres peones contra dos en el flanco de dama: primero avanza el que no tiene rival delante.
+D Tres peones contra dos en el flanco de dama. Primero avanza el que no tiene rival delante.
 p El peón candidato se pone en marcha.
 p> El peón candidato abre camino a los demás.
 #N5-004
@@ -17,7 +17,7 @@ D Caro-Kann, ataque Panov. El peón blanco de d4 no tiene vecinos en las columna
 p Este es el peón **aislado**:
 h La casilla de bloqueo está justo delante:
 #N5-005
-D Caro-Kann clásica. Las blancas jugaron h4: quieren encerrar al alfil de g6 con h5.
+D Caro-Kann clásica. Las blancas jugaron h4 y quieren encerrar al alfil de g6 con h5.
 p Un peón le prepara una retirada al alfil.
 p> Con …h6, el alfil tendrá h7 si las blancas avanzan a h5.
 #N5-006
@@ -27,14 +27,14 @@ p> El final de peones, con un peón pasado alejado, está ganado.
 #N5-007
 D Lasker contra Bauer, 1889. Lasker entregó los dos alfiles a cambio del ataque.
 p Dos piezas mayores blancas rodean al rey negro:
-p> Dama y torre contra un rey sin defensores: esa es la compensación.
+p> La compensación es dama y torre contra un rey sin defensores.
 h La torre llega a la columna h con jaque.
 #N5-008
-D Caro-Kann, ataque Panov. El peón aislado de d4 puede avanzar aunque se pierda: gana **iniciativa**.
+D Caro-Kann, ataque Panov. El peón aislado de d4 puede avanzar aunque se pierda, porque gana **iniciativa**.
 p El peón rompe el centro.
 p> d5 activa todas las piezas blancas.
 #N5-009
-D Caro-Kann clásica con enroques opuestos: cada bando ataca con sus peones.
+D Caro-Kann clásica con enroques opuestos. Cada bando ataca con sus peones.
 p El peón de g avanza contra el enroque negro.
 #N5-010
 D Las negras enrocaron con el alfil en g7. El peón de h puede abrir ese enroque.
@@ -71,7 +71,7 @@ h> ¡Mate de Boden! Dos alfiles cruzados sobre el rey.
 #N5-016
 D La dama negra acaba de capturar en d1 y ataca las dos torres. Hay algo antes de recapturar.
 p Primero, una captura con jaque.
-p> Txe8+ y Txd1: las blancas quedan con una torre de más.
+p> Con Txe8+ y Txd1, las blancas quedan con una torre de más.
 #N5-017
 D El peón de f6 está junto al rey negro y protege g7. Falta la dama.
 p Una jugada silenciosa lleva la dama a h6.
@@ -82,9 +82,9 @@ h Las blancas capturaron la torre. La combinación termina con un jaque de alfil
 h> El mate en h2 no se puede parar.
 #N5-019
 D Rotlewi contra Rubinstein. El peón de g3 ataca la dama negra, pero todas las piezas apuntan al rey.
-p La dama no se retira: llega el contragolpe.
+p La dama no se retira y llega el contragolpe.
 #N5-020
-D Para calcular, primero se hace la lista: jaques y capturas.
+D Para calcular, primero se hace la lista de jaques y capturas.
 p Estas piezas blancas pueden dar jaque:
 p> Esas son las primeras ramas del árbol de cálculo.
 h Y esta pieza blanca puede capturar:
@@ -92,12 +92,12 @@ h> Con eso ya están todas las jugadas forzadas.
 #N5-021
 D Morphy, París 1858. Antes de jugar se evalúa qué piezas negras están en peligro.
 p La dama, la torre y el alfil blancos atacan estas piezas:
-p> El caballo de d7 y la dama de e6: las piezas que hay que vigilar.
+p> Las piezas que hay que vigilar son el caballo de d7 y la dama de e6.
 #N5-022
-D La dama negra y el alfil de c7 apuntan a h2: amenazan mate.
+D La dama negra y el alfil de c7 apuntan a h2 y amenazan mate.
 p Un peón avanza y le abre una salida al rey.
 #N5-023
-D El caballo, la dama y la torre rodean al rey negro: hay mate en tres.
+D El caballo, la dama y la torre rodean al rey negro. Hay mate en tres.
 p Empieza un jaque de caballo que encierra al rey.
 p> ¡Mate! El caballo cerró las salidas y la dama abrió la columna para la torre.
 #N5-024
@@ -111,9 +111,9 @@ h El alfil de d5 cubre g8.
 c En la otra esquina, el alfil de e5 ya cubre b8.
 c> ¡Mate! Ab7#: los alfiles cubren las dos diagonales.
 #N5-026
-D Si jugaran las negras, perderían. Pero mueven las blancas: su rey da un rodeo en **triángulo**.
+D Si jugaran las negras, perderían. Pero mueven las blancas, y su rey da un rodeo en **triángulo**.
 p El rey va por e5 y d4, y vuelve a d5.
-h Otro triángulo: d4, c4 y de vuelta a d5.
+h Otro triángulo, por d4, c4 y de vuelta a d5.
 #N5-027
 D Cada rey ataca el peón rival. Aquí pierde el que tiene que mover.
 p El rey blanco ataca el peón de e5.
@@ -128,7 +128,7 @@ p El rey negro bloquea justo delante del peón:
 D El peón de b3 corre hacia b1. El caballo tiene que llegar a tiempo.
 p Desde d3 el caballo vigila b2.
 h En el otro flanco, el caballo busca vigilar g2.
-h> Desde e3 el caballo vigila g2: el peón está frenado.
+h> Desde e3 el caballo vigila g2 y el peón está frenado.
 #N5-031
 D El caballo negro está en la esquina y el alfil le quita las salidas.
 p Esta pieza está **dominada**:
@@ -139,10 +139,10 @@ p> La torre domina la séptima.
 h Para las negras, la columna c lleva a la segunda fila.
 h> La torre ataca el peón de b2.
 #N5-033
-D Torre contra torre y peón de torre: las negras se salvan atacando el peón de lado.
+D Torre contra torre y peón de torre. Las negras se salvan atacando el peón de lado.
 p La torre negra va a f6.
 #N5-034
-D Sistema Londres, posición tranquila: se busca la pieza que menos trabaja.
+D Sistema Londres, en una posición tranquila. Se busca la pieza que menos trabaja.
 p Una pieza blanca todavía no ha salido:
 h El caballo de b1 sale por d2.
 h> Ahora trabajan todas las piezas blancas.

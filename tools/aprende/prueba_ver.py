@@ -32,7 +32,8 @@ with sync_playwright() as p:
           if(!mv||state.game.fen()===f0||!E.capa.jugada||E.capa.jugada.san!==mv.san)continue;
           const S=!E.ej&&E.demo&&E.demo[E.paso].paso,h0=E.ej?E.ej.lado:(AA_LECCIONES[id].observa[0].orient||AA_LECCIONES[id].descubre.orient||AA_LECCIONES[id].descubre.fen.split(' ')[1]);
           const toca=state.game.in_checkmate()||(S&&S.brilla!==undefined?!!S.brilla:mv.color===h0),ve=!!document.querySelector('.cine-estela'),mas=!!document.querySelector('.cine-foco,.cine-onda,.es-foco,.cine-rayo,.cine-mota');
-          toca?si++:no++;if(toca!==ve||(!toca&&mas))m.push(id+' '+mv.san);}
+          toca?si++:no++;if(toca!==ve||(!toca&&mas))m.push(id+' '+mv.san);
+          if(toca&&state.game.in_check()&&document.querySelectorAll('.cine-rayo').length!==PCCine.jaques(PCCine.rey(state.game.turn())).length)m.push(id+' rayo '+mv.san);}
         await new Promise(r=>setTimeout(r,0));}
       return {m,si,no};}"""
     r=g.evaluate(BRILLO);ok(not r['m'] and r['si']>800 and r['no']>200,f"brillan {r['si']} jugadas que se enseñan y {r['no']} respuestas o errores van sencillas {r['m'][:6]}")

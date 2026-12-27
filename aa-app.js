@@ -172,7 +172,7 @@ function verJugada(mv,paso){
   var c=PCCine.mover(mv,{heroe:heroe(),brilla:A.brillo}),ms=c.ms;
   if(state.game.in_checkmate()){
     var k=PCCine.rey(state.game.turn());
-    caerRey(Math.max(0,c.golpe-30));ms=PCCine.mate(k,[mv.to],c.golpe)||ms;
+    caerRey(Math.max(0,c.golpe-30));ms=PCCine.mate(k,PCCine.jaques(k),c.golpe)||ms;
   }else if(state.game.in_stalemate())ms=PCCine.letrero('AHOGADO',{t:ms,ms:1500,sub:'Tablas'})||ms;
   return ms;
 }

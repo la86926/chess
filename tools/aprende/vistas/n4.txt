@@ -12,7 +12,7 @@ h> ¡Mate! …Cf2#: el caballo salta y la torre domina la columna.
 c El caballo blanco tapa la columna b.
 c> ¡Mate! Cc7#: el salto abrió la columna b.
 #N4-003
-D La dama quiere entrar en h7, pero allí está su alfil: hay que despejar la casilla.
+D La dama quiere entrar en h7, pero allí está su alfil. Hay que despejar la casilla.
 C Si una pieza propia ocupa la casilla que necesitas, se aparta con jaque para no perder tiempo.
 p El alfil se aparta con jaque y no pierde tiempo.
 p> ¡Mate! La casilla quedó libre para la dama.
@@ -29,12 +29,12 @@ h> ¡Mate de la coz! La torre bloqueó g8 y el caballo remató.
 c La única salida del rey blanco es b1.
 c> ¡Mate! La torre blanca bloqueó b1 y el caballo remató.
 #N4-005
-D Ningún jaque da mate todavía. La jugada fuerte es **silenciosa**: la hace el rey.
+D Ningún jaque da mate todavía. La jugada fuerte es **silenciosa** y la hace el rey.
 p El rey le quita casillas al rey negro sin dar jaque.
 p> ¡Mate! Rf6 era la jugada silenciosa.
 h El rey negro se acerca en silencio.
 h> ¡Mate! …Rf3 cerró las salidas y la dama remató.
-c Otra jugada tranquila: el rey le quita casillas al negro.
+c Otra jugada tranquila, con la que el rey le quita casillas al negro.
 c> ¡Mate! El rey cerró las salidas y la dama remató en h1.
 #N4-006
 D Una **casilla débil** es la que ningún peón propio puede vigilar.
@@ -47,16 +47,16 @@ p> e5 es un puesto avanzado para el caballo blanco.
 h El peón negro de d5 protege esta otra:
 h> e4 es un puesto avanzado para el caballo negro.
 #N4-008
-D Los peones de c3, d4 y e5 están en casillas oscuras: le estorban al alfil de ese color.
-p Este es el **alfil malo**: va por el mismo color que sus peones.
-h Este es el **alfil bueno**: va por casillas claras.
+D Los peones de c3, d4 y e5 están en casillas oscuras y le estorban al alfil de ese color.
+p Este es el **alfil malo**, que va por el mismo color que sus peones.
+h Este es el **alfil bueno**, que va por casillas claras.
 c Los peones negros de d5 y e6 están en casillas claras y encierran a su alfil:
 #N4-009
 D Caro-Kann: 1.e4 c6 2.d4 d5. El peón de e4 puede avanzar y ganar espacio.
 p El peón entra en el campo negro.
 p> El peón de e5 gana espacio y le quita f6 al caballo negro.
 h Un peón vigila las dos casillas en diagonal delante de él:
-h> d6 y f6: ahí las piezas negras no pueden instalarse tranquilas.
+h> En d6 y f6 las piezas negras no pueden instalarse tranquilas.
 #N4-010
 D Las negras jugaron 1…c6 (Caro-Kann). Las blancas completan su centro.
 p El peón de d2 avanza junto al de e4.
@@ -71,11 +71,11 @@ p Una pieza blanca sigue en su esquina:
 p> La torre de a1 no colabora.
 h Una columna abierta la pone a trabajar.
 c La torre negra también busca una columna abierta.
-c> Torre activa: ahora sí participa en la partida.
+c> La torre es activa y ahora sí participa en la partida.
 #N4-012
-D Con una torre de más, conviene cambiar piezas: queda un final ganado.
+D Con una torre de más conviene cambiar piezas, porque queda un final ganado.
 p Las damas se cambian.
-p> Final con torre de más: ganado.
+p> Con una torre de más, el final está ganado.
 h Ahora son las negras las que van ganando y cambian las damas.
 h> Sin damas, la ventaja negra decide sola.
 #N4-013
@@ -85,19 +85,19 @@ p> La dama tiene que moverse otra vez.
 h La dama vuelve a atacar f7. Un caballo tapa su línea.
 c La dama negra salió pronto y un caballo puede atacarla.
 #N4-014
-D El peón de c3 prepara el avance más importante: d4.
+D El peón de c3 prepara d4, el avance más importante.
 p El peón de d avanza con el apoyo de c3.
 #N4-015
-D El gambito de dama: las blancas ofrecen el peón de c4 a cambio del centro.
+D En el gambito de dama, las blancas ofrecen el peón de c4 a cambio del centro.
 p Las negras sostienen d5 con un peón.
 p> …e6: el gambito de dama rehusado, sólido y clásico.
 h Las negras aceptaron el peón. Las blancas abren paso a su alfil de f1.
 h> Las blancas recuperarán el peón con ventaja en el centro.
 #N4-016
-D El rey negro está en d8 y la torre blanca en d1: solo el peón de d4 está en medio.
+D El rey negro está en d8 y la torre blanca en d1. Solo el peón de d4 está en medio.
 p El peón captura y destapa a la torre.
 p> dxe5+ gana el caballo con jaque descubierto.
-h Las negras hacen lo mismo: su peón de d5 captura y destapa a la torre.
+h Las negras hacen lo mismo. Su peón de d5 captura y destapa a la torre.
 h> …dxe4+ gana la pieza con jaque.
 #N4-019
 D El peón de a7 tapa la columna a. Un sacrificio puede quitarlo de en medio.
@@ -107,23 +107,23 @@ p> ¡Mate! La columna a quedó abierta para la torre.
 h Un sacrificio en c3 abre la diagonal del alfil.
 h> ¡Mate! La dama abrió la diagonal y el alfil remató.
 #N4-020
-D La dama y el alfil atacan h7, pero el caballo de f6 lo defiende: hay que eliminarlo.
-p La torre se entrega por el caballo: es un **sacrificio de calidad**.
+D La dama y el alfil atacan h7, pero el caballo de f6 lo defiende. Hay que eliminarlo.
+p La torre se entrega por el caballo. Es un **sacrificio de calidad**.
 h El caballo de f3 defiende h2.
 h> …Txf3: sin ese caballo, h2 se queda sin defensa.
 #N4-021
-D El alfil apunta a h7 y el caballo negro ya no defiende el enroque: llega el **regalo envenenado**.
+D El alfil apunta a h7 y el caballo negro ya no defiende el enroque. Llega el **regalo envenenado**.
 p El alfil se sacrifica en h7 para sacar al rey.
-p> Axh7+, Cg5+, Dh5 y Axg5: las blancas ganan la dama.
+p> Con Axh7+, Cg5+, Dh5 y Axg5, las blancas ganan la dama.
 h Ahora el alfil llega desde c2 y un peón da jaque en g6.
 h> El rey se quedó sin defensas y la dama negra cayó.
 c Con la columna h abierta, el ataque llega hasta el mate.
 c> ¡Mate! Dh7#: el alfil protege a la dama.
 e0 La dama entra en el ataque desde e2.
 e0> Las blancas llegan a un final con una pieza de más.
-e1 Doble sacrificio: el alfil de e4 en h7 y el de b2 en g7.
+e1 Es un doble sacrificio, el alfil de e4 en h7 y el de b2 en g7.
 e1> Dxc7: las blancas ganan la dama.
-e2 Las negras también pueden: su alfil de d6 apunta a h2.
+e2 Las negras también pueden, porque su alfil de d6 apunta a h2.
 #N4-022
 D El rey negro está en h8, la columna h está abierta y el alfil le quita g8.
 p La columna h está libre para la dama.
@@ -133,7 +133,7 @@ h> ¡Mate! …Dh4#: el rey no puede ir a g1.
 c En el otro rincón, el alfil vigila b8.
 c> ¡Mate! Da5#: la columna a es de la dama.
 #N4-023
-D El peón de f6 está clavado como una espina en el enroque negro: protege g7.
+D El peón de f6 está clavado como una espina en el enroque negro y protege g7.
 p La dama aterriza en g7, protegida por el peón.
 p> ¡Mate de Lolli! El rey no puede capturar la dama.
 h El peón negro de f3 protege g2.
@@ -157,7 +157,7 @@ h> ¡Mate! …Th1#: el peón cuida a la torre.
 c En el otro lado, el peón protege a8.
 c> ¡Mate! Ta8#: el rey no puede capturar la torre.
 #N4-026
-D El enroque negro no tiene peones en g7 ni en h7: tres piezas menores bastan.
+D El enroque negro no tiene peones en g7 ni en h7. Bastan tres piezas menores.
 p El caballo protege h7.
 p> ¡Mate de Blackburne! Dos alfiles y un caballo.
 h El caballo negro protege h2.
@@ -165,7 +165,7 @@ h> ¡Mate! …Ah2#: el caballo cuida al alfil.
 c Contra el enroque largo, el caballo protege a7.
 c> ¡Mate! Aa7#: las tres piezas cierran todo.
 #N4-027
-D El rey negro tiene pocas casillas. Cada jaque le quita una más: es una **red de mate**.
+D El rey negro tiene pocas casillas y cada jaque le quita una más. Es una **red de mate**.
 p La dama empuja al rey con jaques.
 p> ¡Mate en tres! La red se cerró.
 h El caballo negro de e2 vigila g1 y g3. La dama se sacrifica en h2.
@@ -179,46 +179,46 @@ p> El caballo y el alfil.
 h Dos piezas negras pueden capturar algo:
 h> El caballo de f6 y el alfil de f3.
 c Las negras preparan …Cf2+, un tenedor.
-c> El alfil vigila f2: el tenedor ya no funciona.
+c> El alfil vigila f2 y el tenedor ya no funciona.
 #N4-029
-D La dama y el alfil negros apuntan al rey blanco: hay que ver qué amenazan.
+D La dama y el alfil negros apuntan al rey blanco. Hay que ver qué amenazan.
 C Entre varias amenazas, primero se para la peor.
-p Las dos piezas atacan la misma casilla: a2.
+p Las dos piezas atacan la misma casilla, a2.
 p> El caballo la defiende y la amenaza está parada.
 h La dama y el alfil blancos atacan a7.
-h> El caballo defiende a7: amenaza parada.
+h> El caballo defiende a7 y para la amenaza.
 #N4-030
-D La dama y la torre negras apuntan al rey blanco: el mate llega en tres jugadas.
+D La dama y la torre negras apuntan al rey blanco. El mate llega en tres jugadas.
 p Empieza un jaque de dama por la diagonal.
 p> ¡Mate en tres! La dama cerró las salidas y la torre remató.
 h El caballo se mueve y la dama da jaque a la vez.
 h> ¡Mate! La coz de Philidor, ahora con negras.
 #N4-031
-D Tres peones contra dos en un flanco: esa **mayoría** puede crear un peón pasado.
+D Tres peones contra dos en un flanco son una **mayoría**, y puede crear un peón pasado.
 p Primero avanza el **candidato**, el que no tiene rival delante:
 h El candidato se pone en marcha.
-h> La mayoría avanza: pronto habrá un peón pasado.
+h> La mayoría avanza y pronto habrá un peón pasado.
 c El candidato de las negras:
 #N4-032
-D Tres peones contra tres y el rey negro se acerca: hay que romper ya.
+D Tres peones contra tres y el rey negro se acerca. Hay que romper ya.
 p Rompe el peón del medio.
 p> Uno de los peones blancos coronará.
 h Las negras rompen igual, por el medio.
 #N4-033
-D El peón de a4 está lejos de todos los demás: sirve para distraer al rey rival.
+D El peón de a4 está lejos de todos los demás y sirve para distraer al rey rival.
 p El peón alejado avanza y el rey negro tiene que ir a buscarlo.
 h Las negras usan su peón alejado de la misma manera.
 #N4-034
-D El peón de d5 está pasado y el de e4 lo defiende: un peón **pasado y protegido**.
+D El peón de d5 está pasado y el de e4 lo defiende. Es un peón **pasado y protegido**.
 p Este es el peón que nadie puede atacar con el rey sin perder tiempo:
 p> El peón de d5 obliga al rey negro a vigilarlo siempre.
 h Las negras también tienen uno:
 #N4-035
-D La **oposición distante**: reyes en la misma columna, con tres o cinco casillas en medio.
+D En la **oposición distante**, los reyes están en la misma columna con tres o cinco casillas en medio.
 p El rey negro se pone en la columna del rey blanco.
 p> Con la oposición distante, las negras salvan la partida.
 h Otra vez, la columna d.
-h> Oposición distante: tablas.
+h> Con la oposición distante son tablas.
 c Ahora defienden las blancas, en la columna del rey negro.
 c> Tablas con la oposición distante.
 #N4-036
@@ -228,18 +228,18 @@ p> El rey negro no puede cruzar la columna d.
 h La columna d separa al rey blanco del peón negro.
 h> El rey blanco no puede cruzar.
 #N4-037
-D Regla de Tarrasch: la torre va **detrás** del peón pasado.
+D La regla de Tarrasch dice que la torre va **detrás** del peón pasado.
 p El peón está en a5 y su sitio es a1.
 p> Cuanto más avanza el peón, más espacio tiene la torre.
 #N4-038
-D Posición de **Philidor**: la torre que defiende le cierra el paso al rey rival.
+D En la posición de **Philidor**, la torre que defiende le cierra el paso al rey rival.
 p La torre negra va a la sexta fila.
-p> El rey blanco no puede avanzar: tablas.
-h Ahora defienden las blancas: su torre va a la tercera fila.
-h> El rey negro no puede avanzar: tablas.
+p> El rey blanco no puede avanzar y son tablas.
+h Ahora defienden las blancas y su torre va a la tercera fila.
+h> El rey negro no puede avanzar y son tablas.
 #N4-039
-D Posición de **Lucena**: el rey está delante del peón, pero los jaques no lo dejan salir.
-p Primer paso: un jaque aleja al rey negro.
+D En la posición de **Lucena**, el rey está delante del peón, pero los jaques no lo dejan salir.
+p Primero, un jaque aleja al rey negro.
 p> Ahora las blancas pueden construir el puente.
 h Las negras hacen lo mismo con el rey blanco.
 h> Primer paso de la Lucena.

@@ -133,10 +133,19 @@ window.PCCine=(function(){
       const q=mv.flags.includes('e')?mv.to[0]+mv.from[1]:mv.to;
       romper(q,figura(mv.color==='w'?'b':'w',mv.captured),g);polvo(mv.to,color,g,14,1.1);golpe(g,5);
     }else{polvo(mv.to,'#fff',g,9,.7);golpe(g,1.6);}
-    if(/[+#]/.test(mv.san)){const k=rey(state.game.turn());if(k){rayo(mv.to,k,g+40);golpe(g+120,4);}}
+    if(/[+#]/.test(mv.san)){const k=rey(state.game.turn());if(k){jaques(k).forEach(q=>{if(state.game.get(q).type!=='n')haz(q,k,color,g+40);rayo(q,k,g+40);});golpe(g+120,4);}}
     return {golpe:g,ms:ms+120};
   }
   const rey=c=>{for(const f of L8)for(let n=1;n<9;n++){const p=state.game.get(f+n);if(p&&p.type==='k'&&p.color===c)return f+n;}return null;};
+  /* quién da el jaque de verdad: en un jaque a la descubierta no es la pieza que se movió, sino la que quedó destapada */
+  const jaques=k=>window.PCEscena?PCEscena.atacantes(k,state.game.turn()==='w'?'b':'w'):[];
+  /* la línea de luz por donde llega el jaque */
+  function haz(a,b,color,t){
+    const A=xy(a),B=xy(b),d='M'+(A[0]+.5)+' '+(A[1]+.5)+'L'+(B[0]+.5)+' '+(B[1]+.501);
+    const s=pon('cine-estela haz','<svg viewBox="0 0 8 8"><path class="a" d="'+d+'" pathLength="1" style="stroke:'+color+'"/><path class="b" d="'+d+'" pathLength="1" stroke="#fff"/></svg>');
+    s.querySelectorAll('path').forEach(p=>anima(p,[{strokeDashoffset:1,opacity:.95},{strokeDashoffset:0,opacity:.95,offset:.32},{strokeDashoffset:0,opacity:.8,offset:.7},{strokeDashoffset:0,opacity:0}],{delay:t,duration:900,easing:'ease-out',fill:'both'}));
+    onda(a,color,t,2.2);
+  }
   /* descarga de quien da el jaque hasta el rey */
   function rayo(a,b,t){
     const A=xy(a),B=xy(b),dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy)||1,n=Math.max(4,Math.round(l*3)),P=k=>{const p=[];for(let i=0;i<=n;i++){const z=i&&i<n?(Math.random()-.5)*k:0;p.push((A[0]+.5+dx*i/n-dy/l*z).toFixed(3)+' '+(A[1]+.5+dy*i/n+dx/l*z).toFixed(3));}return 'M'+p.join('L');};
@@ -185,5 +194,5 @@ window.PCCine=(function(){
     letrero('JAQUE MATE',{t:t+420,ms:1900,y:y<4?74:26,clase:'oro'});
     return t+2350;
   }
-  return {entrada:entrada,volar:volar,mover:mover,mate:mate,letrero:letrero,camara:camara,limpiar:limpiar,rey:rey};
+  return {entrada:entrada,volar:volar,mover:mover,mate:mate,letrero:letrero,camara:camara,limpiar:limpiar,rey:rey,jaques:jaques};
 })();

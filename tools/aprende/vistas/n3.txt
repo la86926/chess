@@ -1,5 +1,5 @@
 #N3-001
-D El rey negro y su torre están en la misma fila: un jaque atraviesa al rey y llega a la torre.
+D El rey negro y su torre están en la misma fila. Un jaque atraviesa al rey y llega a la torre.
 p La gran diagonal pasa por el rey y termina en la torre de a8.
 p> Ag2+ y, cuando el rey se aparta, el alfil captura la torre.
 h El rey y la dama blancos están en la segunda fila.
@@ -20,7 +20,7 @@ h> Cada jaque arrastra al rey hacia el campo blanco.
 c Las negras sacrifican la dama en a2 para atraer al rey.
 c> ¡Mate! El rey tuvo que salir a a2 y la torre lo remató.
 #N3-004
-D La dama negra de e7 defiende demasiadas cosas a la vez: está **sobrecargada**.
+D La dama negra de e7 defiende demasiadas cosas a la vez. Está **sobrecargada**.
 p La dama defiende la torre de a7 y la casilla d8. No puede con las dos.
 p> ¡Mate! Y si no recaptura, las blancas ganan una torre.
 h La torre de d8 defiende su dama y la última fila.
@@ -33,19 +33,19 @@ p Dos peones blancos en la misma columna:
 h Dos peones negros en la columna f:
 c Aquí hay una pareja de peones doblados de cada color:
 #N3-006
-D El peón negro de d5 no tiene peones de su color en las columnas vecinas: está **aislado**.
+D El peón negro de d5 no tiene peones de su color en las columnas vecinas. Está **aislado**.
 p Sin vecinos en las columnas c y e, ningún peón puede defenderlo.
 h Ahora el aislado es blanco:
 c La mejor casilla para bloquearlo es la que tiene delante.
 #N3-007
-D El peón negro de d6 se quedó atrás: ningún peón puede defenderlo ni acompañarlo.
+D El peón negro de d6 se quedó atrás y ningún peón puede defenderlo ni acompañarlo.
 p El que se quedó atrás es el **peón retrasado**:
 h Delante del peón retrasado hay una casilla que ningún peón negro puede atacar.
 c Ahora el retrasado es blanco:
 #N3-008
-D Caro-Kann, variante del avance. El peón de d4 defiende al de e5: forman una **cadena**.
+D Caro-Kann, variante del avance. El peón de d4 defiende al de e5 y juntos forman una **cadena**.
 p La **base** es el peón de más atrás, el que sostiene a los demás.
-p> d4 es la base: si cae, cae la cadena.
+p> d4 es la base. Si cae, cae la cadena.
 h La cadena negra es e6–d5.
 c Esta cadena blanca va de c3 a e5.
 #N3-009
@@ -54,11 +54,11 @@ p Estos peones blancos están solos en su isla:
 h En el flanco de dama hay un peón negro solo:
 c c2 y d2 están juntos. Los demás, no:
 #N3-013
-D La dama y el alfil negros apuntan a h2: amenazan mate.
+D La dama y el alfil negros apuntan a h2 y amenazan mate.
 p El caballo puede defender h2.
-p> El mate está parado: el caballo cuida h2.
+p> El mate está parado porque el caballo cuida h2.
 h Las blancas amenazan mate en h7 y el caballo negro puede defenderlo.
-h> El mate está parado: el caballo cuida h7.
+h> El mate está parado porque el caballo cuida h7.
 #N3-014
 D El rey negro está en h7 y el caballo de e7 le quita g8 y g6.
 p La columna h está abierta para la torre.
@@ -92,19 +92,19 @@ c El peón negro de g3 protege h2.
 c> ¡Mate! …Dh2#: el peón cuida a la dama.
 #N3-018
 D El alfil negro de g4 parece clavar al caballo contra la dama, pero hay una trampa.
-p El caballo de f3 no está clavado de verdad: puede saltar.
+p El caballo de f3 no está clavado de verdad y puede saltar.
 h Las negras se comieron la dama. El rey se quedó solo.
 h> ¡Mate de Legal! Tres piezas menores contra el rey.
 c El rey negro está en e7 y falta el último jaque.
 c> ¡Mate! Cd5#: las tres piezas cubren todas las salidas.
 #N3-025
-D Tres peones contra tres y los reyes lejos: una **ruptura** crea un peón pasado.
+D Tres peones contra tres y los reyes lejos. Una **ruptura** crea un peón pasado.
 p Rompe el peón del medio.
 p> Si …axb6, c6; si …cxb6, a6. Un peón coronará.
 h Las negras también rompen con el peón del medio.
 h> La ruptura funciona igual con cualquier color.
 #N3-027
-D A veces coronar en dama es un error: conviene elegir otra pieza.
+D A veces coronar en dama es un error y conviene elegir otra pieza.
 p Con dama, el rey negro quedaría ahogado. Por eso, **torre**.
 p> ¡Mate! Con la torre no hay ahogado.
 h Una dama en f8 dejaría al rey sin jugadas. Mejor, torre.
@@ -113,12 +113,12 @@ c Un caballo puede dar jaque y atacar a la dama a la vez.
 #N3-028
 D Si el rey blanco llega a una **casilla clave**, el peón de e4 corona seguro.
 p Las tres casillas clave están dos filas por delante del peón.
-p> d6, e6 y f6: con el rey en una de ellas, el peón corona.
+p> Con el rey en d6, e6 o f6, el peón corona.
 h El rey está cerca de una de ellas.
-h> El rey está en f6: el peón coronará.
+h> El rey está en f6 y el peón coronará.
 c Las casillas clave del peón de d4 son c6, d6 y e6.
 #N3-030
-D Las negras tienen una dama de más, pero el rey blanco no puede moverse: el **ahogado** salva.
+D Las negras tienen una dama de más, pero el rey blanco no puede moverse. Lo salva el **ahogado**.
 p Si las negras capturan la torre, las blancas se quedan sin jugadas.
 p> Si la captura, ahogado; si no, los jaques siguen.
 h Las negras ofrecen su torre con jaque.
@@ -136,7 +136,7 @@ h> ¡Mate! Otra vez la torre encierra a su rey y el caballo remata.
 c El caballo negro de h3 protege g1.
 c> ¡Mate! El rey blanco quedó encerrado por su propia torre.
 #N3-035
-D El rey negro tiene una salida en f7, pero la torre domina la columna e: mate en tres.
+D El rey negro tiene una salida en f7, pero la torre domina la columna e y hay mate en tres.
 p Los jaques de la dama le quitan al rey su salida.
 p> ¡Mate en tres! La dama cerró f7 y la torre remató.
 h La dama negra empieza con un jaque por la diagonal.
@@ -146,9 +146,9 @@ c> ¡Mate! Es la coz de Philidor: jaque doble, sacrificio y remate del caballo.
 #N3-010
 D El alfil negro acaba de comerse el caballo de f3. Recapturar enseguida no siempre es lo mejor.
 p El caballo de e4 ataca algo que vale más que el alfil.
-p> Primero la dama; el alfil se recupera después.
+p> Primero la dama, que vale mucho más que el alfil.
 h Las blancas capturaron un caballo, pero el de e5 ataca a la dama blanca.
-h> …Cxd3: primero la dama; la recaptura puede esperar.
+h> …Cxd3: primero la dama, que vale mucho más que el alfil.
 #N3-011
 D El alfil negro se comió el caballo de c3. Antes de recapturar se busca un jaque.
 p La dama puede dar jaque y atacar la torre a la vez.
@@ -160,11 +160,11 @@ h La dama negra está atacada y responde con un jaque.
 #N3-019
 D La dama puede comerse el peón de b2, pero ese peón está **envenenado**.
 p La dama negra se comió el peón de b2 y quedó lejos de su rey.
-p> El caballo salta a d5 con amenazas: la dama negra no llega a defender.
+p> El caballo salta a d5 con amenazas y la dama negra no llega a defender.
 h El peón de b2 está envenenado. Las negras desarrollan su juego.
 h> …e6 abre paso al alfil. Sin caer en la trampa.
 #N3-020
-D Sistema Londres: las blancas enrocaron y casi todo está fuera. Falta el caballo de b1.
+D Sistema Londres. Las blancas enrocaron y casi todo está fuera. Falta el caballo de b1.
 p El caballo sale por d2, sin tapar al peón de c3.
 p> Todas las piezas menores blancas están en juego.
 h Detrás del peón de e3, una torre prepara el avance e4.
@@ -194,18 +194,18 @@ p> El alfil domina la gran diagonal desde g2.
 h Las negras jugaron …g6 y también preparan su fianchetto.
 h> El alfil presiona d4 desde g7.
 #N3-026
-D El peón negro de d4 está pasado: hay que ponerle una pieza delante.
+D El peón negro de d4 está pasado y hay que ponerle una pieza delante.
 p La casilla de bloqueo está justo delante del peón.
 p> d3: ahí se frena.
 h El caballo es el mejor bloqueador.
 h> El peón ya no avanza y el caballo sigue activo.
-c Las negras también bloquean: su caballo va delante del peón blanco.
+c Las negras también bloquean, con su caballo delante del peón blanco.
 #N3-029
 D En los finales de peones, a veces gana quien obliga al rival a mover su rey.
 p El rey blanco busca la casilla que lleva a las casillas clave.
 p> El rey llegará a una casilla clave y el peón coronará.
 h El rey negro se pone delante de su peón.
-c Si al rey negro le toca mover, tendrá que ceder: eso es **zugzwang**.
+c Si al rey negro le toca mover, tendrá que ceder. Eso es **zugzwang**.
 c> El rey negro no puede mantener las dos salidas.
 #N3-032
 D Las negras amenazan mate en h1. Las blancas se salvan repitiendo jaques.
@@ -218,9 +218,9 @@ h La dama se sacrifica en a7 con jaque.
 h> ¡Mate! La dama abrió la columna a y la torre remató.
 #N3-036
 D El caballo ataca f7, pero el rey lo defiende. Hay que alejar al rey.
-C En una combinación importa la segunda idea: lo que queda después de la primera captura o del primer jaque.
+C En una combinación importa la segunda idea, lo que queda después de la primera captura o del primer jaque.
 p Un cambio de damas con jaque lleva al rey a d8.
-p> Con el rey en d8, Cxf7+ es un tenedor: jaque y ataque a la torre.
+p> Con el rey en d8, Cxf7+ es un tenedor que da jaque y ataca a la torre.
 h La dama de c8 defiende e8. Las blancas se sacrifican ahí.
 h> ¡Mate! La dama abrió el paso y la torre remató.
 #N3-037
@@ -232,17 +232,17 @@ h Si el alfil se aparta con jaque, la torre ataca e8.
 h> El rey tuvo que capturar y la dama negra cayó.
 #N3-038
 D Revisar las partidas enseña lo que se escapó en el tablero.
-p Un mate que es fácil pasar por alto: el de la última fila.
+p El mate de la última fila es fácil de pasar por alto.
 p> ¡Mate en la última fila! Siempre conviene mirarla.
-h Un tenedor que suele escaparse: el rey y la torre están a un salto de c7.
+h Este tenedor suele escaparse. El rey y la torre están a un salto de c7.
 h> Cc7+ gana la torre.
 c El caballo negro de d5 se quedó sin defensa.
-c> Una pieza indefensa: la dama la captura gratis.
+c> La pieza está indefensa y la dama la captura gratis.
 #N3-039
 D El rey negro solo tiene c8 y e8. En **zugzwang**, tener que mover es el problema.
 p Una jugada de espera le quita e8 sin dar jaque.
 p> ¡Mate! El rey tuvo que ir a c8 y la torre lo remató.
-h Las piezas blancas están atadas: cualquier jugada las estorba.
+h Las piezas blancas están atadas y cualquier jugada las estorba.
 h> ¡Mate! Las blancas se quedaron sin jugadas buenas.
 c El alfil de g4 viaja hacia b7 mientras las negras se quedan sin jugadas.
 c> ¡Mate en cuatro! Las negras tuvieron que soltar la defensa.
@@ -250,14 +250,14 @@ e0 Final de peones: el rey blanco entra por d4.
 e0> El rey ganó los peones negros porque el rival tuvo que ceder el paso.
 #N3-040
 D Las negras presionan la torre de c2, pero detrás de su torre de c5 está la dama de a7.
-p La torre de c5 está clavada a su dama: en vez de defender, las blancas contraatacan.
-p> Db5 y Axa7: la dama negra cae.
+p La torre de c5 está clavada a su dama. En vez de defender, las blancas contraatacan.
+p> Db5 y Axa7, y la dama negra cae.
 h La dama negra está atacada por el alfil de b4, pero hay algo más fuerte que retirarla.
 h> El jaque en c1 ganó tiempo y la dama negra capturó el alfil con otro jaque.
 c Las negras amenazan la dama. Las blancas capturan creando otra amenaza.
 c> El ataque de las blancas es decisivo.
 e0 La dama está atacada por el alfil de b5. El alfil blanco ataca la torre de c8.
-e0> Las blancas ganan material: su contraataque valía más.
+e0> Las blancas ganan material porque su contraataque valía más.
 e1 La misma posición, pero ahora las negras capturan la dama.
-e1> Txc8+ y Axa7: las blancas ganan la dama igual.
+e1> Txc8+ y Axa7, y las blancas ganan la dama igual.
 e2 El alfil blanco acaba de capturar en b8. Aquí no hay nada mejor que recapturar.
