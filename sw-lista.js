@@ -1,5 +1,5 @@
 /* Generado por tools/lista-offline.py: no editar a mano */
-self.SW_VERSION="2.1.5";
+self.SW_VERSION="2.1.6";
 self.SW_LISTA={
 "Capture.mp3": "60c4c60669",
 "Error.mp3": "d12284042b",
@@ -21,7 +21,7 @@ self.SW_LISTA={
 "c17/actualizar.js?v=4": "95a7d9d5c8",
 "c17/apple-touch-icon.png": "e2458811bf",
 "c17/caballo.svg": "30dc9fcc06",
-"c17/cambios.js": "a092d851b2",
+"c17/cambios.js": "0be86568a4",
 "c17/fav-16.png": "61e904ebb1",
 "c17/fav-32.png": "df02fda605",
 "c17/fav-48.png": "cdb9a5835b",
@@ -67,13 +67,13 @@ self.SW_LISTA={
 "c17/shell.js?v=19": "3114f6afa3",
 "c17/tokens.css?v=11": "114a355e0c",
 "estructuras-datos.js?v=7": "ecd8e19e1a",
-"index.html": "7c0622974d",
-"index1.html?v=c17-88": "b562158cc9",
-"index2.html?v=c17-88": "52dfa0ee72",
-"index3.html?v=c17-88": "c60194f5a4",
-"index4.html?v=c17-88": "135dd154d8",
-"index5.html?v=c17-88": "faaddee377",
-"index6.html?v=c17-88": "32937ea5fe",
+"index.html": "a01b5f2dbc",
+"index1.html?v=c17-89": "b562158cc9",
+"index2.html?v=c17-89": "52dfa0ee72",
+"index3.html?v=c17-89": "c60194f5a4",
+"index4.html?v=c17-89": "135dd154d8",
+"index5.html?v=c17-89": "faaddee377",
+"index6.html?v=c17-89": "32937ea5fe",
 "manifest.webmanifest": "fd9e90f6b3",
 "mascota-cara.png": "687396f467",
 "mascota-rock.png": "6308a0d1b8",
