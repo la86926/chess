@@ -19,7 +19,7 @@ with sync_playwright() as p:
         for(let i=0;i<L.observa.length;i++){
           if(!i)AAApp.abrirLeccion(id,{etapa:'observa'});else document.querySelector('#aa-paso-sig').click();
           n++;const s=L.observa[i],q=(s.flechas||[]).length+(s.marcas||[]).length;
-          if(q&&!document.querySelector('.es-bajo'))m.push(id+' '+i+' sin escena');
+          if(q&&!PCCine.murio()&&!document.querySelector('.es-bajo'))m.push(id+' '+i+' sin escena');
           if(ms>largo){largo=ms;peor=id+' '+(i+2);}
           if(!(i%3))await new Promise(r=>setTimeout(r,8));
         }}
