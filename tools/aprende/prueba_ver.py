@@ -24,6 +24,18 @@ with sync_playwright() as p:
         await new Promise(r=>setTimeout(r,0));}
       return {n,m};}"""
     g=pagina();r=g.evaluate(TODO);ok(not r['m'],f"las 219 lecciones se recorren enteras ({r['n']} pasos) sin preguntas {r['m'][:5]}")
+    # solo brilla la jugada que se enseña: la respuesta del rival se desliza sin estela, aro ni tablero apagado
+    BRILLO="""async()=>{const m=[],b=document.getElementById('aa-adelante'),E=AAApp.estado;let si=0,no=0;
+      for(const id in AA_LECCIONES){AAApp.abrirLeccion(id,{etapa:'descubre'});if(E.auto)document.getElementById('aa-pausa').click();
+        for(let k=0;k<90&&!b.disabled;k++){
+          const f0=state.game.fen(),n0=E.ej?E.ej.n:-1;b.click();const h=state.game.history({verbose:true}),mv=h[h.length-1];
+          if(!mv||state.game.fen()===f0||!E.capa.jugada||E.capa.jugada.san!==mv.san)continue;
+          const S=!E.ej&&E.demo&&E.demo[E.paso].paso,h0=E.ej?E.ej.lado:(AA_LECCIONES[id].observa[0].orient||AA_LECCIONES[id].descubre.orient||AA_LECCIONES[id].descubre.fen.split(' ')[1]);
+          const toca=state.game.in_checkmate()||(S&&S.brilla!==undefined?!!S.brilla:mv.color===h0),ve=!!document.querySelector('.cine-estela'),mas=!!document.querySelector('.cine-foco,.cine-onda,.es-foco,.cine-rayo,.cine-mota');
+          toca?si++:no++;if(toca!==ve||(!toca&&mas))m.push(id+' '+mv.san);}
+        await new Promise(r=>setTimeout(r,0));}
+      return {m,si,no};}"""
+    r=g.evaluate(BRILLO);ok(not r['m'] and r['si']>800 and r['no']>200,f"brillan {r['si']} jugadas que se enseñan y {r['no']} respuestas o errores van sencillas {r['m'][:6]}")
     # una lección sola, sin tocar nada
     g.evaluate("AAApp.estado.velocidad=1.5;AAApp.abrirLeccion('N1-023',{etapa:'descubre'})");g.evaluate("AAApp.estado.auto||document.getElementById('aa-pausa').click()")
     visto=[];
