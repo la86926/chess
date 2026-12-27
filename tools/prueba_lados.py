@@ -47,7 +47,7 @@ with sync_playwright() as p:
             a=L();toca(g,'d');d=L();toca(g,'i');e=L();ok(a[1]!=d[1] and e[1]==a[1],s+'derecha avanza, izquierda retrocede');g.keyboard.press('ArrowRight');g.wait_for_timeout(250);ok(L()[1]==d[1],s+'flechas del teclado');ok(not g.er,s+'sin errores '+str(g.er[:2]));g.close()
         g=pagina(3,ancho);s=f'Aprende {ancho}: ';g.evaluate("aaAbrirLeccion('N1-008',2)");g.wait_for_timeout(700);I=lambda:g.evaluate("document.querySelector('#aa-paso-n').textContent");a=I();toca(g,'d');d=I();toca(g,'i');ok(a!=d and I()==a,s+f'derecha avanza, izquierda retrocede ({a}→{d})');g.keyboard.press('ArrowRight');g.wait_for_timeout(250);ok(I()==d,s+'flechas del teclado');ok(not g.er,s+'sin errores '+str(g.er[:2]));g.close()
     # la mano que lo enseña: una sola vez
-    g=pagina(4,390,False);g.evaluate("ptAbrir('byrne-fischer-1956')");g.wait_for_timeout(1700);ok(g.locator('.pc-lados').count()==1,'la primera vez, una mano enseña los dos lados');foto(g,'mano1');g.wait_for_timeout(1400);foto(g,'mano2')
+    g=pagina(4,390,False);g.evaluate("ptAbrir('byrne-fischer-1956')");g.wait_for_timeout(1700);ok(g.locator('.pc-lados').count()==0,'la mano espera a que termine la entrada');g.wait_for_timeout(2400);ok(g.locator('.pc-lados').count()==1,'la primera vez, una mano enseña los dos lados');foto(g,'mano1');g.wait_for_timeout(1400);foto(g,'mano2')
     toca(g,'d');ok(g.locator('.pc-lados').count()==0 and n_(g)==1,'al tocar desaparece y la jugada avanza');foto(g,'toque');g.reload();g.wait_for_timeout(1500);g.evaluate("ptAbrir('byrne-fischer-1956')");g.wait_for_timeout(1600);ok(g.locator('.pc-lados').count()==0,'y no vuelve a salir');g.close()
     b.close()
 print('TODO CORRECTO' if not malos else 'FALLOS: %d'%len(malos));sys.exit(bool(malos))

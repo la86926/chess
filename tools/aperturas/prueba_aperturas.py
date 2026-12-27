@@ -101,7 +101,7 @@ with sync_playwright() as p:
     for v in 'wbef':
         f.evaluate(f"document.querySelector('.tab[data-v={v}]').click()");n=f.locator('.pt-carta .fig svg').count();alto=f.evaluate("Math.max(...[...document.querySelectorAll('.pt-carta')].map(e=>e.offsetHeight))")
         ok(f.evaluate(GRANDES)==0 and alto<190,f'pestaña {v}: {n} piezas en el texto con buen tamaño, tarjeta más alta {alto}px')
-    f.evaluate("apAbrir('italiana','m')");f.evaluate("apIr(5)");ok(f.locator('.ap-san .fig svg').count()==1 and f.evaluate(GRANDES)==0,'y en la explicación también');f.click('#pt-atras');f.click('#pt-atras')
+    f.evaluate("apAbrir('italiana','m')");f.evaluate("apIr(5);PCIntro.cortar()");g.wait_for_timeout(300);ok(f.locator('.ap-san .fig svg').count()==1 and f.evaluate(GRANDES)==0,'y en la explicación también');f.click('#pt-atras');f.click('#pt-atras')
     # tamaños: nada se sale y los controles se ven
     for w,h in [(320,568),(390,844),(844,390),(768,1024),(1280,800),(1920,1080)]:
         g.set_viewport_size({'width':w,'height':h})
