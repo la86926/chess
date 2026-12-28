@@ -37,9 +37,6 @@ p Dos peones negros sin vecinos:
 #N6-008
 D Sistema Londres. Casi todo está desarrollado y es hora de abrir el centro.
 p El peón de e3 avanza con todas las piezas detrás.
-#N6-009
-D Los peones blancos están más avanzados y el rey negro está lejos. Hay ruptura.
-p Rompe primero el peón del medio.
 #N6-010
 D El caballo blanco de d5 domina el centro y ningún peón negro lo puede echar.
 p Esta es la pieza que manda en la posición:

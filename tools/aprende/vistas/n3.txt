@@ -198,7 +198,7 @@ p> ¡Mate en tres! La dama cerró f7 y la torre remató.
 h La dama negra empieza con un jaque por la diagonal.
 h> ¡Mate! La dama cerró las salidas y la torre remató.
 c Primero un jaque doble, después el sacrificio de la dama.
-c> ¡Mate! Es la coz de Philidor: jaque doble, sacrificio y remate del caballo.
+c> ¡Mate de la coz! Jaque doble, sacrificio y remate del caballo.
 #N3-010
 D El alfil negro acaba de comerse el caballo de f3. Recapturar enseguida no siempre es lo mejor.
 p El caballo de e4 ataca algo que vale más que el alfil.
@@ -286,14 +286,6 @@ p Tras el cambio de damas en d1, el rey blanco quedará en d1.
 p> El caballo captura en f2 con jaque y ataca la torre.
 h Si el alfil se aparta con jaque, la torre ataca e8.
 h> El rey tuvo que capturar y la dama negra cayó.
-#N3-038
-D Revisar las partidas enseña lo que se escapó en el tablero.
-p El mate de la última fila es fácil de pasar por alto.
-p> ¡Mate en la última fila! Siempre conviene mirarla.
-h Este tenedor suele escaparse. El rey y la torre están a un salto de c7.
-h> Cc7+ gana la torre.
-c El caballo negro de d5 se quedó sin defensa.
-c> La pieza está indefensa y la dama la captura gratis.
 #N3-039
 D El rey negro solo tiene c8 y e8. En **zugzwang**, tener que mover es el problema.
 p Una jugada de espera le quita e8 sin dar jaque.

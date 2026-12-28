@@ -192,7 +192,7 @@ D La dama y la torre negras apuntan al rey blanco. El mate llega en tres jugadas
 p Empieza un jaque de dama por la diagonal.
 p> ¡Mate en tres! La dama cerró las salidas y la torre remató.
 h El caballo se mueve y la dama da jaque a la vez.
-h> ¡Mate! La coz de Philidor, ahora con negras.
+h> ¡Mate de la coz! Ahora con negras.
 #N4-031
 D Tres peones contra dos en un flanco son una **mayoría**, y puede crear un peón pasado.
 p Primero avanza el **candidato**, el que no tiene rival delante:
@@ -214,13 +214,17 @@ p Este es el peón que nadie puede atacar con el rey sin perder tiempo:
 p> El peón de d5 obliga al rey negro a vigilarlo siempre.
 h Las negras también tienen uno:
 #N4-035
-D En la **oposición distante**, los reyes están en la misma columna con tres o cinco casillas en medio.
-p El rey negro se pone en la columna del rey blanco.
-p> Con la oposición distante, las negras salvan la partida.
-h Otra vez, la columna d.
-h> Con la oposición distante son tablas.
-c Ahora defienden las blancas, en la columna del rey negro.
-c> Tablas con la oposición distante.
+D En la **oposición distante** se cuentan las casillas entre los reyes. Tiene que ser un número impar: 1, 3 o 5.
+p El rey negro necesita dejar un número impar de casillas. En d6 deja tres.
+p> Primero tres casillas, después una. Siempre impar, y las negras hacen tablas.
+h Desde c6 el rey negro también va a d6, y deja tres casillas en medio.
+h> De tres casillas pasó a una. Siempre impar: tablas.
+c Ahora defienden las blancas. En d3 su rey deja tres casillas: d4, d5 y d6.
+c> De tres casillas pasó a una. Las blancas hacen tablas.
+e0 La oposición distante también sirve para **ganar**. En c3 el rey blanco deja tres casillas en medio.
+e0> El rey blanco dejó tres casillas en cada jugada, hasta que el negro cedió y pudo entrar en f4.
+e1 Aquí se defiende desde más lejos. En e7 el rey negro deja cinco casillas en medio.
+e1> Primero cinco, después tres y otra vez tres. Siempre impar: tablas.
 #N4-036
 D La torre puede **cortar** al rey negro para que no se acerque al peón de e4.
 p La torre ocupa la columna que lo separa del peón.

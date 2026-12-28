@@ -24,7 +24,7 @@ with sync_playwright() as p:
         if(g.fen()!==state.game.fen())m.push(id+' no acaba en la última posición');
         await new Promise(r=>setTimeout(r,0));}
       return {n,m};}"""
-    g=pagina();r=g.evaluate(TODO);ok(not r['m'],f"las 224 lecciones se recorren enteras ({r['n']} pasos) sin preguntas {r['m'][:5]}")
+    g=pagina();r=g.evaluate(TODO);ok(not r['m'],f"las 222 lecciones se recorren enteras ({r['n']} pasos) sin preguntas {r['m'][:5]}")
     # solo brilla la jugada que se enseña: la respuesta del rival se desliza sin estela, aro ni tablero apagado
     BRILLO="""async()=>{const m=[],b=document.getElementById('aa-adelante'),E=AAApp.estado;let si=0,no=0;
       for(const id in AA_LECCIONES){AAApp.abrirLeccion(id,{etapa:'descubre'});if(E.auto)document.getElementById('aa-pausa').click();
