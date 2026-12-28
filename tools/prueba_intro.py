@@ -51,7 +51,7 @@ with sync_playwright() as p:
         g=pagina(n);g.evaluate("try{localStorage.setItem('pc_lados_visto_v1','1')}catch(e){}");g.evaluate(ENTRAR[n]);g.wait_for_timeout(500);k=g.evaluate('state.game.history().length')
         r=g.locator('#board').bounding_box();g.touchscreen.tap(r['x']+r['width']*.85,r['y']+r['height']*.5);g.wait_for_timeout(350)
         ok(hay(g)==0 and g.evaluate('state.game.history().length')>=k,s+'al tocar se va y el tablero responde');ok(not g.er,s+'sin errores '+' | '.join(g.er[:2]));g.context.close()
-        g=pagina(n,reduced_motion='reduce');g.evaluate(ENTRAR[n]);ok(hay(g)==0,s+'con «reducir movimiento» no sale');g.context.close()
+        g=pagina(n);g.evaluate("localStorage.setItem('c17_movimiento','reducido')");g.evaluate(ENTRAR[n]);ok(hay(g)==0,s+'con «reducir movimiento» no sale');g.context.close()
     for n in (1,2):
         g=pagina(n);ok(not g.evaluate('!!window.PCIntro'),f'PC{n} no lleva entrada');g.context.close()
 print('\nTODO CORRECTO' if not malos else f'\n{len(malos)} FALLOS');sys.exit(bool(malos))

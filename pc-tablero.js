@@ -385,10 +385,9 @@ function pasoVista(d){
   if(d>0&&m)try{if(m.captured)sndCapture();else sndMove();}catch(e){}
   return true;
 }
-/* flechas del teclado en PC1 y PC2: recorren las jugadas; si no hay ninguna, cambian de ejercicio */
+/* flechas del teclado en PC1 y PC2: recorren las jugadas, como los botones; nunca cambian de ejercicio */
 function flechaVista(d){
-  if(state.freemode||LADOS.vale()||state.step>0){if(!state.busy||reproduciendoSolucion)pasoVista(d);return true;}
-  return false;
+  if((state.freemode||LADOS.vale()||state.step>0)&&(!state.busy||reproduciendoSolucion))pasoVista(d);
 }
 /* pone los toques en un tablero · o: vale() y paso(±1), como LADOS */
 function ladosTablero(caja,o){

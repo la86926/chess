@@ -47,13 +47,13 @@ with sync_playwright() as p:
       return {malos,pasos};}""")
     ok(not r['malos'],f"las 30 lecciones se recorren enteras ({r['pasos']} pasos) {r['malos'][:4]}")
     # señales: dentro del tablero y en cada idea
-    g.emulate_media(reduced_motion='reduce');g.reload();g.wait_for_timeout(1800);f=marco()
+    g.evaluate("document.getElementById('c-mov-btn').click()");g.reload();g.wait_for_timeout(1800);f=marco()
     r=f.evaluate("""async()=>{const m=[];let n=0;
       for(const a of APERTURAS)for(const c of 'ofc'){for(let i=0;i<a[c].length;i++){apAbrir(a.id,c);apIr(i);await new Promise(r=>setTimeout(r,1500));
         const q=(a[c][i][1]||'').split(/\\s+/).filter(Boolean).length,h=document.querySelectorAll('.ap-dibujo g,.ap-casilla,.ap-foco').length;n+=h;if(h!==q)m.push(a.id+c+i+' '+h+'/'+q);if(a.id>'d')break;}if(a.id>'d')break;}
       return {m,n};}""")
     ok(not r['m'],f"cada señal se dibuja ({r['n']}) {r['m'][:5]}")
-    g.emulate_media(reduced_motion='no-preference');g.reload();g.wait_for_timeout(1800);f=marco()
+    g.evaluate("document.getElementById('c-mov-btn').click()");g.reload();g.wait_for_timeout(1800);f=marco()
     # jugada brillante y mate
     f.evaluate("apAbrir('italiana','k')");f.click('#b-sig');g.wait_for_timeout(700)
     ok(f.locator('.pt-escena').count()==1,'«!!» enciende la animación brillante');g.wait_for_timeout(2300);ok(f.locator('.pt-clave').count()==1,'queda el sello «!!»')
@@ -101,7 +101,7 @@ with sync_playwright() as p:
     for v in 'wbef':
         f.evaluate(f"document.querySelector('.tab[data-v={v}]').click()");n=f.locator('.pt-carta .fig svg').count();alto=f.evaluate("Math.max(...[...document.querySelectorAll('.pt-carta')].map(e=>e.offsetHeight))")
         ok(f.evaluate(GRANDES)==0 and alto<190,f'pestaña {v}: {n} piezas en el texto con buen tamaño, tarjeta más alta {alto}px')
-    f.evaluate("apAbrir('italiana','m')");f.evaluate("apIr(5);PCIntro.cortar()");g.wait_for_timeout(300);ok(f.locator('.ap-san .fig svg').count()==1 and f.evaluate(GRANDES)==0,'y en la explicación también');f.click('#pt-atras');f.click('#pt-atras')
+    f.evaluate("apAbrir('italiana','m')");f.evaluate("apIr(5);PCIntro.cortar()");g.wait_for_timeout(300);ok(f.locator('.k-jug .fig svg').count()==1 and f.evaluate(GRANDES)==0,'y en la explicación también');f.click('#pt-atras');f.click('#pt-atras')
     # tamaños: nada se sale y los controles se ven
     for w,h in [(320,568),(390,844),(844,390),(768,1024),(1280,800),(1920,1080)]:
         g.set_viewport_size({'width':w,'height':h})

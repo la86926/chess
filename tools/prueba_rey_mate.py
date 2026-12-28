@@ -16,13 +16,16 @@ MATE='6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1'
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
     def pagina(n,calma=False):
-        c=b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,service_workers='block',reduced_motion='reduce' if calma else 'no-preference')
+        c=b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,service_workers='block')
+        if calma:c.add_init_script("localStorage.setItem('c17_movimiento','reducido')")
         c.add_init_script("try{for(const k of ['pc_tutorial_visto_v1','aa_tour_visto_v1','aa_aperturas_mano'])localStorage.setItem(k,'1')}catch(e){}")
         g=c.new_page();g.er=[];g.on('pageerror',lambda e:g.er.append(str(e)));g.goto(f'http://localhost:8765/index{n}.html');g.wait_for_timeout(1800);g.evaluate(JS);return g
     def foto(g,n):
         if FOTOS:g.screenshot(path=f'{FOTOS}/{n}.png')
     def cae(g,ms=2700): # lo que dura el remate (pc-cine.js) hasta que el rey queda quieto
-        f=[x for x in g.evaluate(f'PR.sigue({ms})') if x is not None];return f[0]<75 and max(f)>=80 and f[-1]==80 and any(5<x<75 for x in f)
+        f=[x for x in g.evaluate(f'PR.sigue({ms})') if x is not None];r=f[0]<75 and f[-1]==80 and len({x for x in f if x not in(0,80)})>2 # gira de verdad; en PC1 y PC2 el vuelo es muy corto y no siempre se ve cada ángulo
+        if not r:print('   ángulos',f[:6],sorted(set(f))[:20],f[-3:])
+        return r
     def tumbado(g):
         v=g.evaluate('PR.ve()');return v['mate'] and v['rey']==80 and not v['otras']
     def derecho(g):

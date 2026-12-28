@@ -20,7 +20,8 @@ CASOS=[('torre','6k1/5ppp/8/8/8/8/5PPP/3R2K1 w - - 0 1','d1','d8','g8',.9),('cab
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
     def pagina(n,calma=False):
-        c=b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,service_workers='block',reduced_motion='reduce' if calma else 'no-preference')
+        c=b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,service_workers='block')
+        if calma:c.add_init_script("localStorage.setItem('c17_movimiento','reducido')")
         c.add_init_script("try{for(const k of ['pc_tutorial_visto_v1','aa_tour_visto_v1','aa_aperturas_mano','pc_lados_visto_v1'])localStorage.setItem(k,'1')}catch(e){}")
         g=c.new_page();g.er=[];g.on('pageerror',lambda e:g.er.append(str(e)));g.goto(f'http://localhost:8765/index{n}.html');g.wait_for_timeout(1700);g.evaluate(JS);return g
     ABRE={4:"ptAbrir(PARTIDAS[0].id)",5:"apAbrir('italiana');document.querySelector('.ap-fila').click()",6:"apAbrir('erizo');document.querySelector('.ap-fila').click()"}

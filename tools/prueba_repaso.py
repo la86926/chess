@@ -8,7 +8,7 @@ RES="""()=>new Promise(r=>{(function t(){if(state.freemode)return r();if(!state.
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
     for pg in (1,2):
-        c=b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,service_workers='block',reduced_motion='reduce',timezone_id='America/Lima')
+        c=b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,service_workers='block',timezone_id='America/Lima');c.add_init_script("localStorage.setItem('c17_movimiento','reducido')")
         c.add_init_script("try{localStorage.setItem('pc_tutorial_visto_v1','1')}catch(e){}")
         g=c.new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)))
         t0=datetime.datetime(2026,12,28,23,30,tzinfo=datetime.timezone(datetime.timedelta(hours=-5)))

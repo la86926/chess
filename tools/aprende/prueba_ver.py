@@ -10,7 +10,8 @@ def ok(c,t):
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
     def pagina(calma=False):
-        c=b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,service_workers='block',reduced_motion='reduce' if calma else 'no-preference')
+        c=b.new_context(viewport={'width':390,'height':844},is_mobile=True,has_touch=True,service_workers='block')
+        if calma:c.add_init_script("localStorage.setItem('c17_movimiento','reducido')")
         c.add_init_script("try{for(const k of ['pc_tutorial_visto_v1','aa_tour_visto_v1','pc_lados_visto_v1'])localStorage.setItem(k,'1')}catch(e){}")
         g=c.new_page();g.er=[];g.on('pageerror',lambda e:g.er.append(str(e)));g.goto('http://localhost:8765/index3.html');g.wait_for_timeout(1500);return g
     TODO="""async()=>{const m=[],t=document.getElementById('aa-dice'),b=document.getElementById('aa-adelante');let n=0;soundOn=false;

@@ -1,8 +1,6 @@
 {
-  "v": "2.1.7",
+  "v": "2.1.8",
   "novedades": [
-    "Nueva animación del jaque mate en todas las secciones",
-    "Nueva animación al resolver un ejercicio en PC1 y PC2, con los que llevas seguidos",
     "Corrección de errores"
   ]
 }

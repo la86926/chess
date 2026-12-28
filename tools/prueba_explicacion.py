@@ -8,7 +8,7 @@ mal=[]
 def ok(c,t): print(('✓ ' if c else '✗ ')+t); (None if c else mal.append(t))
 with sync_playwright() as p:
     b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
-    c=b.new_context(viewport={'width':375,'height':740},is_mobile=True,has_touch=True,service_workers='block',reduced_motion='reduce')
+    c=b.new_context(viewport={'width':375,'height':740},is_mobile=True,has_touch=True,service_workers='block');c.add_init_script("localStorage.setItem('c17_movimiento','reducido')")
     c.add_init_script("try{localStorage.setItem('pc_tutorial_visto_v1','1')}catch(e){}")
     g=c.new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)));g.goto('http://localhost:8765/index'+('1' if UNO else '2')+'.html');g.wait_for_timeout(2000)
     g.evaluate("jumpToNumber(5)");g.click('#b-explain');g.wait_for_timeout(900)

@@ -69,7 +69,7 @@ with sync_playwright() as p:
       }
       return {malos,pasos};}""")
     ok(not r['malos'],f"las 16 lecciones se recorren enteras ({r['pasos']} pasos) {r['malos'][:5]}")
-    g.emulate_media(reduced_motion='reduce') # sin animaciones todo se dibuja de una vez
+    g.evaluate("document.getElementById('c-mov-btn').click()") # sin animaciones todo se dibuja de una vez
     r=f.evaluate("""async()=>{const m=[];let n=0;
       for(const a of ESTRUCTURAS)for(const c of 'ofc')for(let i=0;i<a[c].length;i++){apAbrir(a.id,c);apIr(c==='o'?i:i+1);await new Promise(r=>setTimeout(r,20));
         const l=a[c][i][1].split(/\\s+/),q=l.filter(x=>!/[\\^=]/.test(x[0])).length,h=document.querySelectorAll('.ap-dibujo g,.ap-casilla,.ap-foco').length;n+=h;if(h!==q)m.push(a.id+c+i+' '+h+'/'+q);
@@ -82,7 +82,7 @@ with sync_playwright() as p:
     r=f.evaluate("""()=>{const m=[];for(const a of ESTRUCTURAS)for(const c of 'fc'){apAbrir(a.id,c);if(!/La misma posición/.test(document.getElementById('ap-dicho').textContent))m.push(a.id+c);apIr(1);if(!/Idea 1/.test(document.getElementById('ap-dicho').textContent)||!/Misma posición/.test(document.getElementById('ap-dicho').textContent))m.push(a.id+c+1);}
       const v={};for(const a of ESTRUCTURAS)for(const c of 'wbx'){apAbrir(a.id,c);const t=(document.querySelector('.ap-misma')||{}).textContent;v[t]=(v[t]||0)+1;}return {m,v};}""")
     ok(not r['m'] and 'undefined' not in r['v'],f"cada apartado dice si es la misma posición {r['v']} {r['m'][:4]}")
-    g.emulate_media(reduced_motion='no-preference')
+    g.evaluate("document.getElementById('c-mov-btn').click()")
     f.evaluate("apAbrir('stonewall','c');apIr(3)");f.click('#b-motor');g.wait_for_timeout(900);ok(f.evaluate("document.querySelectorAll('.ap-fuera').length")==0,'con Stockfish vuelven todas las piezas');f.click('#b-motor');g.wait_for_timeout(300);ok(f.evaluate("document.querySelectorAll('.ap-fuera').length")>5,'y al apagarlo se van otra vez')
     f.evaluate("apAbrir('carlsbad','w')");f.evaluate("document.querySelector('#b-motor').click()");g.wait_for_timeout(2500)
     ok(any(ch.isdigit() for ch in f.inner_text('#eng-eval')),'Stockfish evalúa: '+f.inner_text('#eng-eval'))
