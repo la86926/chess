@@ -18,6 +18,7 @@ with sync_playwright() as p:
       for(const id in AA_LECCIONES){const L=AA_LECCIONES[id];
         for(let i=0;i<L.observa.length;i++){
           if(!i)AAApp.abrirLeccion(id,{etapa:'observa'});else document.querySelector('#aa-paso-sig').click();
+          if(L.observa[i].fen&&L.observa[i].jugada&&document.querySelector('.cine-pagina'))await new Promise(r=>setTimeout(r,2300)); /* pasa la página y después juega */
           n++;const s=L.observa[i],q=(s.flechas||[]).length+(s.marcas||[]).length;
           if(q&&!PCCine.murio()&&!document.querySelector('.es-bajo'))m.push(id+' '+i+' sin escena');
           if(ms>largo){largo=ms;peor=id+' '+(i+2);}
