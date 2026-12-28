@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Escenas animadas (pc-escena.js): se recorren las 223 lecciones de Aprende.
+"""Escenas animadas (pc-escena.js): se recorren las 217 lecciones de Aprende.
    Uso: python3 tools/prueba_escenas.py   (con la web servida en http://localhost:8765)"""
 import sys
 from playwright.sync_api import sync_playwright

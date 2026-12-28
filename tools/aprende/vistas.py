@@ -9,7 +9,7 @@ for i in range(1,7):
     for n,l in enumerate((D/'vistas'/f'n{i}.txt').read_text(encoding='utf-8').split('\n'),1):
         if not l.strip():continue
         if l[0]=='#':k=l[1:].strip();mal+=[k+' repetida'] if k in V else [];V[k]={};continue
-        m=re.match(r'(D|C|p|h|c|e\d)(>?) (.+)$',l)
+        m=re.match(r'(D|C|p|h|c|e\d+)(>?) (.+)$',l)
         if not m or m[1]+m[2] in V[k]:mal.append(f'n{i}:{n} {l}');continue
         V[k][m[1]+m[2]]=m[3].strip()
         if '¿' in l:mal.append(f'n{i}:{n} lleva una pregunta')
