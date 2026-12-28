@@ -128,28 +128,6 @@ html{--ap-libre:#7C6CF0}
 .pt-letras b{display:inline-block;font:inherit;color:inherit;letter-spacing:inherit}
 .pt-letras i{font-style:normal;opacity:0}.pt-letras i.ya{opacity:1}.pt-letras i.ult{box-shadow:.12em 0 0 currentColor}
 
-/* el comentario de la jugada, igual en Partidas, Aperturas y Estructuras: tinta con la luz de la sección, la jugada
-   en grande y su pieza al fondo. Sin comentario (.vacio) el recuadro se apaga, pero guarda su sitio. */
-:is(.pt-porque,.ap-texto){--k:#C8F250;--k2:#1FC8A0;position:relative;isolation:isolate;overflow:hidden;box-sizing:border-box;border-radius:24px;color:#fff;background:#121118;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 18px 40px -22px color-mix(in srgb,var(--k) 55%,#000);transition:background .35s,box-shadow .35s}
-[data-seccion="ap"] .ap-texto{--k:#FF6FA8;--k2:#8B62FF}
-[data-seccion="es"] .ap-texto{--k:#4FE0EE;--k2:#4C7DFF}
-.ap-texto:is(.c-f,.c-k){--k:#4BE8AC;--k2:#1FA6C8}[data-seccion="ap"] .ap-texto:is(.c-c,.c-x){--k:#FF6A7D;--k2:#C23BFF}
-.pt-porque{padding:.95rem 1.15rem 1.05rem}
-:is(.pt-porque,.ap-texto)::before{content:"";position:absolute;inset:-45%;z-index:-2;background:radial-gradient(34% 40% at 74% 28%,color-mix(in srgb,var(--k) 46%,transparent),transparent 72%),radial-gradient(38% 44% at 88% 62%,color-mix(in srgb,var(--k2) 52%,transparent),transparent 72%);transition:opacity .35s;animation:k-luz 14s ease-in-out infinite alternate}
-:is(.pt-porque,.ap-texto).vacio{background:transparent;box-shadow:none}:is(.pt-porque,.ap-texto).vacio::before{opacity:0}
-.pt-porque[hidden]{display:none}
-.k-jug{display:flex;align-items:baseline;flex-wrap:wrap;gap:.1rem .5rem;overflow:hidden;font-size:1.72rem;font-weight:740;line-height:1.16;letter-spacing:-.045em;color:var(--k);font-variant-numeric:tabular-nums}
-.k-jug>span{display:inline-block;animation:k-sube .5s cubic-bezier(.16,1,.3,1) both}
-.k-jug .fig svg{width:1em;height:1em;vertical-align:-.13em}
-.k-jug u{text-decoration:none;font-weight:560;color:rgba(255,255,255,.5);margin-right:.16em}
-.k-fondo{position:absolute;z-index:-1;right:-7%;bottom:-34%;width:clamp(150px,44%,190px);aspect-ratio:1;opacity:.13;pointer-events:none;animation:k-entra .7s cubic-bezier(.16,1,.3,1) both}
-.k-fondo svg{display:block;width:100%;height:100%}
-.k-dice{margin:.3rem 0 0;font-size:1.08rem;font-weight:500;line-height:1.4;letter-spacing:-.012em;color:rgba(255,255,255,.93);text-wrap:pretty}
-@keyframes k-luz{to{transform:translate(-9%,8%) rotate(14deg) scale(1.12)}}
-@keyframes k-sube{from{transform:translateY(105%) rotate(5deg)}}
-@keyframes k-entra{from{opacity:0;transform:translateX(26%) rotate(16deg)}}
-@media(prefers-reduced-motion:reduce){:is(.pt-porque,.ap-texto)::before,.k-jug>span,.k-fondo{animation:none}}
-
 /* arriba, las jugadas (‹ y › ocupan el doble); abajo, Stockfish, girar, silencio y jugada brillante */
 .pt-ctrl,.pt-fila,.pt-vec{display:flex;gap:.4rem .35rem;margin-top:.4rem}
 .pt-ctrl{margin-top:.2rem}
@@ -159,7 +137,7 @@ html{--ap-libre:#7C6CF0}
 :is(.pt-ctrl button,.pt-mini):active{transform:scale(.94)}
 :is(.pt-ctrl,.pt-mini) svg{width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 /* las flechas que funcionan llevan el color del tema; las apagadas, un gris tenue */
-.pt-ctrl button:not(.play){background:color-mix(in srgb,var(--c-tinta) 9%,color-mix(in srgb,var(--dark,#7AA4BB) 56%,var(--c-papel)));color:var(--c-tinta)}
+.pt-ctrl button:not(.play){background:var(--c-avanza);color:var(--c-tinta)}
 .pt-ctrl button:not(.play) svg{stroke-width:2.4}
 .pt-ctrl button:not(.play):disabled{background:color-mix(in srgb,var(--c-tinta) 5%,transparent);color:color-mix(in srgb,var(--c-tinta) 26%,transparent)}
 .pt-ctrl .play{flex:0 0 50px;background:var(--c-tinta);color:var(--c-papel)}
@@ -260,7 +238,7 @@ html{--ap-libre:#7C6CF0}
   .pt-lista{padding:.7rem .7rem 2.500rem}
   .pt-partida{padding:0 .35rem 2.500rem;gap:.9rem}
   .pt-partida .pt-volver{margin-left:.1rem}
-  .en-partida .topbar .tabs,.en-partida .topbar .hdr-centro{display:none!important}
+  .en-partida .topbar .tabs{display:none!important}
   .pt-ctrl,.pt-fila{padding:0 .15rem}
   .k-jug{font-size:1.5rem;line-height:1.1}.k-dice{margin-top:.2rem;font-size:1.05rem;line-height:1.35}.pt-porque{padding:.75rem 1rem .85rem;border-radius:22px}
   .pt-ficha{grid-template-columns:98px minmax(0,1fr)}
@@ -276,3 +254,7 @@ html{--ap-libre:#7C6CF0}
 @media(min-width:881px){.pt-partida:not(.ap-leccion) .boardcol{max-width:max(540px,min(620px,calc(100dvh - 354px)))}.pt-partida:not(.ap-leccion) .frame{width:100%;max-width:max(400px,calc(100dvh - 354px))!important;margin-inline:auto}}
 @media(max-width:480px){#pt-orden{width:100%}#pt-orden button{flex:1 1 auto;padding:0 .3rem}}
 @media(max-width:374px){.pt-ir{font-size:.84rem;padding:0 .5rem 0 .3rem}.pt-ir:last-child{padding:0 .3rem 0 .5rem}.pt-sf{font-size:.88rem;gap:.3rem;padding:0 .3rem}.pt-enlace{font-size:.82rem;gap:.3rem;padding:0 .35rem}.pt-enlace svg{width:19px;height:19px}[data-seccion="pt"] .tabs{gap:0;padding:2px}[data-seccion="pt"] .tabs .tab{padding-left:.1rem;padding-right:.1rem;font-size:.68rem;letter-spacing:-.03em}}
+
+/* claro, oscuro y el tema del tablero están en el menú: arriba queda sitio para lo demás */
+.topbar .hdr-centro{display:none!important}
+@media(min-width:881px){.topbar{grid-template-columns:minmax(150px,1fr) minmax(0,560px) minmax(150px,1fr);grid-template-areas:"marca nav extra"}.topbar .tabs{max-width:560px}}

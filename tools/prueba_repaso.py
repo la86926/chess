@@ -39,7 +39,7 @@ with sync_playwright() as p:
                 dia(d);g.evaluate("pcPlan.reto()");g.wait_for_timeout(100);g.evaluate(RES);ok('Reto cumplido' in txt(),f'reto del día {d}: '+txt()[:34]);g.click('[data-h=volver]')
             ok(g.evaluate("PCReto.racha()")==3,'racha de 3');dia(23);ok(g.evaluate("PCReto.racha()")==3 and 'Reto de hoy' in txt(),'al día siguiente la racha sigue viva')
             g.evaluate("pcPlan.reto()");g.click('#b-sol');g.wait_for_function("state.freemode",timeout=60000);ok('resuélvelo tú' in txt() and not g.evaluate("PCReto.hecho()"),'ver la solución no cumple el reto')
-            g.click('#b-reset');g.evaluate(RES);ok(g.evaluate("PCReto.hecho()"),'reiniciar y resolverlo, sí')
+            g.click('#b-mas');g.click('#b-reset');g.evaluate(RES);ok(g.evaluate("PCReto.hecho()"),'reiniciar y resolverlo, sí')
             dia(25);ok(g.evaluate("PCReto.racha()")==0,'si falta un día, la racha vuelve a cero')
         else: ok('Reto' not in txt(),'PC2 no muestra el reto')
         ok(not er,f'PC{pg}: sin errores '+str(er[:3]))

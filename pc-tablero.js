@@ -21,7 +21,7 @@ const FILES=['a','b','c','d','e','f','g','h'];
 function aplicarBanner(oculto,animar){
   const encabezado=document.querySelector('header.topbar'),boton=$('b-banner');
   if(!encabezado||!boton)return;
-  boton.textContent=oculto?'Mostrar':'Ocultar';
+  boton.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 9.5l5.5 5.5 5.5-5.5"/></svg>';boton.setAttribute('aria-label',oculto?'Mostrar encabezado superior':'Ocultar encabezado superior');
   boton.setAttribute('aria-pressed',oculto?'true':'false');
   /* Android: persiana sin transform ni desenfoque de fondo. El encabezado conserva su tamaño y su diseño
      (nada se reacomoda por dentro); solo su margen inferior se recoge, así el contenido sube o baja de verdad,
@@ -56,7 +56,6 @@ function aplicarBanner(oculto,animar){
     };
     return;
   }
-  boton.setAttribute('aria-label',oculto?'Mostrar encabezado superior':'Ocultar encabezado superior');
   const raizB=document.documentElement;
   const mover=[];
   for(let e=encabezado.nextElementSibling;e;e=e.nextElementSibling){

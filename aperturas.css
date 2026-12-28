@@ -123,7 +123,7 @@ html[data-piel][data-seccion="ap"]{--c-sec:var(--c-ap);--c-sec-t:var(--c-rosa);-
   .pt-partida.ap-leccion{grid-template-columns:auto minmax(0,1fr);gap:1rem}
   .pt-partida.ap-leccion .boardcol{width:max(270px,calc(100dvh - 125px));margin:0}
   .pt-partida.ap-leccion .sidecol{max-width:none}
-  .en-partida .topbar .tabs,.en-partida .topbar .hdr-centro{display:none!important}
+  .en-partida .topbar .tabs{display:none!important}
 }
 @media(min-width:881px){.pt-partida.ap-leccion .boardcol{max-width:max(400px,min(640px,calc(100dvh - 340px)))}}
 @media(max-width:374px){.ap-mini{width:74px;height:74px}.ap-carta{grid-template-columns:74px minmax(0,1fr) auto}[data-seccion="ap"] .tabs .tab{font-size:.74rem}}

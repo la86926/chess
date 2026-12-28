@@ -15,7 +15,9 @@ La compilación se detiene si falta una versión en la lista (`python3 tools/ver
 Todo cambio va a la vez en teléfono, app y computadora (animaciones, intros, botones y textos), sin que haya que pedirlo. Antes de publicar: `python3 tools/prueba_laptop.py` y mirar cada pantalla nueva a 1440×810.
 - Las animaciones salen aunque el equipo tenga «Reducir movimiento»: `c17/movimiento.js` (se carga antes que todo) responde a `prefers-reduced-motion` con lo elegido en «Animaciones», en el menú (clave `c17_movimiento`). En las pruebas sin movimiento se pone esa clave en `reducido`.
 - Teclado: → y ← hacen lo de los botones › y ‹ en todas las secciones, sin clic previo y sin cambiar nunca de lección ni de ejercicio. `c17/shell.js` da el foco a la sección visible y le pasa las teclas.
-- El comentario de Partidas, Aperturas y Estructuras: `PT.cabeza` y `.pt-porque, .ap-texto` en `partidas.css`. El color de Partidas es lima (`--c-lima`, `--c-pt`); nada de crema con naranja.
+- El comentario es la misma tarjeta en toda la app: `pc-comenta.css` (`.pt-porque`, `.ap-texto` y, en Aprende y en la explicación de PC1 y PC2, `.comenta`); el encabezado con la jugada, `PT.cabeza`. Avanzar y retroceder llevan el color del tablero (`--c-avanza`).
+- Botones de PC1 y PC2: `pc-mando.js` y `pc-mando.css`; lo que no se usa a cada rato va en «Más» (`#b-mas`). El tema del tablero, claro/oscuro y las animaciones se cambian en el menú.
+- El color de Partidas es lima (`--c-lima`, `--c-pt`); nada de crema con naranja.
 
 ## Código
 - Común a PC1, PC2 y Aprende: `pc-*.js` y `pc-*.css`. PC1 y Aprende comparten además `pc-tactica.*`.

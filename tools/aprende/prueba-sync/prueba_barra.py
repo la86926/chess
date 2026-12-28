@@ -42,7 +42,7 @@ def elegir_mascota(pg,nombre,id):
     f.click('.pcm-gal-it[data-id="%s"]'%id)
 VISTO="try{localStorage.setItem('pc_tutorial_visto_v1','1');localStorage.setItem('aa_tour_visto_v1','1')}catch(e){}"
 def texto_boton(pg,nombre):
-    return marco(pg,nombre).evaluate("document.getElementById('b-banner').textContent")
+    return marco(pg,nombre).evaluate("document.getElementById('b-banner').getAttribute('aria-label').split(' ')[0]")
 try:
   with sync_playwright() as p:
     b=p.chromium.launch(); errs=[]

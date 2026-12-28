@@ -27,7 +27,7 @@ with sync_playwright() as p:
             g.evaluate("(()=>{state.sel=null;clearMarks();const u=state.uci[0];tryMove(u.slice(0,2),u.slice(2,4));})()");g.wait_for_timeout(900)
             g.keyboard.press('ArrowLeft');g.wait_for_timeout(200);ok(n_(g)==1 and g.evaluate('state.viewBack&&curr().n')==q,s+'← repasa la jugada anterior sin cambiar de ejercicio')
             toca(g,'d');ok(n_(g)==2 and not g.evaluate('state.viewBack'),s+'tocar a la derecha vuelve a donde ibas');ok(g.evaluate('myTurn()'),s+'y se puede seguir resolviendo')
-            g.click('#b-reset');g.wait_for_timeout(200);g.evaluate("document.getElementById('b-sol').click()");g.wait_for_timeout(1300);k=n_(g);toca(g,'d');ok(n_(g)==k+1,s+f'durante la solución, la derecha avanza ({k}→{n_(g)})');g.wait_for_timeout(1300);ok(n_(g)==k+1,s+'y la reproducción se detiene')
+            g.click('#b-mas');g.click('#b-reset');g.wait_for_timeout(200);g.evaluate("document.getElementById('b-sol').click()");g.wait_for_timeout(1300);k=n_(g);toca(g,'d');ok(n_(g)==k+1,s+f'durante la solución, la derecha avanza ({k}→{n_(g)})');g.wait_for_timeout(1300);ok(n_(g)==k+1,s+'y la reproducción se detiene')
             toca(g,'i');toca(g,'i');ok(n_(g)==max(0,k-1),s+'la izquierda retrocede');t=g.evaluate('state.anaMoves.length')
             for _ in range(t+2):toca(g,'d')
             ok(n_(g)==t and t==g.evaluate('state.uci.length'),s+'llega al final y ahí se queda')

@@ -66,7 +66,7 @@ try:
         except Exception as e: r=False;print(e)
         ok(r,'sección '+m+' abre sin internet')
     c.goto(URL+'?metodo=1');esperar(lambda:marco(c,'index1').evaluate("!!document.querySelector('#board .pc')"));f=marco(c,'index1')
-    f.click('#b-edit');f.wait_for_timeout(300)
+    f.click('#b-mas');f.click('#b-edit');f.wait_for_timeout(300)
     ok(esperar(lambda:'Stockfish apagado' not in f.inner_text('#eng-line') and len(f.inner_text('#eng-eval'))>1,25),'Stockfish analiza sin internet: '+f.inner_text('#eng-eval'))
     r=c.evaluate("fetch('Move.mp3',{headers:{Range:'bytes=0-9'}}).then(async r=>[r.status,(await r.arrayBuffer()).byteLength])");ok(r==[206,10],'audio por trozos (iPhone)')
     falt=c.evaluate("(async()=>{const o=[];for(const u of ['mascotas/corgi-3.webp','c17/fondos/f12.webp','c17/cambios.js?v=9','c17/qrcode.js?v=1','pc1-comentarios.js?v=1','pc2-comentarios.js?v=1'])try{const r=await fetch(u);if(!r.ok)o.push(u)}catch(e){o.push(u)}return o})()");ok(falt==[],'lo que se carga después también está '+str(falt))

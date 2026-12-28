@@ -91,7 +91,7 @@
     if(!arco)return;
     var l=parseFloat(arco.style.getPropertyValue('--l'))||0;
     /* si ya hay avance, el anillo siempre lo muestra aunque sea poco */
-    var f=frac>0?Math.max(frac,.025):0;
+    var f=frac>0?Math.max(frac,arco.style.getPropertyValue('--v')?.1:.025):0;
     arco.style.setProperty('--o',(l*(1-Math.min(1,f))).toFixed(2));
   }
   function pintarAvance(){
@@ -291,6 +291,19 @@
     e.preventDefault();foco();
     var w=f.contentWindow;w.document.body.dispatchEvent(new w.KeyboardEvent('keydown',{key:e.key,code:e.code,bubbles:true,cancelable:true}));
   });
+
+  /* ---------- tema del tablero: abre el selector de la sección que se ve ---------- */
+  var tablero=document.getElementById('c-tablero');
+  function pintarTablero(){
+    var f=seccion(),d=f&&f.contentDocument,n=d&&d.getElementById('pc-tablero-nombre');tablero.hidden=!n;if(!n)return;
+    var c=f.contentWindow.getComputedStyle(d.documentElement);
+    document.getElementById('c-tablero-nombre').textContent=n.textContent;
+    tablero.style.setProperty('--os',c.getPropertyValue('--dark'));tablero.style.setProperty('--cl',c.getPropertyValue('--light'));
+  }
+  if(tablero){
+    tablero.onclick=function(){var f=seccion();document.getElementById('menu-button').click();setTimeout(function(){try{f.contentDocument.getElementById('pc-tablero-btn').click();}catch(e){}},260);};
+    new MutationObserver(function(){if(backdrop.classList.contains('open'))pintarTablero();}).observe(backdrop,{attributes:true,attributeFilter:['class']});
+  }
 
   /* ---------- animaciones: sí o no ---------- */
   (function(){
