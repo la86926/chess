@@ -62,6 +62,14 @@ with sync_playwright() as p:
           pon('N1-021',-1,'descubre');pon('N1-022',-3,'comprueba');pon('N1-033',-3,'practica');pon('N1-035',2,'observa');AAApp.abrirLeccion('N1-001',{etapa:'descubre'});}''');g.wait_for_timeout(500);g.reload();g.wait_for_timeout(1500)
         L=g.evaluate("(()=>{const p=AADatos.leer(AADatos.CLAVES.progreso).lecciones;return ['N1-021','N1-022','N1-033','N1-035'].map(i=>[p[i].estado,p[i].etapasHechas.length])})()")
         ok(L[0][0]==L[1][0]=='completada' and L[2][0]==L[3][0]=='iniciada' and L[3][1]==2,nom+f': los últimos números ya vistos quedan completados {L}')
+        # el fuego: nada mientras la pieza viaja; al caer, solo sobre la línea del mate (aquí, la columna h)
+        g.evaluate("AAApp.abrirLeccion('N1-008',{etapa:'comprueba'});AAApp.estado.auto&&document.getElementById('aa-pausa').click();document.getElementById('aa-adelante').click()")
+        MIRA='''async()=>{const R=PCCine.RM,h=document.querySelector('.cine-noche').getAnimations()[0],c=document.querySelector('.cine-llama'),o={viaje:0,fuera:0,rey:0,torre:0};
+          for(;;){const t=h.currentTime;if(t===null||t>R.suelo)break;const W=c.width,H=c.height,d=c.getContext('2d').getImageData(0,0,W,H).data,b=board.getBoundingClientRect(),m=c.getBoundingClientRect(),q=b.width/8,z=W/m.width;let en=(x,y,w,a)=>{let n=0,k=0;for(let j=Math.max(0,y*z|0);j<Math.min(H,(y+a)*z);j+=4)for(let i=Math.max(0,x*z|0);i<Math.min(W,(x+w)*z);i+=4){k++;if(d[(j*W+i)*4+3]>70)n++;}return k?n/k:0;};
+            const X=b.left-m.left,Y=b.top-m.top;if(t<R.cae-15)o.viaje=Math.max(o.viaje,en(0,0,m.width,m.height));else{o.fuera=Math.max(o.fuera,en(X,Y,q*5.4,q*8));o.rey=Math.max(o.rey,en(X+q*7,Y,q,q));o.torre=Math.max(o.torre,en(X+q*7,Y+q*5,q,q));}
+            await new Promise(r=>setTimeout(r,25));}
+          return o;}'''
+        o=g.evaluate(MIRA);ok(o['viaje']==0 and o['fuera']<.01 and o['rey']>.3 and o['torre']>.2,nom+f': el fuego espera a que caiga la torre, va por su columna y llega al rey { {k:round(v,2) for k,v in o.items()} }')
         # el fuego es solo del mate: un jaque no lo lleva
         g.evaluate("AAApp.abrirLeccion('N1-033',{etapa:'observa',paso:1});AAApp.estado.auto&&document.getElementById('aa-pausa').click()");g.evaluate(SIG)
         ok(g.evaluate("state.game.in_check()&&!state.game.in_checkmate()&&!document.querySelector('.cine-corriente')"),nom+': un jaque que no es mate no lleva fuego')
