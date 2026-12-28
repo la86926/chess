@@ -23,6 +23,7 @@ with sync_playwright() as p:
         ok('Varias' in g.inner_text('.cine-letrero') ,nom+': con su rótulo');g.wait_for_timeout(2600)
         ok(not g.query_selector('.cine-pagina'),nom+': al terminar solo queda el tablero')
         g.evaluate("document.getElementById('aa-atras').click()");ok(g.evaluate("document.querySelectorAll('.cine-pagina').length")==2 and not g.query_selector('.cine-letrero'),nom+': al volver, pasa la página al revés');g.wait_for_timeout(900)
+        abre('N2-020',4);ok(not g.query_selector('.cine-letrero'),nom+': al abrir un número suelto no sale rótulo')
         abre('N1-034',2);g.evaluate(SIG);ok(not g.query_selector('.cine-pagina'),nom+': una jugada normal no pasa la página')
         # posición nueva y jugada en el mismo paso: primero se ve la posición
         abre('N1-035',1);g.evaluate(SIG);ok(g.evaluate("state.game.fen().split(' ')[0]")=='1k6/8/1K6/8/8/8/8/3Q4',nom+': «Volvemos atrás» enseña la posición antes de jugar');g.wait_for_timeout(2400)

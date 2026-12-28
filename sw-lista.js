@@ -5,7 +5,7 @@ self.SW_LISTA={
 "Error.mp3": "d12284042b",
 "Move.mp3": "3dd52fa365",
 "aa-app.css?v=20261226-aa75": "83ab3354de",
-"aa-app.js?v=20261228-aa82": "2857cbfc2a",
+"aa-app.js?v=20261228-aa82": "9f6d123d08",
 "aa-catalogo.js?v=20261021-aa69": "215b1b4361",
 "aa-datos.js?v=20261224-estructuras": "69b6ac6d7e",
 "aa-lecciones-n1.js?v=20261227-aa76": "12fa39387e",
