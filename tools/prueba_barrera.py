@@ -70,6 +70,12 @@ with sync_playwright() as p:
             await new Promise(r=>setTimeout(r,25));}
           return o;}'''
         o=g.evaluate(MIRA);ok(o['viaje']==0 and o['fuera']<.01 and o['rey']>.3 and o['torre']>.2,nom+f': el fuego espera a que caiga la torre, va por su columna y llega al rey { {k:round(v,2) for k,v in o.items()} }')
+        # favoritos: guardar con la lección en marcha deja pintado el corazón del ítem guardado
+        g.evaluate("AAApp.abrirLeccion('N1-034',{etapa:'observa',paso:1});AAApp.estado.auto||document.getElementById('aa-pausa').click()")
+        g.evaluate("document.getElementById('aa-corazon').click()");g.wait_for_timeout(6000);g.evaluate("document.querySelector('#aa-fav-modal [role=checkbox]').click();document.getElementById('aa-fv-guardar').click()");g.wait_for_timeout(3000)
+        ok(g.evaluate("AAApp.estado.paso===1&&document.getElementById('aa-corazon').classList.contains('lleno')"),nom+': al guardar un favorito el corazón queda pintado')
+        g.evaluate("AAApp.abrirLeccion('N1-034',{etapa:'observa',paso:2});AAApp.estado.auto||document.getElementById('aa-pausa').click();document.getElementById('aa-corazon').click()");z=g.evaluate("AAApp.estado.auto");g.evaluate("document.getElementById('aa-fv-cancelar').click()")
+        ok(not z and g.evaluate("AAApp.estado.auto"),nom+': si se cancela, la lección sigue');g.evaluate("document.getElementById('aa-pausa').click()")
         # el fuego es solo del mate: un jaque no lo lleva
         g.evaluate("AAApp.abrirLeccion('N1-033',{etapa:'observa',paso:1});AAApp.estado.auto&&document.getElementById('aa-pausa').click()");g.evaluate(SIG)
         ok(g.evaluate("state.game.in_check()&&!state.game.in_checkmate()&&!document.querySelector('.cine-corriente')"),nom+': un jaque que no es mate no lleva fuego')

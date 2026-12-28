@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """El remate del jaque mate (pc-cine.js) en todas las secciones: sale con el mate y no con un jaque, la pieza hace su recorrido sin pasar
-   por la casilla del rey, la corriente sale de quien da el mate, sigue si el tablero se redibuja y no deja nada al terminar.
+   por la casilla del rey, la corriente sale de quien da el mate, sigue si el tablero se redibuja y al terminar solo quedan el vidrio roto y el fuego sobre la línea del mate.
    Uso: python3 tools/prueba_remate.py   (con la web servida en http://localhost:8765)"""
 import sys
 from playwright.sync_api import sync_playwright
@@ -9,7 +9,7 @@ def ok(c,t):
     print(('✓ ' if c else '✗ ')+t)
     if not c:malos.append(t)
 JS="""window.RR={hay:()=>!!document.querySelector('.cine-noche'),
-  limpio:()=>!document.querySelector('.cine-noche,.cine-tajo,.cine-grieta,.cine-corriente,.cine-pedazo,.cine-fuego,.cine-humo,.cine-herida,.cine-remate,.cine-autor,.cine-herido,.cine-vuela')&&[...boardEl.querySelectorAll('.pc')].every(e=>getComputedStyle(e).opacity==='1'&&e.style.visibility!=='hidden'),
+  limpio:()=>!document.querySelector('.cine-noche,.cine-tajo,.cine-grieta,.cine-corriente:not(.cine-llama),.cine-pedazo,.cine-fuego,.cine-humo,.cine-herida,.cine-remate,.cine-autor,.cine-herido,.cine-vuela')&&[...boardEl.querySelectorAll('.pc')].every(e=>getComputedStyle(e).opacity==='1'&&e.style.visibility!=='hidden'),
   /* distancia de la pieza a la recta de su jugada, en casillas, y al rey, mientras dura */
   async sigue(q,k,desde,ms){const c=x=>{const r=x.getBoundingClientRect();return [r.left+r.width/2,r.top+r.height/2];};let lejos=0,rey=9,rayos=0;const t=performance.now();
     while(performance.now()-t<ms){const W=boardEl.getBoundingClientRect().width/8,P=c(cellOf(q).querySelector('.pc')),A=c(cellOf(desde)),B=c(cellOf(q)),K=c(cellOf(k)),dx=B[0]-A[0],dy=B[1]-A[1],l=Math.hypot(dx,dy)||1;
@@ -36,13 +36,18 @@ with sync_playwright() as p:
             ok(hay and r['lejos']<1.4 and r['rey']>minimo and r['rayos']>5,f"{s}: mate de {nombre}, la pieza no pisa al rey (a {r['rey']:.1f} casillas) y le pasa corriente")
         g.evaluate(LIBRE%fen);g.evaluate(f"(()=>{{state.game.move({{from:'{a}',to:'{z}'}});renderBoard();}})()");g.wait_for_timeout(500)
         g.evaluate('renderBoard()');ok(g.evaluate('RR.hay()'),s+': si el tablero se redibuja, el remate sigue')
-        g.evaluate("state.game.undo();renderBoard()");g.wait_for_timeout(500);ok(g.evaluate('RR.limpio()'),s+': al volver una jugada queda limpio')
+        g.evaluate("state.game.undo();renderBoard()");g.wait_for_timeout(500);ok(g.evaluate('RR.limpio()&&!document.querySelector(".cine-hoguera")'),s+': al volver una jugada queda limpio, sin fuego')
         g.evaluate(f"(()=>{{state.game.move({{from:'{a}',to:'{z}'}});renderBoard();}})()");q=g.evaluate('''async()=>{const R=PCCine.RM,k=[...boardEl.querySelectorAll('.pc')].find(e=>/80deg/.test(e.style.transform)),m=()=>{const r=k.getBoundingClientRect();return [r.left,r.top,r.width].map(v=>v.toFixed(1)).join()+getComputedStyle(k).opacity;};
             await new Promise(r=>setTimeout(r,R.suelo+200));const v=new Set();const t=performance.now();while(performance.now()-t<3400){v.add(m());await new Promise(r=>requestAnimationFrame(r));}
             const roto=document.querySelectorAll('.cine-grieta').length;document.querySelectorAll('.cine-grieta.roto').forEach(e=>e.classList.remove('cine-grieta'));const limpio=RR.limpio();document.querySelectorAll('.roto').forEach(e=>e.classList.add('cine-grieta'));return {v:v.size,roto:roto,limpio:limpio,fin:R.fin};}''')
         ok(q['v']==1,f"{s}: después de caer, al rey no se le hace nada más ({q['v']} posturas)");ok(q['limpio'] and q['roto']==1,s+': al terminar solo queda el vidrio roto bajo el rey')
         ok((q['fin']<1600)==(n<3),f"{s}: el remate dura {q['fin']} ms");g.evaluate('renderBoard()');ok(g.evaluate("document.querySelectorAll('.cine-grieta.roto').length===1"),s+': si se vuelve a dibujar, el vidrio sigue roto')
+        F="(()=>{const c=[...document.querySelectorAll('.cine-hoguera')].filter(e=>e.isConnected);if(c.length!==1)return -c.length;const v=c[0].querySelector('canvas'),d=v.getContext('2d').getImageData(0,0,v.width,v.height).data;let n=0;for(let i=3;i<d.length;i+=16)n+=d[i]>120;return n;})()"
+        x=[]
+        for _ in range(3):x.append(g.evaluate(F));g.wait_for_timeout(400)
+        ok(min(x)>40 and len(set(x))>1,s+f': el fuego sigue ardiendo en la línea del mate {x}')
         g.evaluate("state.orient='b';renderBoard()");ok(not g.evaluate('RR.hay()'),s+': al girar no se repite')
+        g.wait_for_timeout(500);ok(g.evaluate(F)>40,s+': al girar, el fuego se prende en su nueva línea')
         g.evaluate(LIBRE%'6k1/6pp/8/8/8/8/5PPP/3R2K1 w - - 0 1');g.evaluate("state.game.move({from:'d1',to:'d8'});renderBoard()");ok(not g.evaluate('RR.hay()'),s+': con un jaque no sale')
         ok(not g.er,s+': sin errores '+str(g.er[:2]));g.context.close()
     for n in (1,2): # ejercicio que no acaba en mate: cierre de pelea, sin papelitos, y no estorba al siguiente
