@@ -76,6 +76,10 @@ with sync_playwright() as p:
         ok(g.evaluate("AAApp.estado.paso===1&&document.getElementById('aa-corazon').classList.contains('lleno')"),nom+': al guardar un favorito el corazón queda pintado')
         g.evaluate("AAApp.abrirLeccion('N1-034',{etapa:'observa',paso:2});AAApp.estado.auto||document.getElementById('aa-pausa').click();document.getElementById('aa-corazon').click()");z=g.evaluate("AAApp.estado.auto");g.evaluate("document.getElementById('aa-fv-cancelar').click()")
         ok(not z and g.evaluate("AAApp.estado.auto"),nom+': si se cancela, la lección sigue');g.evaluate("document.getElementById('aa-pausa').click()")
+        # casillas clave: dependen de la fila del peón y suben con él
+        for paso,n in((0,3),(1,3),(2,3),(3,6),(4,6),(5,2)):
+            g.evaluate("p=>AAApp.abrirLeccion('N3-041',{etapa:'observa',paso:p})",paso);g.wait_for_timeout(300)
+            z=g.evaluate("document.querySelectorAll('.con-claves .es-casilla').length");ok(z>=n,nom+f': casillas clave, paso {paso+1}: {z}')
         # el fuego es solo del mate: un jaque no lo lleva
         g.evaluate("AAApp.abrirLeccion('N1-033',{etapa:'observa',paso:1});AAApp.estado.auto&&document.getElementById('aa-pausa').click()");g.evaluate(SIG)
         ok(g.evaluate("state.game.in_check()&&!state.game.in_checkmate()&&!document.querySelector('.cine-corriente')"),nom+': un jaque que no es mate no lleva fuego')
