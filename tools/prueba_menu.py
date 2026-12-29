@@ -32,7 +32,17 @@ with sync_playwright() as p:
             g.wait_for_timeout(1800);ok(pose()=='mascotas/buho-0.webp' and f.locator('#pc-mascota').count()==1,f'sección {m}: tocando varias seguidas queda la última',pose())
             if m=='3':ok('buho-cara' in f.evaluate("document.querySelector('#aa-tutor-cara img').src"),'la del globo es la misma')
             g.click('.masc[data-m=""]');g.wait_for_timeout(700);ok(pose() is None and g.inner_text('#c-mascota-nombre')=='Sin mascota',f'sección {m}: se puede quitar')
-            g.reload();g.wait_for_timeout(2500);f=marco(m);ok(pose() is None,f'sección {m}: sigue quitada al volver')
+            elegido=lambda:g.evaluate("(document.querySelector('#c-mascota-cuanto [aria-pressed=true]')||{dataset:{}}).dataset.c")
+            ok(g.is_visible('#c-mascota-cuanto') and elegido()=='vez',f'sección {m}: al quitarla queda en «Solo esta vez»',elegido())
+            g.click('.masc[data-m=""]');g.wait_for_timeout(1500);ok(pose()=='mascotas/buho-0.webp' and not g.is_visible('#c-mascota-cuanto'),f'sección {m}: tocando otra vez vuelve la misma',pose())
+            def reabrir(): # otra pestaña del mismo dispositivo: lo mismo que cerrar la app y abrirla
+                global g
+                v=g;g=c.new_page();g.on('pageerror',lambda e:E.append(str(e)));g.on('dialog',lambda d:d.accept());v.close();g.goto('http://localhost:8765/index.html?metodo='+m);g.wait_for_timeout(2500)
+                if m=='3':marco(3).evaluate("AAApp.abrirLeccion('N1-012')");g.wait_for_timeout(900)
+                return marco(m)
+            g.click('.masc[data-m=""]');g.wait_for_timeout(600);f=reabrir();ok(pose()=='mascotas/buho-0.webp',f'sección {m}: «Solo esta vez» y al abrir de nuevo ya volvió',pose())
+            abre();g.click('.masc[data-m=""]');g.click('#c-mascota-cuanto [data-c=siempre]');g.wait_for_timeout(600);f=reabrir();ok(pose() is None,f'sección {m}: «Siempre» sigue quitada al abrir de nuevo',pose())
+            abre();ok(elegido()=='siempre',f'sección {m}: el menú lo recuerda');g.click('.masc[data-m=""]');g.wait_for_timeout(1500);ok(pose()=='mascotas/buho-0.webp',f'sección {m}: y se recupera con un toque',pose())
             abre();g.click('.masc[data-m=pajaro]');g.wait_for_timeout(1500);ok(pose()=='mascota.png',f'sección {m}: al elegir una, vuelve')
             g.keyboard.press('Escape');g.wait_for_timeout(600)
             if m=='3':f.evaluate("AAApp.abrirLeccion('N1-012')");g.wait_for_timeout(1200)
