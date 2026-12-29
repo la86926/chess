@@ -6,7 +6,7 @@ A=os.path.dirname(os.path.abspath(__file__));RAIZ=os.path.join(A,'..','..')
 def datos(f,v=0):
     t=open(os.path.join(RAIZ,f),encoding='utf8').read()
     m=re.search(r"JSON\.parse\('(.*?[\]}])'\)",t,re.S).group(1);return json.loads(m.replace("\\'","'"))
-EJ={x['n']:x for x in datos('pc2-ejercicios.js')};LIBRO=datos('pc2-comentarios.js')
+EJ={x['n']:x for x in datos('pc2-ejercicios.js')};LIBRO=datos('tools/pc2/comentarios.js')
 R={}
 for l in gzip.open(os.path.join(A,'analisis.jsonl.gz'),'rt'):
     r=json.loads(l);R[r['n']]=r

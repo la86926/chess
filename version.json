@@ -1,9 +1,7 @@
 {
-  "v": "2.1.11",
+  "v": "2.1.12",
   "novedades": [
-    "«Casillas clave» explica todo junto con la oposición",
-    "El fuego del mate se queda encendido en la línea",
-    "PC1 y PC2 aceptan todas las jugadas que resuelven",
+    "«Aleatorio» queda a la vista junto al número en PC1 y PC2",
     "Corrección de errores"
   ]
 }

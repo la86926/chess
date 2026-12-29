@@ -8,7 +8,7 @@ A=os.path.dirname(os.path.abspath(__file__));RAIZ=os.path.join(A,'..','..')
 def datos(f):
     t=open(os.path.join(RAIZ,f),encoding='utf8').read()
     m=re.search(r"JSON\.parse\('(.*?[\]}])'\)",t,re.S).group(1);return json.loads(m.replace("\\'","'"))
-EJ={x['n']:x for x in datos('pc1-ejercicios.js')};LIBRO=datos('pc1-comentarios.js');R={}
+EJ={x['n']:x for x in datos('pc1-ejercicios.js')};LIBRO=datos('tools/pc1/comentarios.js');R={}
 if os.path.exists(os.path.join(A,'analisis.jsonl.gz')):
     for l in gzip.open(os.path.join(A,'analisis.jsonl.gz'),'rt'): r=json.loads(l);R[r['n']]=r
 N={1:'peón',2:'caballo',3:'alfil',4:'torre',5:'dama',6:'rey'};VAL={1:1,2:3,3:3,4:5,5:9,6:100}
