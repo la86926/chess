@@ -255,6 +255,6 @@ c> El peón corona porque el rey negro no pudo entrar en el cuadrado.
 D Con un peón de más, primero avanza el rey y después el peón.
 p El rey debe ir delante del peón para abrirle camino.
 h El rey gana terreno antes de avanzar el peón.
-h> El rey ocupa el centro y el peón lo sigue detrás.
+h> El rey entra en f5, casilla clave, y el peón lo sigue detrás.
 c Para las negras es igual. Primero va el rey.
-c> El rey negro toma la delantera y su peón llegará.
+c> El rey negro entra en f4, casilla clave, y su peón llegará.

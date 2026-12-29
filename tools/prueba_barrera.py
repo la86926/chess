@@ -81,7 +81,7 @@ with sync_playwright() as p:
             g.evaluate("p=>AAApp.abrirLeccion('N3-028',{etapa:'observa',paso:p})",paso);g.wait_for_timeout(300)
             z=g.evaluate("document.querySelectorAll('.con-claves .es-casilla').length");ok(z>=n,nom+f': casillas clave, paso {paso+1}: {z}')
         # el fuego es solo del mate: un jaque no lo lleva
-        g.evaluate("AAApp.abrirLeccion('N1-033',{etapa:'observa',paso:1});AAApp.estado.auto&&document.getElementById('aa-pausa').click()");g.evaluate(SIG)
+        g.evaluate("AAApp.abrirLeccion('N1-033',{etapa:'observa',paso:0});AAApp.estado.auto&&document.getElementById('aa-pausa').click()");g.evaluate(SIG)
         ok(g.evaluate("state.game.in_check()&&!state.game.in_checkmate()&&!document.querySelector('.cine-corriente')"),nom+': un jaque que no es mate no lleva fuego')
         ok(not er,nom+f': sin errores {er[:3]}');c.close()
     b.close()

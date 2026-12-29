@@ -222,7 +222,7 @@ h> De tres casillas pasó a una. Siempre impar: tablas.
 c Ahora defienden las blancas. En d3 su rey deja tres casillas: d4, d5 y d6.
 c> De tres casillas pasó a una. Las blancas hacen tablas.
 e0 La oposición distante también sirve para **ganar**. En c3 el rey blanco deja tres casillas en medio.
-e0> El rey blanco dejó tres casillas en cada jugada, hasta que el negro cedió y pudo entrar en f4.
+e0> De tres casillas pasó a una. El rey blanco tiene la oposición en d4 y el peón corona.
 e1 Aquí se defiende desde más lejos. En e7 el rey negro deja cinco casillas en medio.
 e1> Primero cinco, después tres y otra vez tres. Siempre impar: tablas.
 #N4-036
