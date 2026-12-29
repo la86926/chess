@@ -5,6 +5,7 @@ Web en GitHub Pages y app Android con el mismo contenido. Publicar = subir a `ma
 ## En cada versión nueva
 Los números van seguidos y todas las versiones se anotan en la lista, también las de un retoque («Corrección de errores»). El tercer número llega a 40: después de 2.0.40 va 2.1.1.
 1. `python3 tools/version.py "frase" "frase"` (hasta 4 frases cortas, en lenguaje sencillo; sin frases pone «Corrección de errores»). Sube la versión en `index.html`, `version.json` y `c17/cambios.js`.
+   La lista va breve: solo lo nuevo, y si además se corrigió algo, al final «Corrección de errores», sin decir cuáles (él lo pidió así, siempre).
 2. Si cambió un archivo, subir su `?v=` donde se carga; si cambió `index1/2/3/4/5.html`, subir `?v=c17-NN` en `index.html`.
 
 3. Al final, `python3 tools/lista-offline.py` (lista de archivos para usar la web sin internet).

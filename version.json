@@ -1,9 +1,9 @@
 {
-  "v": "2.1.10",
+  "v": "2.1.11",
   "novedades": [
-    "Jaque mate con fuego: prende la fila, la columna o la diagonal hasta quemar al rey",
-    "En Aprende, una tabla naranja muestra las casillas que tu rey le quita al otro",
-    "Al cambiar de posición, el tablero pasa como una página",
-    "Los pasos se marcan como vistos más rápido, y corrección de errores"
+    "«Casillas clave» explica todo junto con la oposición",
+    "El fuego del mate se queda encendido en la línea",
+    "PC1 y PC2 aceptan todas las jugadas que resuelven",
+    "Corrección de errores"
   ]
 }
