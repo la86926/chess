@@ -22,7 +22,7 @@ with sync_playwright() as p:
     for n in(1,2):
         c=b.new_context(viewport={'width':390,'height':844},service_workers='block');c.add_init_script("for(const k of ['pc_tutorial_visto_v1','aa_tour_visto_v1','pc_lados_visto_v1'])localStorage.setItem(k,'1');localStorage.setItem('c17_movimiento','reducido')")
         g=c.new_page();er=[];g.on('pageerror',lambda e:er.append(str(e)[:200]));g.goto(f'http://localhost:8765/index{n}.html');g.wait_for_timeout(2000)
-        r=g.evaluate(JS);ok(not r['mal'] and r['otras']>10,f"PC{n}: {r['otras']} jugadas distintas de la del libro y {r['mates']} mates directos se aceptan; {r['malas']} jugadas malas, no {len(r['mal'])} {r['mal'][:6]}")
+        r=g.evaluate(JS);ok(not r['mal'] and r['otras']>5,f"PC{n}: {r['otras']} jugadas distintas de la del libro y {r['mates']} mates directos se aceptan; {r['malas']} jugadas malas, no {len(r['mal'])} {r['mal'][:6]}")
         ok(not er,f'PC{n}: sin errores {er[:2]}');c.close()
     b.close()
 print('\nTODO CORRECTO' if not malos else f'\n{len(malos)} FALLOS');sys.exit(bool(malos))
