@@ -37,6 +37,7 @@ def marco(pg,nombre):
 def pose(pg,nombre):
     return marco(pg,nombre).evaluate("(document.querySelector('#pc-mascota .p0')||{getAttribute:()=>''}).getAttribute('src')")
 def elegir_mascota(pg,id):
+    pg.wait_for_function("!document.getElementById('drawer-backdrop').classList.contains('open')"); time.sleep(.6) # el menú se cierra al cargar la sección
     pg.click('#menu-button'); pg.click('.masc[data-m="%s"]'%id); time.sleep(.3); pg.keyboard.press('Escape'); time.sleep(.5)
 VISTO="try{localStorage.setItem('pc_tutorial_visto_v1','1');localStorage.setItem('aa_tour_visto_v1','1')}catch(e){}"
 try:
