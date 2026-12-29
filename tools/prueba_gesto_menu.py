@@ -40,7 +40,7 @@ with sync_playwright() as p:
     # sobre el tablero: desde el borde abre el menú y no mueve; por el centro pasa de jugada
     f=[x for x in g.frames if 'index5' in x.url][0];f.evaluate("apAbrir('italiana','m')");f.evaluate("apIr(4)");g.wait_for_timeout(900)
     r=f.evaluate("(()=>{const r=document.getElementById('board').getBoundingClientRect();return r.top+r.height*.45})()");n=lambda:f.evaluate("state.game.history().length")
-    dedo(28,r,300,r);ok(ab() and n()==4,'desde el borde del tablero abre el menú y no cambia la jugada');dedo(300,300,60,300)
+    dedo(28,r,300,r);ok(ab() and n()==4,'desde el borde del tablero abre el menú y no cambia la jugada');dedo(300,200,60,200) # más arriba que los fondos, que ahí se deslizan
     dedo(150,r,300,r);ok(not ab() and n()==3,'por el centro del tablero vuelve una jugada, como siempre')
     ok(not err,'sin errores '+str(err[:2]))
 print('RESULTADO:','TODO CORRECTO' if not mal else f'{mal} FALLOS');sys.exit(bool(mal))
