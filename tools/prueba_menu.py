@@ -28,6 +28,7 @@ with sync_playwright() as p:
             if m=='3':f.evaluate("AAApp.abrirLeccion('N1-012')");g.wait_for_timeout(1200)
             pose=lambda:f.evaluate("(document.querySelector('#pc-mascota .p0')||{getAttribute:()=>null}).getAttribute('src')")
             abre();g.click('.masc[data-m=gato]');g.wait_for_timeout(1500);ok(pose()=='mascotas/gato-0.webp' and g.inner_text('#c-mascota-nombre')=='Gatito',f'sección {m}: elegir una la cambia al instante',pose())
+            q=g.evaluate("(()=>{const f=document.getElementById('c-mascotas-fila'),s=document.querySelector('.masc.sin'),x=()=>s.getBoundingClientRect().left,a=x();f.scrollLeft=9999;const r=[f.scrollLeft>50,x()===a,s.getBoundingClientRect().right<=f.getBoundingClientRect().left+6];f.scrollLeft=0;return r})()");ok(all(q),f'sección {m}: «Sin mascota» queda fijo y las caritas se deslizan',q)
             for x in ('zorro','panda','buho'):g.evaluate("x=>document.querySelector('.masc[data-m='+x+']').click()",x)
             g.wait_for_timeout(1800);ok(pose()=='mascotas/buho-0.webp' and f.locator('#pc-mascota').count()==1,f'sección {m}: tocando varias seguidas queda la última',pose())
             if m=='3':ok('buho-cara' in f.evaluate("document.querySelector('#aa-tutor-cara img').src"),'la del globo es la misma')
