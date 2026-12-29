@@ -8,7 +8,7 @@ def ok(c,t,x=''):
     global mal
     mal+=not c;print('✓' if c else '✗',t,x)
 h=(R/'index.html').read_text();ok((R/'c17/fondos.js').read_text().strip() in h,'la copia de fondos.js en index.html es la misma')
-ids=re.findall(r"\{id:'(f\d+)'",(R/'c17/fondos.js').read_text());ok(len(ids)==24==len(set(ids)) and all((R/f'c17/fondos/{i}{s}.webp').exists() for i in ids for s in ('','-m')),'24 fondos con su miniatura')
+ids=re.findall(r"\{id:'(f\d+)'",(R/'c17/fondos.js').read_text());ok(len(ids)==24==len(set(ids)) and all((R/f'c17/fondos/{i}{s}').exists() for i in ids for s in ('.svg','-m.webp')),'24 fondos con su miniatura')
 im=Image.new('RGB',(1500,2000),'#fff');d=ImageDraw.Draw(im)
 for i in range(0,2000,100):d.rectangle([0,i,1500,i+50],fill='#111')
 b_=io.BytesIO();im.save(b_,'JPEG');FOTO={'name':'a.jpg','mimeType':'image/jpeg','buffer':b_.getvalue()}
@@ -24,7 +24,7 @@ with sync_playwright() as p:
         g.click('#menu-button');g.wait_for_timeout(700)
         ok(not g.is_visible('#c-fondo-des'),'sin fondo no hay barra de desenfoque')
         g.click('.fondo-op[data-fondo=f22]');g.wait_for_timeout(200)
-        ok('f22.webp' in dentro("d.documentElement.style.getPropertyValue('--c-fondo')") and g.input_value('#c-fondo-nivel')=='0','un fondo de la lista se pone al instante y nítido')
+        ok('f22.svg' in dentro("d.documentElement.style.getPropertyValue('--c-fondo')") and g.input_value('#c-fondo-nivel')=='0','un fondo de la lista se pone al instante y nítido')
         # sin desenfoque, lo que se pinta es la imagen misma, en claro y en oscuro
         mal2=[]
         for modo in ('light','dark'):
@@ -32,8 +32,8 @@ with sync_playwright() as p:
             for f in ids:
                 h2.goto('http://localhost:8765/version.json');h2.evaluate("f=>localStorage.setItem('c17_fondo',f)",f);h2.goto('http://localhost:8765/index6.html');h2.wait_for_timeout(250)
                 h2.add_style_tag(content='body>*{visibility:hidden!important}*{visibility:hidden!important}html,body{visibility:visible!important}');h2.wait_for_timeout(60)
-                v=Image.open(io.BytesIO(h2.screenshot())).convert('RGB').resize((8,8));L=max(w,alto)*1.04;q_=Image.open(R/f'c17/fondos/{f}.webp').convert('RGB');z=1200/L
-                q_=q_.crop((int(600-w/2*z),int(600-alto/2*z),int(600+w/2*z),int(600+alto/2*z))).resize((8,8))
+                v=Image.open(io.BytesIO(h2.screenshot())).convert('RGB').resize((8,8))
+                h2.goto('http://localhost:8765/version.json');h2.set_content(f'<body style="margin:0;height:{alto}px;background:url(/c17/fondos/{f}.svg) center/cover">',wait_until='load');h2.wait_for_timeout(150);q_=Image.open(io.BytesIO(h2.screenshot())).convert('RGB').resize((8,8))
                 if max(abs(i-j) for A,B in zip(v.getdata(),q_.getdata()) for i,j in zip(A,B))>14:mal2.append((modo,f))
             c2.close()
         ok(not mal2,'a 0 % los 24 fondos se ven tal cual la imagen, en claro y en oscuro',mal2)
@@ -47,6 +47,15 @@ with sync_playwright() as p:
         g.mouse.up();g.wait_for_timeout(1500);n=g.evaluate(BORDE);barra(100);g.mouse.up();g.wait_for_timeout(1500);m=g.evaluate(BORDE)
         ok(n>200 and m<20,'0 % nítida y 100 % solo colores',[n,m])
         ok(not dentro("!!d.getElementById('c17-vivo')") and not g.evaluate("document.getElementById('drawer-backdrop').classList.contains('viendo')"),'al soltar vuelve el menú')
+        # un toque rápido en la barra y luego otro fondo: se ve el elegido, sin nada encima
+        g.locator('#c-fondo-des').scroll_into_view_if_needed();r=g.locator('#c-fondo-nivel').bounding_box()
+        for x in (.3,.7,.5):g.mouse.click(r['x']+r['width']*x,r['y']+r['height']/2);g.wait_for_timeout(30)
+        g.keyboard.press('ArrowRight');g.keyboard.press('ArrowRight');g.wait_for_timeout(500);bien=True
+        for f in ('f23','f24','f12',i):
+            g.evaluate("f=>document.querySelector('.fondo-op[data-fondo='+f+']').click()",f);g.wait_for_timeout(900 if f==i else 60)
+            bien=bien and dentro("d.documentElement.dataset.fondo")==f and not dentro("!!d.getElementById('c17-vivo')") and (f==i or f in dentro("d.documentElement.style.getPropertyValue('--c-fondo')"))
+        g.wait_for_timeout(700);ok(bien and not dentro("!!d.getElementById('c17-vivo')"),'cada clic en un fondo se ve al instante, también después de tocar la barra')
+        g.evaluate("C17Fondos.ponerNivel(C17Fondos.leer(),100);C17FondosMenu.elegir(C17Fondos.leer())");g.wait_for_timeout(900)
         g.click('.app-choice[data-app="4"]');g.wait_for_timeout(2500);ok('blob:' in dentro("d.documentElement.style.getPropertyValue('--c-fondo')"),'otra sección abre con la misma foto')
         g.reload();g.wait_for_timeout(2500);ok(g.evaluate('C17Fondos.hecho().k')==i+':100' and 'blob:' in dentro("d.documentElement.style.getPropertyValue('--c-fondo')"),'sigue ahí al volver a abrir')
         g.click('#menu-button');g.wait_for_timeout(700);g.set_input_files('#c-fondo-archivo',{'name':'x.heic','mimeType':'image/heic','buffer':b'nada'});g.wait_for_timeout(500)
