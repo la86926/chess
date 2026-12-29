@@ -1,6 +1,7 @@
 /* Chess de L · cambios de cada versión, de la más nueva a la más antigua.
    En cada versión nueva se agrega una entrada aquí y se repite en version.json («novedades»). */
 window.C17_CAMBIOS=[
+  {v:'2.1.13',f:'29 dic 2026',c:["Ahora hay 36 fondos, y también puedes usar una foto tuya y desenfocarla", "El tablero, el fondo, el modo oscuro y la mascota se cambian en el menú", "PC1 y PC2 muestran solo lo necesario para entrenar", "Corrección de errores"]},
   {v:'2.1.12',f:'28 dic 2026',c:["«Aleatorio» queda a la vista junto al número en PC1 y PC2", "Corrección de errores"]},
   {v:'2.1.11',f:'28 dic 2026',c:["«Casillas clave» explica todo junto con la oposición", "El fuego del mate se queda encendido en la línea", "PC1 y PC2 aceptan todas las jugadas que resuelven", "Corrección de errores"]},
   {v:'2.1.10',f:'28 dic 2026',c:["Jaque mate con fuego: prende la fila, la columna o la diagonal hasta quemar al rey", "En Aprende, una tabla naranja muestra las casillas que tu rey le quita al otro", "Al cambiar de posición, el tablero pasa como una página", "Los pasos se marcan como vistos más rápido, y corrección de errores"]},

@@ -1,7 +1,9 @@
 {
-  "v": "2.1.12",
+  "v": "2.1.13",
   "novedades": [
-    "«Aleatorio» queda a la vista junto al número en PC1 y PC2",
+    "Ahora hay 36 fondos, y también puedes usar una foto tuya y desenfocarla",
+    "El tablero, el fondo, el modo oscuro y la mascota se cambian en el menú",
+    "PC1 y PC2 muestran solo lo necesario para entrenar",
     "Corrección de errores"
   ]
 }
