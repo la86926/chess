@@ -34,30 +34,28 @@ def elegir(pg,n):
 def marco(pg,nombre):
     fs=[f for f in pg.frames if nombre in f.url]
     return fs[0] if fs else None
-def cara_boton(pg,nombre):
-    return marco(pg,nombre).evaluate("(document.querySelector('.pcm-boton img')||{}).getAttribute?document.querySelector('.pcm-boton img').getAttribute('src'):''")
-def elegir_mascota(pg,nombre,id):
-    f=marco(pg,nombre)
-    f.wait_for_selector('.pcm-boton',timeout=8000)
-    f.click('.pcm-boton'); f.wait_for_selector('.pcm-gal-it[data-id="%s"]'%id,timeout=5000)
-    f.click('.pcm-gal-it[data-id="%s"]'%id)
+def pose(pg,nombre):
+    return marco(pg,nombre).evaluate("(document.querySelector('#pc-mascota .p0')||{getAttribute:()=>''}).getAttribute('src')")
+def elegir_mascota(pg,id):
+    pg.click('#menu-button'); pg.click('.masc[data-m="%s"]'%id); time.sleep(.3); pg.keyboard.press('Escape'); time.sleep(.5)
 VISTO="try{localStorage.setItem('pc_tutorial_visto_v1','1');localStorage.setItem('aa_tour_visto_v1','1')}catch(e){}"
 try:
   with sync_playwright() as p:
-    b=p.chromium.launch(); errs=[]
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox']); errs=[]
     A=b.new_context(viewport={'width':1280,'height':860}); preparar(A,VISTO); pa=A.new_page(); pa.on('pageerror',lambda e:errs.append('A '+str(e)))
     B=b.new_context(viewport={'width':390,'height':844}); preparar(B,VISTO); pb=B.new_page(); pb.on('pageerror',lambda e:errs.append('B '+str(e)))
+    pa.on('dialog',lambda d:d.accept()); pb.on('dialog',lambda d:d.accept())
     entrar(pa,True); elegir(pa,'1'); time.sleep(1.5)
     entrar(pb,False); elegir(pb,'1'); time.sleep(1.5)
     print('1. A elige una mascota en el Método PC1: B la ve sin recargar')
-    elegir_mascota(pa,'index1','gato')
+    elegir_mascota(pa,'gato')
     ok(esperar(lambda: pb.evaluate("localStorage.getItem('pc_mascota_elegida')")=='gato'),'B recibe la mascota elegida por A')
-    ok(esperar(lambda: 'gato' in cara_boton(pb,'index1')),'el botón de la mascota de B cambia a la de A')
+    ok(esperar(lambda: 'gato' in pose(pb,'index1')),'la mascota del tablero de B cambia a la de A')
     print('2. B elige otra en Aprende Ajedrez: A la ve en el Método PC1 y en Aprende Ajedrez')
     elegir(pb,'3'); ok(esperar(lambda: marco(pb,'index3') is not None and marco(pb,'index3').evaluate("!!(window.AAApp&&AAApp.listo)")),'B abre Aprende Ajedrez')
-    elegir_mascota(pb,'index3','panda')
+    elegir_mascota(pb,'panda')
     ok(esperar(lambda: pa.evaluate("localStorage.getItem('pc_mascota_elegida')")=='panda'),'A recibe la mascota elegida por B')
-    ok(esperar(lambda: 'panda' in cara_boton(pa,'index1')),'el botón de la mascota de A cambia')
+    ok(esperar(lambda: 'panda' in pose(pa,'index1')),'la mascota del tablero de A cambia')
     elegir(pa,'3'); esperar(lambda: marco(pa,'index3') is not None and marco(pa,'index3').evaluate("!!(window.AAApp&&AAApp.listo)"))
     ok(esperar(lambda: 'panda' in (marco(pa,'index3').evaluate("(document.querySelector('#aa-tutor-cara img')||{}).src||''") or '')),'el tutor de Aprende Ajedrez en A es la misma mascota')
     print('3. Recargar B conserva la mascota')

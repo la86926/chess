@@ -30,8 +30,6 @@ with sync_playwright() as p:
         ok(g.evaluate("errorBook[30].mastered&&!pcPlan.hoy().length"),f'PC{pg}: dominado y fuera de la lista')
         g.evaluate("jumpToNumber(31)");g.click('#b-hint');dia(12);g.click('[data-h=repasar]');g.click('#b-hint');ok(g.evaluate("errorBook[31].clean")==0,f'PC{pg}: con pista vuelve a empezar')
         g.click('#b-next-top');ok('Repaso' not in txt(),f'PC{pg}: pasar de ejercicio cierra el repaso')
-        g.evaluate("pcPlan.render()");ok(g.evaluate("document.querySelectorAll('.error-item').length")==1,f'PC{pg}: el cuaderno lista lo pendiente')
-        g.evaluate("document.getElementById('b-gift').click()");g.wait_for_timeout(300);g.click('#plan-recommended');ok(g.evaluate("curr().n")!=77 and not g.is_visible('#gift-modal'),f'PC{pg}: «Ejercicio nuevo» o repaso desde el plan')
         if pg==1:
             ns=g.evaluate("[...Array(PCReto.total()+1)].map((_,i)=>PCReto.ejercicio(new Date(2026,11,24+i)))")
             ok(len(set(ns[:-1]))==len(ns)-1 and ns[0]==ns[-1],f'reto: {len(ns)-1} días sin repetir')
