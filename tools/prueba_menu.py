@@ -21,7 +21,7 @@ with sync_playwright() as p:
             ok(not f.evaluate("!!document.querySelector('#b-banner,#b-gift,.pcm-boton,#pc-tablero-btn,#pc-modo,#gift-modal,#v-guide,#v-method,#v-motifs')"),f'sección {m}: sin persiana ni botones repetidos')
             if m in '12':ok(not f.evaluate("!!document.querySelector('.topbar')") and f.evaluate("document.querySelectorAll('.view').length")==1,f'sección {m}: solo queda entrenar')
             ok(f.evaluate("document.documentElement.scrollWidth<=innerWidth"),f'sección {m}: sin desbordes')
-            abre();ok(g.is_visible('#c-tablero') and g.inner_text('#c-tablero-nombre')=='Cielo' and g.is_visible('#c-mascotas .masc[aria-checked=true]') and g.is_visible('#c-fondo-subir'),f'sección {m}: tablero, «Sube tu foto» y mascota en el menú')
+            abre();ok(g.is_visible('#c-tablero') and g.inner_text('#c-tablero-nombre')=='Cielo' and g.is_visible('#c-mascotas .masc[aria-checked=true]') and g.is_visible('#c-fondo-subir'),f'sección {m}: tablero, «Subir foto» y mascota en el menú')
             g.click('#c-tablero');g.wait_for_timeout(900);ok(f.evaluate("(()=>{const e=document.querySelector('.pc-tema');return !!e&&e.getBoundingClientRect().width>0})()"),f'sección {m}: el menú abre los tableros')
         for m in '123':
             g.goto('http://localhost:8765/index.html?metodo='+m);g.wait_for_timeout(2300);f=marco(m)
