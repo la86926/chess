@@ -1,0 +1,46 @@
+#!/usr/bin/env python3
+"""Fondos: la lista, una foto propia, el desenfoque en vivo y lo guardado. Requiere: python3 -m http.server 8765 en la raíz."""
+import io,pathlib,re,sys
+from PIL import Image,ImageDraw
+from playwright.sync_api import sync_playwright
+R=pathlib.Path(__file__).resolve().parent.parent;mal=0
+def ok(c,t,x=''):
+    global mal
+    mal+=not c;print('✓' if c else '✗',t,x)
+h=(R/'index.html').read_text();ok((R/'c17/fondos.js').read_text().strip() in h,'la copia de fondos.js en index.html es la misma')
+ids=re.findall(r"\{id:'(f\d+)'",(R/'c17/fondos.js').read_text());ok(len(ids)==24==len(set(ids)) and all((R/f'c17/fondos/{i}{s}.webp').exists() for i in ids for s in ('','-m')),'24 fondos con su miniatura')
+im=Image.new('RGB',(1500,2000),'#fff');d=ImageDraw.Draw(im)
+for i in range(0,2000,100):d.rectangle([0,i,1500,i+50],fill='#111')
+b_=io.BytesIO();im.save(b_,'JPEG');FOTO={'name':'a.jpg','mimeType':'image/jpeg','buffer':b_.getvalue()}
+# cuánto cambia la imagen de una fila a otra: alto si está nítida, casi nada si está desenfocada
+BORDE="""async()=>{const i=new Image();i.src=C17Fondos.hecho().u;await i.decode();const c=document.createElement('canvas');c.width=20;c.height=600;const x=c.getContext('2d');x.drawImage(i,0,0,20,600);const p=x.getImageData(10,0,1,600).data;let a=255,b=0;for(let k=800;k<1600;k+=4){a=Math.min(a,p[k]);b=Math.max(b,p[k]);}return b-a}"""
+with sync_playwright() as p:
+    b=p.chromium.launch(executable_path='/usr/bin/google-chrome',args=['--no-sandbox'])
+    for w,alto in ((390,844),(1440,810)):
+        c=b.new_context(viewport={'width':w,'height':alto},is_mobile=w<700,has_touch=w<700,service_workers='block')
+        c.add_init_script("for(const k of ['pc_tutorial_visto_v1','aa_tour_visto_v1','pc_lados_visto_v1','aa_aperturas_mano'])localStorage.setItem(k,'1')")
+        g=c.new_page();E=[];g.on('pageerror',lambda e:E.append(str(e)));g.goto('http://localhost:8765/index.html?metodo=1');g.wait_for_timeout(2500);print(f'— {w}×{alto}')
+        dentro=lambda q:g.evaluate("q=>{const d=document.querySelector('iframe.app-frame.active').contentDocument;return eval(q)}",q)
+        g.click('#menu-button');g.wait_for_timeout(700)
+        ok(not g.is_visible('#c-fondo-des'),'sin fondo no hay barra de desenfoque')
+        g.click('.fondo-op[data-fondo=f22]');g.wait_for_timeout(200)
+        ok('f22.webp' in dentro("d.documentElement.style.getPropertyValue('--c-fondo')") and g.input_value('#c-fondo-nivel')=='0','un fondo de la lista se pone al instante y nítido')
+        g.set_input_files('#c-fondo-archivo',FOTO);g.wait_for_timeout(1200)
+        i=g.evaluate('C17Fondos.leer()');ok(i[0]=='m' and dentro("d.documentElement.dataset.fondo")==i and 'blob:' in dentro("d.documentElement.style.getPropertyValue('--c-fondo')"),'la foto queda de fondo en la sección')
+        def barra(v):
+            r=g.locator('#c-fondo-nivel').bounding_box();y=r['y']+r['height']/2;x=lambda q:r['x']+13+(r['width']-26)*q/100
+            g.mouse.move(x(int(g.input_value('#c-fondo-nivel'))),y);g.mouse.down();g.mouse.move(x(50),y);g.mouse.move(x(v),y);g.wait_for_timeout(300)
+        g.locator('#c-fondo-des').scroll_into_view_if_needed();barra(0)
+        ok(dentro("!!d.getElementById('c17-vivo')") and g.evaluate("getComputedStyle(document.querySelector('.drawer .marca')).opacity==='0'&&document.getElementById('drawer-backdrop').classList.contains('open')"),'al mover la barra se ve la página en vivo, con el menú apartado')
+        g.mouse.up();g.wait_for_timeout(1500);n=g.evaluate(BORDE);barra(100);g.mouse.up();g.wait_for_timeout(1500);m=g.evaluate(BORDE)
+        ok(n>200 and m<20,'0 % nítida y 100 % solo colores',[n,m])
+        ok(not dentro("!!d.getElementById('c17-vivo')") and not g.evaluate("document.getElementById('drawer-backdrop').classList.contains('viendo')"),'al soltar vuelve el menú')
+        g.click('.app-choice[data-app="4"]');g.wait_for_timeout(2500);ok('blob:' in dentro("d.documentElement.style.getPropertyValue('--c-fondo')"),'otra sección abre con la misma foto')
+        g.reload();g.wait_for_timeout(2500);ok(g.evaluate('C17Fondos.hecho().k')==i+':100' and 'blob:' in dentro("d.documentElement.style.getPropertyValue('--c-fondo')"),'sigue ahí al volver a abrir')
+        g.click('#menu-button');g.wait_for_timeout(700);g.set_input_files('#c-fondo-archivo',{'name':'x.heic','mimeType':'image/heic','buffer':b'nada'});g.wait_for_timeout(500)
+        ok('no se pudo abrir' in g.inner_text('#c-fondo-nota') and g.evaluate('C17Fondos.leer()')==i,'una foto que no se puede abrir lo dice y no cambia nada')
+        g.click('#c-fondo-quitar');g.wait_for_timeout(400);q=g.evaluate("(async()=>[C17Fondos.leer(),C17Fondos.fotos().length,await C17Fondos.bd('readonly',s=>s.getAllKeys())])()")
+        ok(q[0]=='ninguno' and q[1]==0 and not q[2],'quitar la foto la borra',q[2])
+        ok(g.evaluate("document.documentElement.scrollWidth<=innerWidth"),'sin desbordes');ok(not E,'sin errores',E);c.close()
+    b.close()
+print('TODO CORRECTO' if not mal else f'{mal} FALLOS');sys.exit(bool(mal))

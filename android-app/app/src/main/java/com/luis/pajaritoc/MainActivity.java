@@ -70,8 +70,11 @@ public class MainActivity extends Activity {
 
                 Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
                 intent.addCategory(Intent.CATEGORY_OPENABLE);
-                intent.setType("*/*");
-                intent.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{
+                boolean foto = false; // el fondo con una foto propia pide «image/*»; lo demás son copias del avance
+                String[] tipos = fileChooserParams.getAcceptTypes();
+                if (tipos != null) for (String t : tipos) if (t != null && t.startsWith("image/")) foto = true;
+                intent.setType(foto ? "image/*" : "*/*");
+                if (!foto) intent.putExtra(Intent.EXTRA_MIME_TYPES, new String[]{
                         "application/json",
                         "text/json",
                         "text/plain",

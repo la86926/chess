@@ -116,6 +116,10 @@ final class Actualizador {
     }
 
     /* La página terminó de cargar: la versión descargada sirve */
+    /* existe desde la 2.1.13: así la web sabe que esta app deja elegir una foto para el fondo */
+    @JavascriptInterface
+    public boolean fotos() { return true; }
+
     @JavascriptInterface
     public void listo() { prefs.edit().putBoolean("sinArrancar", false).apply(); }
 
