@@ -47,6 +47,15 @@ with sync_playwright() as p:
         g.mouse.up();g.wait_for_timeout(1500);n=g.evaluate(BORDE);barra(100);g.mouse.up();g.wait_for_timeout(1500);m=g.evaluate(BORDE)
         ok(n>200 and m<20,'0 % nítida y 100 % solo colores',[n,m])
         ok(not dentro("!!d.getElementById('c17-vivo')") and not g.evaluate("document.getElementById('drawer-backdrop').classList.contains('viendo')"),'al soltar vuelve el menú')
+        # un fondo oscuro lleva la app a oscuro; uno claro devuelve la apariencia que había; lo elegido a mano manda
+        M=lambda:(g.evaluate("document.documentElement.dataset.modo"),dentro("d.documentElement.dataset.modo"))
+        elige=lambda f:(g.evaluate("f=>document.querySelector('.fondo-op[data-fondo='+f+']').click()",f),g.wait_for_timeout(500));r_=[]
+        osc=('f01','f19','f20','f11','f18','f02','f17','f24','f10')
+        for f in osc:elige(f);r_.append(M()==('oscuro','oscuro'));elige('f12');r_.append(M()==('claro','claro'))
+        ok(all(r_),'los 9 fondos oscuros pasan a modo oscuro y al volver a uno claro regresa el tuyo',r_.count(False) or '')
+        elige('f24');g.evaluate("document.querySelector('#tema [data-modo=claro]').click()");g.wait_for_timeout(200);x1=M();elige('f10');x2=M();elige('f12');g.evaluate("document.querySelector('#tema [data-modo=oscuro]').click()");g.wait_for_timeout(200);elige('f13');x3=M();g.evaluate("document.querySelector('#tema [data-modo=sistema]').click()");g.wait_for_timeout(200)
+        ok(x1==('claro','claro') and x2==('oscuro','oscuro') and x3==('oscuro','oscuro'),'la apariencia elegida a mano se respeta',[x1,x2,x3])
+        elige(i);g.wait_for_timeout(900)
         # un toque rápido en la barra y luego otro fondo: se ve el elegido, sin nada encima
         g.locator('#c-fondo-des').scroll_into_view_if_needed();r=g.locator('#c-fondo-nivel').bounding_box()
         for x in (.3,.7,.5):g.mouse.click(r['x']+r['width']*x,r['y']+r['height']/2);g.wait_for_timeout(30)
