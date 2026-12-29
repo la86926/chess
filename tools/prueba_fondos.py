@@ -25,6 +25,18 @@ with sync_playwright() as p:
         ok(not g.is_visible('#c-fondo-des'),'sin fondo no hay barra de desenfoque')
         g.click('.fondo-op[data-fondo=f22]');g.wait_for_timeout(200)
         ok('f22.webp' in dentro("d.documentElement.style.getPropertyValue('--c-fondo')") and g.input_value('#c-fondo-nivel')=='0','un fondo de la lista se pone al instante y nítido')
+        # sin desenfoque, lo que se pinta es la imagen misma, en claro y en oscuro
+        mal2=[]
+        for modo in ('light','dark'):
+            c2=b.new_context(viewport={'width':w,'height':alto},service_workers='block',color_scheme=modo);h2=c2.new_page()
+            for f in ids:
+                h2.goto('http://localhost:8765/version.json');h2.evaluate("f=>localStorage.setItem('c17_fondo',f)",f);h2.goto('http://localhost:8765/index6.html');h2.wait_for_timeout(250)
+                h2.add_style_tag(content='body>*{visibility:hidden!important}*{visibility:hidden!important}html,body{visibility:visible!important}');h2.wait_for_timeout(60)
+                v=Image.open(io.BytesIO(h2.screenshot())).convert('RGB').resize((8,8));L=max(w,alto)*1.04;q_=Image.open(R/f'c17/fondos/{f}.webp').convert('RGB');z=1200/L
+                q_=q_.crop((int(600-w/2*z),int(600-alto/2*z),int(600+w/2*z),int(600+alto/2*z))).resize((8,8))
+                if max(abs(i-j) for A,B in zip(v.getdata(),q_.getdata()) for i,j in zip(A,B))>14:mal2.append((modo,f))
+            c2.close()
+        ok(not mal2,'a 0 % los 24 fondos se ven tal cual la imagen, en claro y en oscuro',mal2)
         g.set_input_files('#c-fondo-archivo',FOTO);g.wait_for_timeout(1200)
         i=g.evaluate('C17Fondos.leer()');ok(i[0]=='m' and dentro("d.documentElement.dataset.fondo")==i and 'blob:' in dentro("d.documentElement.style.getPropertyValue('--c-fondo')"),'la foto queda de fondo en la sección')
         def barra(v):
